@@ -1,0 +1,800 @@
+{
+  "version": "2.0.0",
+  "entries": [
+    {
+      "phrase": "realistic graphics",
+      "aliases": [
+        "aaa graphics",
+        "realistic",
+        "photorealistic"
+      ],
+      "domain": "game",
+      "category": "visual",
+      "default": true,
+      "replacements": [
+        {
+          "term": "PBR material set",
+          "meaning": "albedo/metallic/roughness/normal/AO together",
+          "target": "hero surfaces",
+          "description": "validate under 2 lighting rigs"
+        },
+        {
+          "term": "subsurface scattering",
+          "meaning": "light scatters inside skin/wax",
+          "target": "skin and candles",
+          "description": "warm wrap at grazing angles"
+        },
+        {
+          "term": "anisotropic sheen",
+          "meaning": "direction-dependent highlight",
+          "target": "hair/brushed metal",
+          "description": "band follows strand direction"
+        },
+        {
+          "term": "volumetric fog",
+          "meaning": "density-scattered light",
+          "target": "sea mist/window light",
+          "description": "silhouettes stay readable"
+        }
+      ],
+      "default_negative_constraints": [
+        "no uniform roughness everywhere",
+        "no bloom as art direction"
+      ],
+      "implementation_hint": "engine-agnostic material contract"
+    },
+    {
+      "phrase": "immersive",
+      "aliases": [
+        "deep story",
+        "immersive world"
+      ],
+      "domain": "game",
+      "category": "narrative",
+      "default": true,
+      "replacements": [
+        {
+          "term": "environmental storytelling",
+          "meaning": "narrative from space/props",
+          "target": "level dressing",
+          "description": "prior event implied, no text dump"
+        },
+        {
+          "term": "diegetic UI",
+          "meaning": "interface in fiction+world",
+          "target": "ship instruments",
+          "description": "readable at gameplay speed"
+        },
+        {
+          "term": "branching flags",
+          "meaning": "persistent state gates outcomes",
+          "target": "quest state",
+          "description": "choices change flags/scenes"
+        },
+        {
+          "term": "escalation curve",
+          "meaning": "build-peak-relax pacing",
+          "target": "chapter",
+          "description": "peaks require valleys"
+        }
+      ],
+      "default_negative_constraints": [
+        "no lore dump vs core verb",
+        "no identical-outcome choices"
+      ],
+      "implementation_hint": "state machine + flag table"
+    },
+    {
+      "phrase": "juicy combat",
+      "aliases": [
+        "impactful",
+        "tight controls",
+        "responsive"
+      ],
+      "domain": "game",
+      "category": "ux",
+      "default": true,
+      "replacements": [
+        {
+          "term": "hitstop",
+          "meaning": "freeze scaled by weight",
+          "target": "struck actors",
+          "description": "30-45ms light; UI/audio continue"
+        },
+        {
+          "term": "input buffering",
+          "meaning": "early press stored",
+          "target": "attack/parry",
+          "description": "100-150ms window"
+        },
+        {
+          "term": "coyote time",
+          "meaning": "ledge grace",
+          "target": "jump",
+          "description": "80-120ms"
+        },
+        {
+          "term": "telegraph phases",
+          "meaning": "windup-active-recovery",
+          "target": "enemy attacks",
+          "description": "distinct silhouette+sound"
+        }
+      ],
+      "default_negative_constraints": [
+        "no shake on every hit",
+        "no animation-lock without cancel"
+      ],
+      "implementation_hint": "tunable ms + frame test"
+    },
+    {
+      "phrase": "smart npc",
+      "aliases": [
+        "living world",
+        "intelligent npc"
+      ],
+      "domain": "game",
+      "category": "narrative",
+      "default": true,
+      "replacements": [
+        {
+          "term": "agenda state machine",
+          "meaning": "goals by time/state",
+          "target": "key NPCs",
+          "description": "goal/location/interrupts explicit"
+        },
+        {
+          "term": "episodic memory flags",
+          "meaning": "remembered deeds decay",
+          "target": "key dialogue",
+          "description": "insult/compliment/request shift disposition"
+        },
+        {
+          "term": "barks",
+          "meaning": "contextual short lines",
+          "target": "ambient NPCs",
+          "description": "trigger table, no spam"
+        },
+        {
+          "term": "fail-forward",
+          "meaning": "failure advances at cost",
+          "target": "quests",
+          "description": "no soft-lock"
+        }
+      ],
+      "default_negative_constraints": [
+        "no generation from zero",
+        "no clone crowd"
+      ],
+      "implementation_hint": "sheet templates + validator + fallback"
+    },
+    {
+      "phrase": "open world",
+      "aliases": [
+        "explorable",
+        "sandbox"
+      ],
+      "domain": "game",
+      "category": "architecture",
+      "default": false,
+      "replacements": [
+        {
+          "term": "landmark sightlines",
+          "meaning": "anchors orient map",
+          "target": "districts",
+          "description": "signposted without hue-only"
+        },
+        {
+          "term": "gating",
+          "meaning": "lock/ability order control",
+          "target": "routes",
+          "description": "reachability validated"
+        },
+        {
+          "term": "greybox blockout",
+          "meaning": "true-metric primitives",
+          "target": "new areas",
+          "description": "playtest before art"
+        },
+        {
+          "term": "systemic weather",
+          "meaning": "weather as sim variable",
+          "target": "sea/routes/magic",
+          "description": "signals, never certainty"
+        }
+      ],
+      "default_negative_constraints": [
+        "no art before blockout",
+        "no dead-end without reward"
+      ],
+      "implementation_hint": "metrics-blockout-playtest-dress"
+    },
+    {
+      "phrase": "epic magic",
+      "aliases": [
+        "cool spells",
+        "magic"
+      ],
+      "domain": "game",
+      "category": "visual",
+      "default": false,
+      "replacements": [
+        {
+          "term": "scoped VFX layers",
+          "meaning": "anticipation/impact/aftermath",
+          "target": "each spell",
+          "description": "readable, target-only glow"
+        },
+        {
+          "term": "resource contract",
+          "meaning": "cost/cooldown/backlash",
+          "target": "casting",
+          "description": "abuse priced"
+        },
+        {
+          "term": "diegetic casting",
+          "meaning": "gesture/ingredient/scroll",
+          "target": "player",
+          "description": "not one-button"
+        }
+      ],
+      "default_negative_constraints": [
+        "no particles obscuring hitboxes"
+      ],
+      "implementation_hint": "spell table cost/telegraph/counterplay"
+    },
+    {
+      "phrase": "cozy",
+      "aliases": [
+        "warm",
+        "inviting"
+      ],
+      "domain": "web",
+      "category": "visual",
+      "default": true,
+      "replacements": [
+        {
+          "term": "cloth-fuzz grazing sheen",
+          "meaning": "velvet matte centre edge sheen",
+          "target": "hero/story band",
+          "description": "thread warp/weft"
+        },
+        {
+          "term": "megalights",
+          "meaning": "many warm point glows",
+          "target": "pendants hero/gallery",
+          "description": "fixtures visible, pools not blobs"
+        },
+        {
+          "term": "clearcoat glaze",
+          "meaning": "gloss over matte",
+          "target": "menu cards",
+          "description": "ceramic top-edge highlight"
+        }
+      ],
+      "default_negative_constraints": [
+        "no plastic specular",
+        "no pastel blobs",
+        "no sheen on text"
+      ],
+      "implementation_hint": "pure CSS/SVG"
+    },
+    {
+      "phrase": "sleek",
+      "aliases": [
+        "super modern",
+        "modern",
+        "trendy",
+        "awesome",
+        "stunning"
+      ],
+      "domain": "web",
+      "category": "visual",
+      "default": true,
+      "replacements": [
+        {
+          "term": "editorial typography",
+          "meaning": "optical sizing/measure/hairlines",
+          "target": "headlines/body",
+          "description": "clamp scale 45-75ch"
+        },
+        {
+          "term": "vertical rhythm",
+          "meaning": "baseline spacing scale",
+          "target": "sections",
+          "description": "4/8pt tokens"
+        },
+        {
+          "term": "environment-mapped metal",
+          "meaning": "warm reflected gradient",
+          "target": "brass accents",
+          "description": "light-side brighter"
+        }
+      ],
+      "default_negative_constraints": [
+        "no purple-pink gradient",
+        "no gradient headlines"
+      ],
+      "implementation_hint": "CSS custom properties clamp()"
+    },
+    {
+      "phrase": "glassmorphism",
+      "aliases": [
+        "glass",
+        "frosted"
+      ],
+      "domain": "web",
+      "category": "visual",
+      "default": false,
+      "replacements": [
+        {
+          "term": "refraction backdrop blur",
+          "meaning": "frosted transmission saturation",
+          "target": "sticky nav + hero chip",
+          "description": "1px edge contrast>=4.5:1"
+        }
+      ],
+      "default_negative_constraints": [
+        "no glass every card"
+      ],
+      "implementation_hint": "backdrop-filter + fallback"
+    },
+    {
+      "phrase": "cool animations",
+      "aliases": [
+        "animations",
+        "engaging"
+      ],
+      "domain": "web",
+      "category": "motion",
+      "default": true,
+      "replacements": [
+        {
+          "term": "transform/opacity motion",
+          "meaning": "compositor-only",
+          "target": "reveals/hover",
+          "description": "CLS~0"
+        },
+        {
+          "term": "staggered reveal",
+          "meaning": "hierarchy sequence",
+          "target": "section children",
+          "description": "60-90ms once"
+        },
+        {
+          "term": "reduced-motion variant",
+          "meaning": "static equivalent",
+          "target": "all motion",
+          "description": "prefers-reduced-motion"
+        }
+      ],
+      "default_negative_constraints": [
+        "no layout-moving animation"
+      ],
+      "implementation_hint": "CSS + IntersectionObserver"
+    },
+    {
+      "phrase": "user-friendly",
+      "aliases": [
+        "intuitive"
+      ],
+      "domain": "web",
+      "category": "ux",
+      "default": true,
+      "replacements": [
+        {
+          "term": "ARIA tablist",
+          "meaning": "semantic keyboard tabs",
+          "target": "interactive menu",
+          "description": "arrows aria-selected focus"
+        },
+        {
+          "term": "focus ring system",
+          "meaning": "visible focus",
+          "target": "interactives",
+          "description": "2px offset ring"
+        },
+        {
+          "term": "specific copy",
+          "meaning": "concrete facts",
+          "target": "copy",
+          "description": "origin/times/place"
+        }
+      ],
+      "default_negative_constraints": [
+        "no emoji icons",
+        "no hover-only"
+      ],
+      "implementation_hint": "inline SVG one stroke"
+    },
+    {
+      "phrase": "conversion",
+      "aliases": [
+        "marketing page"
+      ],
+      "domain": "web",
+      "category": "ux",
+      "default": false,
+      "replacements": [
+        {
+          "term": "single primary CTA",
+          "meaning": "one dominant action/viewport",
+          "target": "hero/closing",
+          "description": "secondary subordinate"
+        },
+        {
+          "term": "proof block",
+          "meaning": "evidence near claim",
+          "target": "story/menu",
+          "description": "numbers names dates"
+        }
+      ],
+      "default_negative_constraints": [
+        "no competing CTAs",
+        "no invented testimonials"
+      ],
+      "implementation_hint": "targets>=44px"
+    },
+    {
+      "phrase": "professional dashboard",
+      "aliases": [
+        "modern dashboard",
+        "dashboard"
+      ],
+      "domain": "dashboard",
+      "category": "architecture",
+      "default": true,
+      "replacements": [
+        {
+          "term": "freshness contract",
+          "meaning": "last_updated_at+age_sec",
+          "target": "every panel",
+          "description": "live/STALE/EXPIRED/NO_TELEMETRY"
+        },
+        {
+          "term": "tabular telemetry",
+          "meaning": "tabular-nums aligned",
+          "target": "tables",
+          "description": "mono right-aligned"
+        },
+        {
+          "term": "human action brief",
+          "meaning": "status+risk+next action",
+          "target": "cards",
+          "description": "raw codes secondary"
+        }
+      ],
+      "default_negative_constraints": [
+        "no silent N/A",
+        "no stale as current",
+        "no emoji icons"
+      ],
+      "implementation_hint": "schema value/unit/checked_at/state/reason"
+    },
+    {
+      "phrase": "real-time",
+      "aliases": [
+        "live updates",
+        "realtime"
+      ],
+      "domain": "dashboard",
+      "category": "data",
+      "default": true,
+      "replacements": [
+        {
+          "term": "non-destructive polling",
+          "meaning": "5/15/30/Pause AbortController backoff",
+          "target": "refresh",
+          "description": "scroll/drawer/filters preserved"
+        },
+        {
+          "term": "stale-while-revalidate",
+          "meaning": "last good + age",
+          "target": "panels",
+          "description": "stale badge after TTL"
+        }
+      ],
+      "default_negative_constraints": [
+        "no rerender on poll",
+        "no probe spam"
+      ],
+      "implementation_hint": "background probe cache_age_sec"
+    },
+    {
+      "phrase": "monitoring",
+      "aliases": [
+        "observability",
+        "health"
+      ],
+      "domain": "dashboard",
+      "category": "data",
+      "default": true,
+      "replacements": [
+        {
+          "term": "topology/DAG edges",
+          "meaning": "typed state+latency",
+          "target": "cluster graph",
+          "description": "transport labelled"
+        },
+        {
+          "term": "root-cause grouping",
+          "meaning": "grouped diagnostics",
+          "target": "feed",
+          "description": "first/last/count verify step"
+        },
+        {
+          "term": "sparklines",
+          "meaning": "inline trend",
+          "target": "node rows",
+          "description": "same scale/column"
+        }
+      ],
+      "default_negative_constraints": [
+        "no hue-only status",
+        "no invented metrics"
+      ],
+      "implementation_hint": "codes SSH_CLOSED PROBE_TIMEOUT QUOTA_STALE"
+    },
+    {
+      "phrase": "costs",
+      "aliases": [
+        "quotas",
+        "usage",
+        "spend"
+      ],
+      "domain": "dashboard",
+      "category": "data",
+      "default": false,
+      "replacements": [
+        {
+          "term": "quota_state machine",
+          "meaning": "OK/STALE/EXCEEDED reset countdown",
+          "target": "subscription lanes",
+          "description": "UTC+local burn or NO_TELEMETRY"
+        },
+        {
+          "term": "local compute estimate",
+          "meaning": "labelled not-a-bill",
+          "target": "local nodes",
+          "description": "measured W else NO_TELEMETRY"
+        }
+      ],
+      "default_negative_constraints": [
+        "estimate never invoice",
+        "no quota% without timestamp"
+      ],
+      "implementation_hint": "separate local/cloud"
+    },
+    {
+      "phrase": "data density",
+      "aliases": [
+        "dense"
+      ],
+      "domain": "dashboard",
+      "category": "ux",
+      "default": false,
+      "replacements": [
+        {
+          "term": "dense inventory table",
+          "meaning": "sortable aligned",
+          "target": "inventory",
+          "description": "row<=36px sticky header"
+        },
+        {
+          "term": "drawer inspection",
+          "meaning": "detail on demand",
+          "target": "node/task",
+          "description": "probe PID brief actions"
+        }
+      ],
+      "default_negative_constraints": [
+        "no card sprawl",
+        "no wasted whitespace 1440+"
+      ],
+      "implementation_hint": "grid 1px borders flat dark"
+    },
+    {
+      "phrase": "ai slop",
+      "aliases": [
+        "slop",
+        "generic"
+      ],
+      "domain": "universal",
+      "category": "ux",
+      "default": true,
+      "replacements": [
+        {
+          "term": "scoped technique",
+          "meaning": "effect named target only",
+          "target": "every effect",
+          "description": "term-target-description-negative"
+        },
+        {
+          "term": "verification gate",
+          "meaning": "pass/fail checks",
+          "target": "deliverable",
+          "description": "evidence before done"
+        }
+      ],
+      "default_negative_constraints": [
+        "no global bleed",
+        "no filler"
+      ],
+      "implementation_hint": "6-part schema"
+    },
+    {
+      "phrase": "polished",
+      "aliases": [
+        "premium",
+        "high quality"
+      ],
+      "domain": "universal",
+      "category": "visual",
+      "default": false,
+      "replacements": [
+        {
+          "term": "material honesty",
+          "meaning": "behaviour matches material",
+          "target": "hero surfaces",
+          "description": "one story/surface"
+        },
+        {
+          "term": "hierarchy audit",
+          "meaning": "attention order",
+          "target": "layout",
+          "description": "squint test"
+        }
+      ],
+      "default_negative_constraints": [
+        "no decoration without function"
+      ],
+      "implementation_hint": "before/after screenshots"
+    },
+    {
+      "phrase": "fast model",
+      "aliases": [
+        "faster inference",
+        "speed up model",
+        "optimize inference"
+      ],
+      "domain": "local-inference",
+      "category": "architecture",
+      "default": true,
+      "replacements": [
+        {
+          "term": "decode tok/s",
+          "meaning": "generation throughput",
+          "target": "decode loop",
+          "description": "report with ctx/batch/W, never bare"
+        },
+        {
+          "term": "prefill tok/s",
+          "meaning": "prompt processing throughput",
+          "target": "prompt ingestion",
+          "description": "separate from decode"
+        },
+        {
+          "term": "TTFT",
+          "meaning": "time to first token",
+          "target": "request path",
+          "description": "p50/p95 at stated prompt length"
+        },
+        {
+          "term": "speculative decoding",
+          "meaning": "draft proposes, target verifies",
+          "target": "decode",
+          "description": "acceptance rate + net tok/s"
+        }
+      ],
+      "default_negative_constraints": [
+        "no bare tok/s without ctx/W/hardware",
+        "no speed claim without quality gate"
+      ],
+      "implementation_hint": "same-protocol bench, serial CPU runs"
+    },
+    {
+      "phrase": "smaller model",
+      "aliases": [
+        "compress model",
+        "shrink model"
+      ],
+      "domain": "local-inference",
+      "category": "architecture",
+      "default": true,
+      "replacements": [
+        {
+          "term": "quantization",
+          "meaning": "lower bits/weight",
+          "target": "weights",
+          "description": "name scheme e.g. Q4_K_M/IQ, exact GB"
+        },
+        {
+          "term": "KLD gate",
+          "meaning": "distribution drift vs reference",
+          "target": "quality",
+          "description": "KLD<=0.10 and top-1 reported"
+        },
+        {
+          "term": "MoE active params",
+          "meaning": "params computed per token",
+          "target": "routing",
+          "description": "total vs active both stated"
+        }
+      ],
+      "default_negative_constraints": [
+        "no size claim without resident RAM",
+        "no quality claim without held-out eval"
+      ],
+      "implementation_hint": "equal-byte A/B vs incumbent"
+    },
+    {
+      "phrase": "long context",
+      "aliases": [
+        "bigger context",
+        "128k context"
+      ],
+      "domain": "local-inference",
+      "category": "data",
+      "default": false,
+      "replacements": [
+        {
+          "term": "KV cache budget",
+          "meaning": "bytes/token x ctx x slots",
+          "target": "memory",
+          "description": "q8/q4 KV stated"
+        },
+        {
+          "term": "context slots",
+          "meaning": "parallel sequences share ctx",
+          "target": "serving",
+          "description": "ctx per slot, not headline total"
+        },
+        {
+          "term": "needle/retrieval eval",
+          "meaning": "recall at depth",
+          "target": "quality",
+          "description": "position-stratified score"
+        }
+      ],
+      "default_negative_constraints": [
+        "no ctx headline without per-slot ctx",
+        "no extrapolation without eval"
+      ],
+      "implementation_hint": "ctx sweep with RAM + tok/s decay"
+    },
+    {
+      "phrase": "smart local model",
+      "aliases": [
+        "good local ai",
+        "local agent"
+      ],
+      "domain": "local-inference",
+      "category": "ux",
+      "default": true,
+      "replacements": [
+        {
+          "term": "grammar-constrained decoding",
+          "meaning": "schema-valid output enforced",
+          "target": "tool calls/JSON",
+          "description": "parse-failure rate measured"
+        },
+        {
+          "term": "tool-call eval",
+          "meaning": "correct tool+args rate",
+          "target": "agent loop",
+          "description": "held-out tasks, exact-match args"
+        },
+        {
+          "term": "context budget",
+          "meaning": "prompt tokens reserved per section",
+          "target": "agent prompt",
+          "description": "progressive disclosure, no bank preload"
+        }
+      ],
+      "default_negative_constraints": [
+        "no free-form tool JSON",
+        "no demo-only quality claim"
+      ],
+      "implementation_hint": "validator + fallback template"
+    }
+  ]
+}
