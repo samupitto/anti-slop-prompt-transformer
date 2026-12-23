@@ -1,0 +1,132 @@
+{
+ "techniques": [
+  {
+   "phrase": "ai slop",
+   "aliases": [
+    "slop",
+    "generic",
+    "zero-slop",
+    "zero slop",
+    "anti-slop",
+    "antislop"
+   ],
+   "category": "ux",
+   "default": true,
+   "replacements": [
+    {
+     "term": "scoped technique",
+     "meaning": "effect named target only",
+     "target": "every effect",
+     "description": "term-target-description-negative"
+    },
+    {
+     "term": "verification gate",
+     "meaning": "pass/fail checks",
+     "target": "deliverable",
+     "description": "evidence before done"
+    }
+   ],
+   "default_negative_constraints": [
+    "no global bleed",
+    "no filler"
+   ],
+   "implementation_hint": "6-part schema",
+   "scrub": [
+    "zero-slop",
+    "zero slop",
+    "ai slop",
+    "generic",
+    "slop"
+   ]
+  },
+  {
+   "phrase": "polished",
+   "aliases": [
+    "premium",
+    "high quality",
+    "super premium",
+    "fatta bene",
+    "fatto bene",
+    "curatissima"
+   ],
+   "category": "visual",
+   "default": false,
+   "replacements": [
+    {
+     "term": "material honesty",
+     "meaning": "behaviour matches material",
+     "target": "hero surfaces",
+     "description": "one story/surface"
+    },
+    {
+     "term": "hierarchy audit",
+     "meaning": "attention order",
+     "target": "layout",
+     "description": "squint test"
+    }
+   ],
+   "default_negative_constraints": [
+    "no decoration without function"
+   ],
+   "implementation_hint": "before/after screenshots",
+   "scrub": [
+    "super premium",
+    "high quality",
+    "fatta bene",
+    "fatto bene",
+    "curatissima",
+    "polished",
+    "premium"
+   ]
+  },
+  {
+   "phrase": "crafted with love",
+   "aliases": [
+    "creata con amore",
+    "fatta con amore",
+    "made with love",
+    "crafted"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "specific verifiable copy",
+     "meaning": "facts: origin, times, names, numbers",
+     "target": "user-facing copy",
+     "description": "every claim checkable; no filler sentiment"
+    }
+   ],
+   "default_negative_constraints": [
+    "no filler copy even in debug notes shipped to users"
+   ],
+   "implementation_hint": "copy contract: claim -> evidence",
+   "scrub": [
+    "crafted with love",
+    "creata con amore",
+    "fatta con amore",
+    "made with love"
+   ]
+  },
+  {
+   "phrase": "emoji icons",
+   "aliases": [
+    "emoji",
+    "emoticon"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "inline SVG icon set",
+     "meaning": "one stroke weight, currentColor",
+     "target": "icon slots only",
+     "description": "accessible name on every icon"
+    }
+   ],
+   "default_negative_constraints": [
+    "no emoji as icons"
+   ],
+   "implementation_hint": "pure SVG, aria-label required",
+   "scrub": []
+  }
+ ]
+}

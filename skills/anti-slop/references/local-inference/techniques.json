@@ -1,0 +1,579 @@
+{
+ "techniques": [
+  {
+   "phrase": "fast model",
+   "aliases": [
+    "faster inference",
+    "speed up model",
+    "optimize inference",
+    "modello veloce",
+    "modello locale veloce",
+    "modello piu veloce",
+    "modello locale piu veloce",
+    "faster local model",
+    "faster model"
+   ],
+   "category": "architecture",
+   "default": true,
+   "replacements": [
+    {
+     "term": "decode tok/s",
+     "meaning": "generation throughput",
+     "target": "decode loop",
+     "description": "report with ctx/batch/W, never bare"
+    },
+    {
+     "term": "prefill tok/s",
+     "meaning": "prompt processing throughput",
+     "target": "prompt ingestion",
+     "description": "separate from decode"
+    },
+    {
+     "term": "TTFT",
+     "meaning": "time to first token",
+     "target": "request path",
+     "description": "p50/p95 at stated prompt length"
+    },
+    {
+     "term": "speculative decoding",
+     "meaning": "draft proposes, target verifies",
+     "target": "decode",
+     "description": "acceptance rate + net tok/s"
+    }
+   ],
+   "default_negative_constraints": [
+    "no bare tok/s without ctx/W/hardware",
+    "no speed claim without quality gate"
+   ],
+   "implementation_hint": "same-protocol bench, serial CPU runs",
+   "scrub": []
+  },
+  {
+   "phrase": "smaller model",
+   "aliases": [
+    "compress model",
+    "shrink model"
+   ],
+   "category": "architecture",
+   "default": true,
+   "replacements": [
+    {
+     "term": "quantization",
+     "meaning": "lower bits/weight",
+     "target": "weights",
+     "description": "name scheme e.g. Q4_K_M/IQ, exact GB"
+    },
+    {
+     "term": "KLD gate",
+     "meaning": "distribution drift vs reference",
+     "target": "quality",
+     "description": "KLD<=0.10 and top-1 reported"
+    },
+    {
+     "term": "MoE active params",
+     "meaning": "params computed per token",
+     "target": "routing",
+     "description": "total vs active both stated"
+    }
+   ],
+   "default_negative_constraints": [
+    "no size claim without resident RAM",
+    "no quality claim without held-out eval"
+   ],
+   "implementation_hint": "equal-byte A/B vs incumbent",
+   "scrub": []
+  },
+  {
+   "phrase": "long context",
+   "aliases": [
+    "bigger context",
+    "128k context"
+   ],
+   "category": "data",
+   "default": false,
+   "replacements": [
+    {
+     "term": "KV cache budget",
+     "meaning": "bytes/token x ctx x slots",
+     "target": "memory",
+     "description": "q8/q4 KV stated"
+    },
+    {
+     "term": "context slots",
+     "meaning": "parallel sequences share ctx",
+     "target": "serving",
+     "description": "ctx per slot, not headline total"
+    },
+    {
+     "term": "needle/retrieval eval",
+     "meaning": "recall at depth",
+     "target": "quality",
+     "description": "position-stratified score"
+    }
+   ],
+   "default_negative_constraints": [
+    "no ctx headline without per-slot ctx",
+    "no extrapolation without eval"
+   ],
+   "implementation_hint": "ctx sweep with RAM + tok/s decay",
+   "scrub": []
+  },
+  {
+   "phrase": "smart local model",
+   "aliases": [
+    "good local ai",
+    "local agent"
+   ],
+   "category": "ux",
+   "default": true,
+   "replacements": [
+    {
+     "term": "grammar-constrained decoding",
+     "meaning": "schema-valid output enforced",
+     "target": "tool calls/JSON",
+     "description": "parse-failure rate measured"
+    },
+    {
+     "term": "tool-call eval",
+     "meaning": "correct tool+args rate",
+     "target": "agent loop",
+     "description": "held-out tasks, exact-match args"
+    },
+    {
+     "term": "context budget",
+     "meaning": "prompt tokens reserved per section",
+     "target": "agent prompt",
+     "description": "progressive disclosure, no bank preload"
+    }
+   ],
+   "default_negative_constraints": [
+    "no free-form tool JSON",
+    "no demo-only quality claim"
+   ],
+   "implementation_hint": "validator + fallback template",
+   "scrub": [
+    "smart"
+   ]
+  },
+  {
+   "phrase": "smooth streaming",
+   "aliases": [
+    "streaming fluido",
+    "token streaming"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "TPOT budget",
+     "meaning": "time per output token",
+     "target": "token stream",
+     "description": "p95 TPOT named with ctx and wattage"
+    },
+    {
+     "term": "goodput metric",
+     "meaning": "useful tokens meeting SLO",
+     "target": "inference endpoint",
+     "description": "goodput at latency SLO, not raw throughput"
+    }
+   ],
+   "default_negative_constraints": [
+    "no tokens-per-second claim without ctx/wattage",
+    "no buffering hiding TTFT"
+   ],
+   "implementation_hint": "streaming contract",
+   "scrub": [
+    "smooth streaming",
+    "streaming fluido",
+    "token streaming"
+   ]
+  },
+  {
+   "phrase": "cheap inference",
+   "aliases": [
+    "inferenza economica",
+    "inferenza a basso costo"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "prefix-cache hit rate",
+     "meaning": "reused prompt fraction",
+     "target": "inference server",
+     "description": "measured hit rate, target 75-90% shared prefix"
+    },
+    {
+     "term": "cost per accepted task",
+     "meaning": "energy/time per passing output",
+     "target": "local lane",
+     "description": "gate pass rate in denominator"
+    }
+   ],
+   "default_negative_constraints": [
+    "no cost claim without wattage and quality gate",
+    "no cache hit assumed unmeasured"
+   ],
+   "implementation_hint": "cost contract",
+   "scrub": [
+    "cheap inference",
+    "inferenza economica",
+    "inferenza a basso costo"
+   ]
+  },
+  {
+   "phrase": "reliable agent",
+   "aliases": [
+    "agente affidabile",
+    "agente stabile"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "hard budgets",
+     "meaning": "tokens time steps cost ceilings",
+     "target": "agent run",
+     "description": "4 budgets enforced, stop with evidence"
+    },
+    {
+     "term": "loop detection",
+     "meaning": "repeated state/action hash",
+     "target": "agent trajectory",
+     "description": "same hash 3x = halt and report"
+    }
+   ],
+   "default_negative_constraints": [
+    "no retry without idempotency key",
+    "no loop without budget cap"
+   ],
+   "implementation_hint": "agent contract",
+   "scrub": [
+    "reliable agent",
+    "agente affidabile",
+    "agente stabile"
+   ]
+  },
+  {
+   "phrase": "lightweight model",
+   "aliases": [
+    "modello leggero",
+    "runs on my pc",
+    "gira sul mio pc"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "memory fit budget",
+     "meaning": "weights+KV+overhead vs RAM",
+     "target": "local deployment",
+     "description": "GiB weights, KiB/token KV, >=10% headroom at max ctx"
+    },
+    {
+     "term": "active vs total params",
+     "meaning": "MoE compute vs storage",
+     "target": "model card",
+     "description": "both numbers, bits per weight named"
+    }
+   ],
+   "default_negative_constraints": [
+    "no size claim without KV cache",
+    "no context claim without memory headroom"
+   ],
+   "implementation_hint": "memory budget",
+   "scrub": [
+    "lightweight model",
+    "modello leggero",
+    "runs on my pc",
+    "gira sul mio pc"
+   ]
+  },
+  {
+   "phrase": "no quality loss",
+   "aliases": [
+    "nessuna perdita di qualita",
+    "near gpt-4",
+    "qualita invariata"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "quantization delta report",
+     "meaning": "score/KLD/flip vs full precision",
+     "target": "quantized candidate",
+     "description": "benchmark+version, n, pass@1, KLD, answer-flip rate by slice"
+    }
+   ],
+   "default_negative_constraints": [
+    "no quality claim without named benchmark",
+    "no delta without sample size"
+   ],
+   "implementation_hint": "quality gate",
+   "scrub": [
+    "no quality loss",
+    "nessuna perdita di qualita",
+    "near gpt-4",
+    "qualita invariata"
+   ]
+  },
+  {
+   "phrase": "tok/s claim",
+   "aliases": [
+    "fa x tok/s",
+    "piu veloce",
+    "faster tok/s"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "prefill/decode split report",
+     "meaning": "separate bottlenecks reported separately",
+     "target": "inference benchmark",
+     "description": "prefill+decode tok/s, prompt/ctx/output/batch, median+IQR, J/token if efficiency"
+    }
+   ],
+   "default_negative_constraints": [
+    "no decode number without ctx/batch/wattage",
+    "no ranking at batch1 generalized to batch N"
+   ],
+   "implementation_hint": "bench protocol",
+   "scrub": [
+    "tok/s claim",
+    "fa x tok/s",
+    "piu veloce",
+    "faster tok/s"
+   ]
+  },
+  {
+   "phrase": "effective context",
+   "aliases": [
+    "contesto efficace",
+    "supports 128k",
+    "supporta 128k"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "effective-context eval",
+     "meaning": "score vs length and depth",
+     "target": "long-context model",
+     "description": "multi-needle/hop/aggregation at 4k-128k, KV byte/token, concurrency at ctx"
+    }
+   ],
+   "default_negative_constraints": [
+    "no claimed context as usable context",
+    "no single-needle proof"
+   ],
+   "implementation_hint": "RULER-style eval",
+   "scrub": []
+  },
+  {
+   "phrase": "free speculative decoding",
+   "aliases": [
+    "speculative decoding gratis",
+    "2-3x gratis"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "acceptance-rate contract",
+     "meaning": "alpha draft acceptance vs draft cost",
+     "target": "speculative decoding",
+     "description": "alpha, gamma, mean accepted length, measured speedup at batch N; need alpha>cost"
+    }
+   ],
+   "default_negative_constraints": [
+    "no speedup claim without acceptance rate",
+    "no speculative at saturated batch unmeasured"
+   ],
+   "implementation_hint": "speculative contract",
+   "scrub": [
+    "free speculative decoding",
+    "speculative decoding gratis",
+    "2-3x gratis"
+   ]
+  },
+  {
+   "phrase": "gpu utilization",
+   "aliases": [
+    "gpu al 95%",
+    "kernel ottimizzato",
+    "optimized kernel"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "roofline MFU/MBU",
+     "meaning": "compute vs bandwidth bound position",
+     "target": "inference kernel",
+     "description": "arithmetic intensity vs ridge point, MFU prefill, MBU decode, us/token"
+    }
+   ],
+   "default_negative_constraints": [
+    "no utilization as efficiency proof",
+    "no MFU lens for batch-1 decode"
+   ],
+   "implementation_hint": "roofline contract",
+   "scrub": [
+    "gpu utilization",
+    "gpu al 95%",
+    "kernel ottimizzato",
+    "optimized kernel"
+   ]
+  },
+  {
+   "phrase": "multi-agent swarm",
+   "aliases": [
+    "swarm di agenti",
+    "multi-agent",
+    "multi agent"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "pass^k agent eval",
+     "meaning": "all-k-runs success, cost per solved task",
+     "target": "multi-agent system",
+     "description": "pass^5/8, token/task vs single agent, p50/p99 latency, independent-subtask share"
+    }
+   ],
+   "default_negative_constraints": [
+    "no swarm without token multiplier measured",
+    "no parallel agents on shared-context coding unproven"
+   ],
+   "implementation_hint": "agent eval",
+   "scrub": []
+  },
+  {
+   "phrase": "more context and tools",
+   "aliases": [
+    "piu contesto",
+    "more tools",
+    "rag migliora"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "high-signal token ratio",
+     "meaning": "useful tokens over total context",
+     "target": "agent context",
+     "description": "tool output cap per call, retrieval recall@k/precision@k, recovery rate after tool error"
+    }
+   ],
+   "default_negative_constraints": [
+    "no preload diluting attention unmeasured",
+    "no compaction without state-preservation test"
+   ],
+   "implementation_hint": "context budget",
+   "scrub": [
+    "more context and tools",
+    "piu contesto",
+    "more tools",
+    "rag migliora"
+   ]
+  },
+  {
+   "phrase": "delegate to agents",
+   "aliases": [
+    "delega agli agenti",
+    "dispatch to agent",
+    "dispatch_to"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "dispatch_to vs hand_off_to",
+     "meaning": "return-result vs transfer-turn delegation",
+     "target": "commander agent",
+     "description": "dispatch_to returns result+next step; hand_off_to ends commander turn, agent answers"
+    },
+    {
+     "term": "run_worker isolation",
+     "meaning": "anonymous subtask, no history/skills",
+     "target": "parallel subtasks",
+     "description": "private input/result, concurrent slots capped, commander-only dispatch"
+    }
+   ],
+   "default_negative_constraints": [
+    "no dispatch without named next action for commander",
+    "no worker holding dispatch tools (deadlock)"
+   ],
+   "implementation_hint": "Orkas dispatch verbs",
+   "scrub": []
+  },
+  {
+   "phrase": "agent team commander",
+   "aliases": [
+    "commander agent",
+    "team di agenti",
+    "orkas"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "deterministic admission rules",
+     "meaning": "queue starts only when rules pass",
+     "target": "agent scheduler",
+     "description": "same-actor serial, per-session cap, named-task gate; queued != completed"
+    },
+    {
+     "term": "dispatch concurrency semaphore",
+     "meaning": "bounded parallel dispatch slots",
+     "target": "nested agent runs",
+     "description": "global+nested caps named (e.g. 10/4), deadlock-free by commander-only dispatch"
+    }
+   ],
+   "default_negative_constraints": [
+    "no specialist without skills/memory/tools named",
+    "no queued task reported as done"
+   ],
+   "implementation_hint": "admission rules",
+   "scrub": []
+  },
+  {
+   "phrase": "auto-advance tasks",
+   "aliases": [
+    "auto advance",
+    "task automatici agenti"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "claim-confirm task board",
+     "meaning": "agents claim, human confirms completion",
+     "target": "project to-dos",
+     "description": "auto-advance cap/day named, done only after confirmation, cancel per task"
+    }
+   ],
+   "default_negative_constraints": [
+    "no auto-complete without human confirmation state",
+    "no unbounded daily auto tasks"
+   ],
+   "implementation_hint": "task board contract",
+   "scrub": []
+  },
+  {
+   "phrase": "self-improving agent",
+   "aliases": [
+    "agente che si migliora",
+    "self improvement agent"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "idle reflection competence file",
+     "meaning": "background review writes self-assessment",
+     "target": "specialist agent",
+     "description": "cooldown-gated, COMPETENCE/strategies/skill outputs, evidence-linked"
+    }
+   ],
+   "default_negative_constraints": [
+    "no reflection without cooldown",
+    "no competence claim without evidence"
+   ],
+   "implementation_hint": "idle reflection",
+   "scrub": [
+    "self-improving agent",
+    "agente che si migliora",
+    "self improvement agent"
+   ]
+  }
+ ]
+}

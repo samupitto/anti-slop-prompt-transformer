@@ -1,0 +1,17 @@
+{
+  "id": "text",
+  "domain": null,
+  "extends": "_base",
+  "visual": false,
+  "signals": {},
+  "variants": {
+    "email": {
+      "contract": "Subject line, one call to action, sender and audience stated; offer terms are real or left out.",
+      "gate": "Reads correctly as plain text; every link and offer verified; opt-out line when it is marketing."
+    },
+    "essay": {
+      "contract": "Thesis in the opening; each claim is sourced or marked as opinion; strongest counter-argument answered.",
+      "gate": "Each paragraph supports the thesis; every citation exists and says what is claimed."
+    }
+  }
+}

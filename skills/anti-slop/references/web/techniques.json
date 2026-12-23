@@ -1,0 +1,1154 @@
+{
+ "techniques": [
+  {
+   "phrase": "cozy",
+   "aliases": [
+    "warm",
+    "inviting",
+    "accogliente",
+    "calda e accogliente"
+   ],
+   "category": "visual",
+   "default": true,
+   "replacements": [
+    {
+     "term": "cloth-fuzz grazing sheen",
+     "meaning": "velvet matte centre edge sheen",
+     "target": "hero/story band",
+     "description": "thread warp/weft"
+    },
+    {
+     "term": "megalights",
+     "meaning": "many warm point glows",
+     "target": "pendants hero/gallery",
+     "description": "fixtures visible, pools not blobs"
+    },
+    {
+     "term": "clearcoat glaze",
+     "meaning": "gloss over matte",
+     "target": "menu cards",
+     "description": "ceramic top-edge highlight"
+    }
+   ],
+   "default_negative_constraints": [
+    "no plastic specular",
+    "no pastel blobs",
+    "no sheen on text"
+   ],
+   "implementation_hint": "pure CSS/SVG",
+   "scrub": [
+    "calda e accogliente",
+    "cozy",
+    "inviting",
+    "accogliente",
+    "caldo",
+    "calda",
+    "warm"
+   ]
+  },
+  {
+   "phrase": "sleek",
+   "aliases": [
+    "super modern",
+    "modern",
+    "trendy",
+    "awesome",
+    "stunning",
+    "super moderna",
+    "modernissima",
+    "super moderno",
+    "accattivante",
+    "bellissima",
+    "bellissimo"
+   ],
+   "category": "visual",
+   "default": true,
+   "replacements": [
+    {
+     "term": "editorial typography",
+     "meaning": "optical sizing/measure/hairlines",
+     "target": "headlines/body",
+     "description": "clamp scale 45-75ch"
+    },
+    {
+     "term": "vertical rhythm",
+     "meaning": "baseline spacing scale",
+     "target": "sections",
+     "description": "4/8pt tokens"
+    },
+    {
+     "term": "environment-mapped metal",
+     "meaning": "warm reflected gradient",
+     "target": "brass accents",
+     "description": "light-side brighter"
+    }
+   ],
+   "default_negative_constraints": [
+    "no purple-pink gradient",
+    "no gradient headlines"
+   ],
+   "implementation_hint": "CSS custom properties clamp()",
+   "scrub": [
+    "super modern",
+    "super moderna",
+    "super moderno",
+    "modernissima",
+    "sleek",
+    "trendy",
+    "awesome",
+    "stunning",
+    "accattivante",
+    "bellissima",
+    "bellissimo",
+    "modern",
+    "moderna",
+    "moderno",
+    "elegante",
+    "elegant"
+   ]
+  },
+  {
+   "phrase": "glassmorphism",
+   "aliases": [
+    "glass",
+    "frosted",
+    "viola-rosa",
+    "viola rosa",
+    "purple-pink",
+    "piena di effetti",
+    "effetti ovunque"
+   ],
+   "category": "visual",
+   "default": false,
+   "replacements": [
+    {
+     "term": "refraction backdrop blur",
+     "meaning": "frosted transmission saturation",
+     "target": "sticky nav + hero chip",
+     "description": "1px edge contrast>=4.5:1"
+    }
+   ],
+   "default_negative_constraints": [
+    "no glass every card"
+   ],
+   "implementation_hint": "backdrop-filter + fallback",
+   "scrub": [
+    "piena di effetti",
+    "effetti ovunque",
+    "effetti wow",
+    "wow effects",
+    "effetto wow"
+   ]
+  },
+  {
+   "phrase": "cool animations",
+   "aliases": [
+    "animations",
+    "engaging",
+    "animazioni rimbalzanti",
+    "rimbalzanti",
+    "bouncy animations",
+    "micro-animazione spring",
+    "micro animazione",
+    "animazioni",
+    "animazione",
+    "animation",
+    "animate",
+    "animated"
+   ],
+   "category": "motion",
+   "default": true,
+   "replacements": [
+    {
+     "term": "transform/opacity motion",
+     "meaning": "compositor-only",
+     "target": "reveals/hover",
+     "description": "CLS~0"
+    },
+    {
+     "term": "staggered reveal",
+     "meaning": "hierarchy sequence",
+     "target": "section children",
+     "description": "60-90ms once"
+    },
+    {
+     "term": "reduced-motion variant",
+     "meaning": "static equivalent",
+     "target": "all motion",
+     "description": "prefers-reduced-motion"
+    }
+   ],
+   "default_negative_constraints": [
+    "no layout-moving animation"
+   ],
+   "implementation_hint": "CSS + IntersectionObserver",
+   "scrub": [
+    "cool animations",
+    "cool",
+    "engaging",
+    "super engaging"
+   ]
+  },
+  {
+   "phrase": "user-friendly",
+   "aliases": [
+    "intuitive",
+    "intuitiva ma potente",
+    "intuitivo ma potente",
+    "facile da usare"
+   ],
+   "category": "ux",
+   "default": true,
+   "replacements": [
+    {
+     "term": "ARIA tablist",
+     "meaning": "semantic keyboard tabs",
+     "target": "interactive menu",
+     "description": "arrows aria-selected focus"
+    },
+    {
+     "term": "focus ring system",
+     "meaning": "visible focus",
+     "target": "interactives",
+     "description": "2px offset ring"
+    },
+    {
+     "term": "specific copy",
+     "meaning": "concrete facts",
+     "target": "copy",
+     "description": "origin/times/place"
+    }
+   ],
+   "default_negative_constraints": [
+    "no emoji icons",
+    "no hover-only"
+   ],
+   "implementation_hint": "inline SVG one stroke",
+   "scrub": [
+    "intuitiva ma potente",
+    "intuitivo ma potente",
+    "facile da usare",
+    "user-friendly",
+    "user friendly",
+    "intuitive"
+   ]
+  },
+  {
+   "phrase": "conversion",
+   "aliases": [
+    "marketing page",
+    "copy accattivante",
+    "testo accattivante"
+   ],
+   "category": "ux",
+   "default": false,
+   "replacements": [
+    {
+     "term": "single primary CTA",
+     "meaning": "one dominant action/viewport",
+     "target": "hero/closing",
+     "description": "secondary subordinate"
+    },
+    {
+     "term": "proof block",
+     "meaning": "evidence near claim",
+     "target": "story/menu",
+     "description": "numbers names dates"
+    }
+   ],
+   "default_negative_constraints": [
+    "no competing CTAs",
+    "no invented testimonials"
+   ],
+   "implementation_hint": "targets>=44px",
+   "scrub": [
+    "copy accattivante",
+    "testo accattivante"
+   ]
+  },
+  {
+   "phrase": "readable typography",
+   "aliases": [
+    "tipografia leggibile",
+    "testo leggibile"
+   ],
+   "category": "typography",
+   "replacements": [
+    {
+     "term": "editorial measure",
+     "meaning": "line length in characters",
+     "target": "body copy",
+     "description": "45-75ch, 66ch target"
+    },
+    {
+     "term": "leading ratio",
+     "meaning": "line-height relative to size",
+     "target": "paragraphs",
+     "description": "1.4-1.6 body, tighter display"
+    }
+   ],
+   "default_negative_constraints": [
+    "no measure over 75ch for body",
+    "no light gray body text"
+   ],
+   "implementation_hint": "type tokens",
+   "scrub": [
+    "readable typography",
+    "tipografia leggibile",
+    "testo leggibile"
+   ]
+  },
+  {
+   "phrase": "responsive layout",
+   "aliases": [
+    "layout responsive",
+    "design responsive"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "fluid clamp scale",
+     "meaning": "sizes interpolate with viewport",
+     "target": "type and spacing",
+     "description": "clamp(min, vw, max) tokens, no jumps"
+    },
+    {
+     "term": "container queries",
+     "meaning": "components respond to own width",
+     "target": "cards and panels",
+     "description": "breakpoints on container, not only viewport"
+    }
+   ],
+   "default_negative_constraints": [
+    "no horizontal scroll at 320px",
+    "no breakpoint that only shrinks desktop"
+   ],
+   "implementation_hint": "fluid grid",
+   "scrub": []
+  },
+  {
+   "phrase": "bento grid",
+   "aliases": [
+    "griglia bento",
+    "bento layout"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "evidence tile hierarchy",
+     "meaning": "tile size ranks proof strength",
+     "target": "feature section",
+     "description": "largest tile = strongest proof, each tile one claim"
+    }
+   ],
+   "default_negative_constraints": [
+    "no tile without evidence or function",
+    "no equal tiles hiding hierarchy"
+   ],
+   "implementation_hint": "evidence tiles",
+   "scrub": []
+  },
+  {
+   "phrase": "minimal clean",
+   "aliases": [
+    "minimalista",
+    "pulito e minimal",
+    "clean minimal"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "whitespace rhythm",
+     "meaning": "spacing scale creates grouping",
+     "target": "page sections",
+     "description": "4/8pt scale, group gaps 2x item gaps"
+    },
+    {
+     "term": "affordance floor",
+     "meaning": "controls still look interactive",
+     "target": "buttons and links",
+     "description": "border/fill/underline survives minimalism"
+    }
+   ],
+   "default_negative_constraints": [
+    "no whitespace removing needed affordances",
+    "no icon-only controls without labels"
+   ],
+   "implementation_hint": "visual hierarchy",
+   "scrub": [
+    "minimal clean",
+    "minimalista",
+    "pulito e minimal",
+    "clean minimal",
+    "minimal"
+   ]
+  },
+  {
+   "phrase": "dark mode",
+   "aliases": [
+    "modalita scura",
+    "tema scuro"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "dark surface elevation",
+     "meaning": "lighter surfaces = higher layer",
+     "target": "cards and modals",
+     "description": "3 surface steps, contrast rechecked per step"
+    },
+    {
+     "term": "desaturated accent on dark",
+     "meaning": "reduce chroma for dark surfaces",
+     "target": "accent colors",
+     "description": "contrast 4.5:1 verified in both themes"
+    }
+   ],
+   "default_negative_constraints": [
+    "no pure black background with pure white text",
+    "no elevation by shadow alone on dark"
+   ],
+   "implementation_hint": "theme tokens",
+   "scrub": []
+  },
+  {
+   "phrase": "grainy texture",
+   "aliases": [
+    "texture granulosa",
+    "effetto grana",
+    "film grain"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "static SVG noise",
+     "meaning": "feTurbulence grain layer",
+     "target": "hero/background only",
+     "description": "opacity 0.04-0.08, pointer-events none, static"
+    }
+   ],
+   "default_negative_constraints": [
+    "no grain over body text",
+    "no animated grain causing distraction"
+   ],
+   "implementation_hint": "SVG noise overlay",
+   "scrub": []
+  },
+  {
+   "phrase": "vibrant colors",
+   "aliases": [
+    "colori vivaci",
+    "colori vibranti"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "60-30-10 color roles",
+     "meaning": "dominant/support/accent proportions",
+     "target": "page palette",
+     "description": "accent under 10%, roles named as tokens"
+    },
+    {
+     "term": "OKLCH palette steps",
+     "meaning": "perceptual lightness scale",
+     "target": "brand colors",
+     "description": "equal-lightness steps, gamut-checked"
+    }
+   ],
+   "default_negative_constraints": [
+    "no saturated background behind body text",
+    "no rainbow palette without roles"
+   ],
+   "implementation_hint": "color roles",
+   "scrub": [
+    "vibrant colors",
+    "colori vivaci",
+    "colori vibranti"
+   ]
+  },
+  {
+   "phrase": "parallax",
+   "aliases": [
+    "effetto parallasse",
+    "parallax scrolling"
+   ],
+   "category": "motion",
+   "replacements": [
+    {
+     "term": "depth-layer parallax",
+     "meaning": "background moves slower than foreground",
+     "target": "hero layers only",
+     "description": "max 0.3 ratio, transform-only, reduced-motion off"
+    }
+   ],
+   "default_negative_constraints": [
+    "no parallax on text columns",
+    "no motion without reduced-motion off switch"
+   ],
+   "implementation_hint": "transform-only motion",
+   "scrub": []
+  },
+  {
+   "phrase": "smooth scrolling",
+   "aliases": [
+    "scorrimento fluido",
+    "scroll fluido"
+   ],
+   "category": "motion",
+   "replacements": [
+    {
+     "term": "scroll-margin anchor offset",
+     "meaning": "anchors clear sticky header",
+     "target": "in-page navigation",
+     "description": "scroll-margin-top equals header height"
+    },
+    {
+     "term": "native scroll preservation",
+     "meaning": "no hijacked wheel physics",
+     "target": "whole page",
+     "description": "scroll-behavior smooth only for anchors"
+    }
+   ],
+   "default_negative_constraints": [
+    "no scroll-jacking native wheel",
+    "no anchor jump without focus move"
+   ],
+   "implementation_hint": "scroll contract",
+   "scrub": [
+    "smooth scrolling",
+    "scorrimento fluido",
+    "scroll fluido"
+   ]
+  },
+  {
+   "phrase": "fast website",
+   "aliases": [
+    "sito veloce",
+    "sito velocissimo",
+    "performance web"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "Core Web Vitals budget",
+     "meaning": "LCP/INP/CLS thresholds",
+     "target": "page load",
+     "description": "LCP<=2.5s INP<=200ms CLS<=0.1 at p75"
+    },
+    {
+     "term": "critical CSS inline",
+     "meaning": "above-fold styles in head",
+     "target": "first paint",
+     "description": "rest deferred, font-display swap"
+    }
+   ],
+   "default_negative_constraints": [
+    "no speed claim without field data",
+    "no hero image without dimensions"
+   ],
+   "implementation_hint": "Core Web Vitals budget",
+   "scrub": [
+    "fast website",
+    "sito veloce",
+    "sito velocissimo",
+    "performance web"
+   ]
+  },
+  {
+   "phrase": "seamless loading",
+   "aliases": [
+    "caricamento fluido",
+    "loading seamless"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "skeleton screen",
+     "meaning": "placeholder matching final layout",
+     "target": "lists and cards",
+     "description": "same dimensions, CLS contribution zero"
+    },
+    {
+     "term": "optimistic UI with rollback",
+     "meaning": "act first, revert on failure",
+     "target": "likes and toggles",
+     "description": "error state restores prior value visibly"
+    }
+   ],
+   "default_negative_constraints": [
+    "no spinner for under 300ms waits",
+    "no layout shift when content lands"
+   ],
+   "implementation_hint": "loading states",
+   "scrub": [
+    "seamless loading",
+    "caricamento fluido",
+    "loading seamless"
+   ]
+  },
+  {
+   "phrase": "custom fonts",
+   "aliases": [
+    "font personalizzati",
+    "caratteri personalizzati"
+   ],
+   "category": "typography",
+   "replacements": [
+    {
+     "term": "subset + preload",
+     "meaning": "only used glyphs, early fetch",
+     "target": "display font",
+     "description": "woff2 subset, preload hero weight only"
+    },
+    {
+     "term": "fallback metric matching",
+     "meaning": "size-adjust fallback font",
+     "target": "body text",
+     "description": "CLS under 0.01 on font swap"
+    }
+   ],
+   "default_negative_constraints": [
+    "no more than 2 families without reason",
+    "no invisible text while font loads"
+   ],
+   "implementation_hint": "font loading contract",
+   "scrub": []
+  },
+  {
+   "phrase": "accessible website",
+   "aliases": [
+    "sito accessibile",
+    "accessibilita web"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "focus-visible ring",
+     "meaning": "keyboard focus always visible",
+     "target": "interactive elements",
+     "description": "2-3px ring, not obscured by sticky bars"
+    },
+    {
+     "term": "target size floor",
+     "meaning": "minimum hit area",
+     "target": "buttons and links",
+     "description": "24px AA minimum, 44px touch primary actions"
+    }
+   ],
+   "default_negative_constraints": [
+    "no focus outline removed",
+    "no touch target under 24px AA floor"
+   ],
+   "implementation_hint": "WCAG 2.2 AA",
+   "scrub": []
+  },
+  {
+   "phrase": "clear navigation",
+   "aliases": [
+    "navigazione chiara",
+    "menu chiaro"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "information scent labels",
+     "meaning": "labels predict destination content",
+     "target": "nav items",
+     "description": "user test: first click correct 8/10"
+    },
+    {
+     "term": "current-location indicator",
+     "meaning": "where am I in nav",
+     "target": "header and breadcrumbs",
+     "description": "aria-current plus visual state"
+    }
+   ],
+   "default_negative_constraints": [
+    "no label differing from destination title",
+    "no hidden nav on desktop without reason"
+   ],
+   "implementation_hint": "IA contract",
+   "scrub": [
+    "clear navigation",
+    "navigazione chiara",
+    "menu chiaro"
+   ]
+  },
+  {
+   "phrase": "simple form",
+   "aliases": [
+    "modulo semplice",
+    "form semplice"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "inline validation timing",
+     "meaning": "errors after blur, not typing",
+     "target": "form fields",
+     "description": "message names fix, aria-describedby linked"
+    },
+    {
+     "term": "single-column field flow",
+     "meaning": "one question per row",
+     "target": "checkout/signup",
+     "description": "labels above fields, autocomplete attributes"
+    }
+   ],
+   "default_negative_constraints": [
+    "no placeholder as only label",
+    "no error only by color"
+   ],
+   "implementation_hint": "form contract",
+   "scrub": [
+    "simple form",
+    "modulo semplice",
+    "form semplice"
+   ]
+  },
+  {
+   "phrase": "seamless checkout",
+   "aliases": [
+    "checkout fluido",
+    "pagamento semplice"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "guest checkout + cost upfront",
+     "meaning": "total visible from cart",
+     "target": "checkout flow",
+     "description": "shipping/tax estimated before payment step"
+    },
+    {
+     "term": "payment error recovery",
+     "meaning": "decline keeps entered data",
+     "target": "payment step",
+     "description": "field-level error, no form reset"
+    }
+   ],
+   "default_negative_constraints": [
+    "no surprise costs at final step",
+    "no forced account before payment"
+   ],
+   "implementation_hint": "checkout contract",
+   "scrub": [
+    "seamless checkout",
+    "checkout fluido",
+    "pagamento semplice"
+   ]
+  },
+  {
+   "phrase": "impactful hero",
+   "aliases": [
+    "hero impattante",
+    "sezione hero forte",
+    "hero section",
+    "sezione hero",
+    "hero"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "value-prop headline test",
+     "meaning": "who/what/proof in 5 seconds",
+     "target": "hero section",
+     "description": "stranger test passes, one primary CTA"
+    },
+    {
+     "term": "hero media budget",
+     "meaning": "image weight and dimensions",
+     "target": "hero visual",
+     "description": "under 200KB, explicit width/height"
+    }
+   ],
+   "default_negative_constraints": [
+    "no headline without concrete claim",
+    "no hero pushing CTA below fold on mobile"
+   ],
+   "implementation_hint": "hero contract",
+   "scrub": [
+    "impactful hero",
+    "hero impattante",
+    "sezione hero forte"
+   ]
+  },
+  {
+   "phrase": "visual hierarchy",
+   "aliases": [
+    "gerarchia visiva"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "squint test hierarchy",
+     "meaning": "blur reveals rank order",
+     "target": "page layout",
+     "description": "primary element identifiable blurred"
+    },
+    {
+     "term": "type scale ratio",
+     "meaning": "modular scale steps",
+     "target": "headings/body",
+     "description": "1.25 ratio, max 5 sizes per page"
+    }
+   ],
+   "default_negative_constraints": [
+    "no two elements competing as primary",
+    "no size rank contradicting importance"
+   ],
+   "implementation_hint": "hierarchy audit",
+   "scrub": []
+  },
+  {
+   "phrase": "mobile-first",
+   "aliases": [
+    "mobile first",
+    "pensato per mobile"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "min-width breakpoint ladder",
+     "meaning": "styles layer upward",
+     "target": "CSS architecture",
+     "description": "base = 360px layout, enhance at 768/1200"
+    }
+   ],
+   "default_negative_constraints": [
+    "no desktop feature silently dropped",
+    "no tap target under 44px primary"
+   ],
+   "implementation_hint": "progressive enhancement",
+   "scrub": []
+  },
+  {
+   "phrase": "pixel-perfect",
+   "aliases": [
+    "pixel perfect",
+    "perfetto al pixel"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "visual-regression tolerance",
+     "meaning": "diff thresholds per breakpoint",
+     "target": "page screenshots",
+     "description": "360/768/1280/1440, maxDiffPixelRatio<=0.01, animations off"
+    }
+   ],
+   "default_negative_constraints": [
+    "no pixel claim across fluid viewports",
+    "no dynamic content in diff baseline"
+   ],
+   "implementation_hint": "visual regression",
+   "scrub": [
+    "pixel-perfect",
+    "pixel perfect",
+    "perfetto al pixel"
+   ]
+  },
+  {
+   "phrase": "seo-friendly",
+   "aliases": [
+    "seo friendly",
+    "ottimizzato seo"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "indexability contract",
+     "meaning": "crawlable canonical sitemap rules",
+     "target": "landing pages",
+     "description": "self-canonical, sitemap, <=3 clicks from home, zero unintended noindex"
+    },
+    {
+     "term": "structured-data validity",
+     "meaning": "schema matches visible content",
+     "target": "rich results",
+     "description": "zero Rich Results errors, unique title/meta"
+    }
+   ],
+   "default_negative_constraints": [
+    "no keyword stuffing over readable copy",
+    "no structured data contradicting visible content"
+   ],
+   "implementation_hint": "crawl contract",
+   "scrub": [
+    "seo-friendly",
+    "seo friendly",
+    "ottimizzato seo"
+   ]
+  },
+  {
+   "phrase": "clean modern design",
+   "aliases": [
+    "design pulito e moderno",
+    "design moderno pulito"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "8-point spacing scale",
+     "meaning": "tokenized spatial rhythm",
+     "target": "layout components",
+     "description": "4/8/16/24/32/48/64/96px tokens, gutters 16-32px"
+    }
+   ],
+   "default_negative_constraints": [
+    "no arbitrary spacing values",
+    "no modern claim without token system"
+   ],
+   "implementation_hint": "spacing tokens",
+   "scrub": [
+    "clean modern design",
+    "design pulito e moderno",
+    "design moderno pulito"
+   ]
+  },
+  {
+   "phrase": "consistent design system",
+   "aliases": [
+    "design system coerente",
+    "sistema di design"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "semantic-token discipline",
+     "meaning": "primitive-semantic-component one-way aliases",
+     "target": "all components",
+     "description": "0 raw values in components, 30-50 semantic tokens small system"
+    }
+   ],
+   "default_negative_constraints": [
+    "no raw hex/px in components",
+    "no primitive token used directly by components"
+   ],
+   "implementation_hint": "semantic tokens",
+   "scrub": []
+  },
+  {
+   "phrase": "modern typography",
+   "aliases": [
+    "tipografia moderna"
+   ],
+   "category": "typography",
+   "replacements": [
+    {
+     "term": "modular type scale",
+     "meaning": "sizes from one ratio",
+     "target": "type system",
+     "description": "1.125 dense/1.20 SaaS/1.25 editorial, 6-8 steps, body 16px/1.5"
+    }
+   ],
+   "default_negative_constraints": [
+    "no ad-hoc font sizes off scale",
+    "no display tracking on body text"
+   ],
+   "implementation_hint": "modular scale",
+   "scrub": [
+    "modern typography",
+    "tipografia moderna"
+   ]
+  },
+  {
+   "phrase": "accessible colours",
+   "aliases": [
+    "colori accessibili",
+    "accessible colors"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "dual contrast gate",
+     "meaning": "WCAG legal plus APCA diagnostic",
+     "target": "text and UI states",
+     "description": "AA 4.5 normal/3 large unrounded, APCA Lc75 body guide, all states/themes"
+    }
+   ],
+   "default_negative_constraints": [
+    "never color alone for state",
+    "no rounded-up contrast ratios"
+   ],
+   "implementation_hint": "dual contrast gate",
+   "scrub": []
+  },
+  {
+   "phrase": "zoom-friendly",
+   "aliases": [
+    "zoom friendly",
+    "reflow"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "reflow survival",
+     "meaning": "layout survives zoom and text-spacing overrides",
+     "target": "page at 320px",
+     "description": "no 2D scroll 320 CSS px, 200% resize, spacing overrides no clipping"
+    }
+   ],
+   "default_negative_constraints": [
+    "no fixed height overflow hidden around text",
+    "no user-scalable=no"
+   ],
+   "implementation_hint": "reflow contract",
+   "scrub": []
+  },
+  {
+   "phrase": "delightful micro-interactions",
+   "aliases": [
+    "micro-interazioni",
+    "micro interactions"
+   ],
+   "category": "motion",
+   "replacements": [
+    {
+     "term": "duration-token motion",
+     "meaning": "feedback durations by distance",
+     "target": "UI transitions",
+     "description": "feedback 100-150ms, modal 200-300ms, exit 2/3 enter, stagger cap 200ms"
+    }
+   ],
+   "default_negative_constraints": [
+    "no animating width/height/top/left",
+    "no ad-hoc durations off token scale"
+   ],
+   "implementation_hint": "duration tokens",
+   "scrub": [
+    "delightful micro-interactions",
+    "micro-interazioni",
+    "micro interactions"
+   ]
+  },
+  {
+   "phrase": "subtle depth",
+   "aliases": [
+    "profondita sottile",
+    "premium shadows",
+    "ombre premium"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "capped elevation scale",
+     "meaning": "depth encodes layer order",
+     "target": "cards and modals",
+     "description": "max 3 levels flat/raised/floating, radius scale 0/4/8/12/16"
+    }
+   ],
+   "default_negative_constraints": [
+    "no unique shadow per card",
+    "no elevation as decoration"
+   ],
+   "implementation_hint": "elevation tokens",
+   "scrub": [
+    "subtle depth",
+    "profondita sottile",
+    "premium shadows",
+    "ombre premium"
+   ]
+  },
+  {
+   "phrase": "optimized website",
+   "aliases": [
+    "sito ottimizzato",
+    "website optimization"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "javascript budget",
+     "meaning": "compressed JS ceiling per route",
+     "target": "critical route",
+     "description": "<=170-200KB gzip initial, lazy chunks <=100KB, CI fails regression"
+    }
+   ],
+   "default_negative_constraints": [
+    "no library for one small function",
+    "no duplicate library versions"
+   ],
+   "implementation_hint": "JS budget CI",
+   "scrub": [
+    "optimized website",
+    "sito ottimizzato",
+    "website optimization"
+   ]
+  },
+  {
+   "phrase": "snappy interactions",
+   "aliases": [
+    "interazioni reattive",
+    "snappy ui"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "long-task elimination",
+     "meaning": "yield so input can paint",
+     "target": "click/tap/keypress paths",
+     "description": "feedback <=100ms, zero tasks >50ms, chunk or worker heavy work"
+    }
+   ],
+   "default_negative_constraints": [
+    "no main-thread task over 50ms on input path",
+    "no server rendering claimed as hydration fix"
+   ],
+   "implementation_hint": "long-task budget",
+   "scrub": [
+    "snappy interactions",
+    "interazioni reattive",
+    "snappy ui"
+   ]
+  },
+  {
+   "phrase": "responsive images",
+   "aliases": [
+    "immagini responsive",
+    "high-quality images"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "rendered-size image delivery",
+     "meaning": "srcset matched to slot x DPR",
+     "target": "photo images",
+     "description": "cap 2x DPR photos, AVIF>WebP>fallback, quality scales named"
+    }
+   ],
+   "default_negative_constraints": [
+    "never lazy-load LCP image",
+    "no sizes=100vw for small slots"
+   ],
+   "implementation_hint": "image delivery",
+   "scrub": []
+  },
+  {
+   "phrase": "scalable frontend",
+   "aliases": [
+    "frontend scalabile",
+    "clean frontend"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "DOM rendering budget",
+     "meaning": "node count and layout work ceilings",
+     "target": "page DOM",
+     "description": "under 1500 nodes warning, style/layout recalc under 40ms, virtualize lists"
+    }
+   ],
+   "default_negative_constraints": [
+    "no rendering 10000 rows unvirtualized",
+    "no duplicate mobile/desktop DOM"
+   ],
+   "implementation_hint": "DOM budget",
+   "scrub": [
+    "scalable frontend",
+    "frontend scalabile",
+    "clean frontend"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "techniques": [
+  {
+   "phrase": "dynamic edit",
+   "aliases": [
+    "montaggio dinamico",
+    "montaggio coinvolgente",
+    "ritmo serrato",
+    "fast-paced edit",
+    "engaging edit",
+    "punchy edit"
+   ],
+   "category": "structure",
+   "replacements": [
+    {
+     "term": "transcript-first cut",
+     "meaning": "edit decisions made on timestamped text",
+     "target": "spoken footage",
+     "description": "cut list with in/out timecodes and a reason per cut; remove false starts, repeats and pauses over 0.6 s, keep about 0.1 s of handle"
+    },
+    {
+     "term": "J/L cut",
+     "meaning": "audio leads or trails the picture",
+     "target": "dialogue transitions",
+     "description": "offset 0.2-0.5 s, only where it hides a join"
+    }
+   ],
+   "default_negative_constraints": [
+    "no cut that changes what the speaker meant",
+    "no jump cut mid-word"
+   ],
+   "implementation_hint": "timestamped transcript before the timeline",
+   "scrub": [
+    "punchy edit",
+    "engaging edit",
+    "montaggio coinvolgente"
+   ]
+  },
+  {
+   "phrase": "viral video",
+   "aliases": [
+    "video virale",
+    "reel virale",
+    "viral reel",
+    "alta retention",
+    "high retention",
+    "tenere incollati"
+   ],
+   "category": "structure",
+   "replacements": [
+    {
+     "term": "retention map",
+     "meaning": "hook, promise, payoff placed on the timeline",
+     "target": "whole edit",
+     "description": "promise clear within 3 s, one open question per segment, payoff delivered before the call to action; compare with the real retention curve after publishing"
+    },
+    {
+     "term": "drop-off review",
+     "meaning": "the timestamps where viewers leave",
+     "target": "published cut",
+     "description": "inspect the 5 s before each measured drop; change one variable per version"
+    }
+   ],
+   "default_negative_constraints": [
+    "no predicted views or retention percentage",
+    "no hook the video does not pay off"
+   ],
+   "implementation_hint": "needs platform analytics; TODO without them",
+   "scrub": [
+    "viral video",
+    "video virale",
+    "viral reel",
+    "reel virale"
+   ]
+  },
+  {
+   "phrase": "clear audio",
+   "aliases": [
+    "audio pulito",
+    "audio professionale",
+    "clean audio",
+    "professional audio",
+    "volume uniforme",
+    "consistent volume"
+   ],
+   "category": "audio",
+   "replacements": [
+    {
+     "term": "-14 LUFS integrated master",
+     "meaning": "programme loudness, not peak level",
+     "target": "final mix",
+     "description": "true peak at or below -1 dBTP; -14 LUFS is a streaming reference, so confirm the destination spec (EBU R128 broadcast is -23 LUFS)"
+    },
+    {
+     "term": "dialogue-first ducking",
+     "meaning": "music lowered under speech",
+     "target": "music bus",
+     "description": "music 12-18 dB below dialogue, 0.2-0.5 s fades"
+    }
+   ],
+   "default_negative_constraints": [
+    "no loudness claim without a measurement",
+    "no noise reduction that leaves artefacts on the voice"
+   ],
+   "implementation_hint": "measure with an EBU R128 meter",
+   "scrub": [
+    "audio professionale",
+    "professional audio"
+   ]
+  },
+  {
+   "phrase": "catchy captions",
+   "aliases": [
+    "sottotitoli accattivanti",
+    "caption accattivanti",
+    "sottotitoli dinamici",
+    "animated captions",
+    "dynamic captions",
+    "sottotitoli animati"
+   ],
+   "category": "typography",
+   "replacements": [
+    {
+     "term": "speech-synced captions",
+     "meaning": "text timed to the spoken words",
+     "target": "caption track",
+     "description": "at most 2 lines of 42 characters, up to 20 characters per second, inside the platform safe area; names and numbers proofread against the transcript"
+    },
+    {
+     "term": "keyword emphasis",
+     "meaning": "one highlighted word per caption",
+     "target": "key terms",
+     "description": "weight or colour change at 4.5:1 contrast, never colour alone"
+    }
+   ],
+   "default_negative_constraints": [
+    "no caption over a face or platform UI",
+    "no unreviewed auto-transcription"
+   ],
+   "implementation_hint": "SRT/VTT export next to any burned-in version",
+   "scrub": [
+    "sottotitoli accattivanti",
+    "caption accattivanti",
+    "catchy captions"
+   ]
+  }
+ ]
+}

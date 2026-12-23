@@ -1,0 +1,46 @@
+{
+  "id": "local-inference",
+  "domain": "local-inference",
+  "extends": "_base",
+  "visual": false,
+  "signals": {
+    "artifact_signals": [
+      "local inference",
+      "local model",
+      "modello locale",
+      "inferenza locale",
+      "llama.cpp",
+      "ollama",
+      "vllm",
+      "lm studio",
+      "qwen",
+      "chat locale",
+      "local chat"
+    ],
+    "signals": [
+      "gguf",
+      "quantization",
+      "quantize",
+      "kv cache",
+      "tok/s",
+      "speculative decoding",
+      "moe",
+      "vram",
+      "ttft",
+      "streaming di token",
+      "inference",
+      "inferenza",
+      "ryzen",
+      "token streaming",
+      "laptop",
+      "gpu",
+      "model",
+      "modello",
+      "quantizzare",
+      "quantizzazione",
+      "cpu"
+    ],
+    "weak_signals": []
+  },
+  "variants": {}
+}

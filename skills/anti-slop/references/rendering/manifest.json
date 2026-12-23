@@ -1,0 +1,47 @@
+{
+  "id": "rendering",
+  "domain": "rendering",
+  "extends": "_base",
+  "visual": true,
+  "signals": {
+    "artifact_signals": [
+      "rendering",
+      "archviz",
+      "render",
+      "3d scene",
+      "scena 3d",
+      "three.js scene",
+      "scena three.js",
+      "webgl scene",
+      "scena webgl"
+    ],
+    "signals": [
+      "pbr",
+      "global illumination",
+      "lod",
+      "draw calls",
+      "aces",
+      "motion blur",
+      "shadow map",
+      "taa",
+      "ray tracing",
+      "path tracing",
+      "three.js",
+      "threejs",
+      "webgl",
+      "webgpu"
+    ],
+    "weak_signals": [
+      "lighting",
+      "shadows",
+      "materials",
+      "caustics",
+      "caustiche",
+      "ambient occlusion",
+      "tone mapping",
+      "volumetric light",
+      "luce volumetrica"
+    ]
+  },
+  "variants": {}
+}

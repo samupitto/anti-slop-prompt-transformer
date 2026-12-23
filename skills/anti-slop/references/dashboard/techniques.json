@@ -1,0 +1,623 @@
+{
+ "techniques": [
+  {
+   "phrase": "professional dashboard",
+   "aliases": [
+    "modern dashboard",
+    "dashboard",
+    "dashboard professionale",
+    "cruscotto professionale"
+   ],
+   "category": "architecture",
+   "default": true,
+   "replacements": [
+    {
+     "term": "freshness contract",
+     "meaning": "last_updated_at+age_sec",
+     "target": "every panel",
+     "description": "live/STALE/EXPIRED/NO_TELEMETRY"
+    },
+    {
+     "term": "tabular telemetry",
+     "meaning": "tabular-nums aligned",
+     "target": "tables",
+     "description": "mono right-aligned"
+    },
+    {
+     "term": "human action brief",
+     "meaning": "status+risk+next action",
+     "target": "cards",
+     "description": "raw codes secondary"
+    }
+   ],
+   "default_negative_constraints": [
+    "no silent N/A",
+    "no stale as current",
+    "no emoji icons"
+   ],
+   "implementation_hint": "schema value/unit/checked_at/state/reason",
+   "scrub": [
+    "dashboard professionale",
+    "cruscotto professionale",
+    "professional",
+    "professionale"
+   ]
+  },
+  {
+   "phrase": "real-time",
+   "aliases": [
+    "live updates",
+    "realtime",
+    "tempo reale",
+    "in tempo reale"
+   ],
+   "category": "data",
+   "default": true,
+   "replacements": [
+    {
+     "term": "non-destructive polling",
+     "meaning": "5/15/30/Pause AbortController backoff",
+     "target": "refresh",
+     "description": "scroll/drawer/filters preserved"
+    },
+    {
+     "term": "stale-while-revalidate",
+     "meaning": "last good + age",
+     "target": "panels",
+     "description": "stale badge after TTL"
+    }
+   ],
+   "default_negative_constraints": [
+    "no rerender on poll",
+    "no probe spam"
+   ],
+   "implementation_hint": "background probe cache_age_sec",
+   "scrub": []
+  },
+  {
+   "phrase": "monitoring",
+   "aliases": [
+    "observability",
+    "health"
+   ],
+   "category": "data",
+   "default": true,
+   "replacements": [
+    {
+     "term": "topology/DAG edges",
+     "meaning": "typed state+latency",
+     "target": "cluster graph",
+     "description": "transport labelled"
+    },
+    {
+     "term": "root-cause grouping",
+     "meaning": "grouped diagnostics",
+     "target": "feed",
+     "description": "first/last/count verify step"
+    },
+    {
+     "term": "sparklines",
+     "meaning": "inline trend",
+     "target": "node rows",
+     "description": "same scale/column"
+    }
+   ],
+   "default_negative_constraints": [
+    "no hue-only status",
+    "no invented metrics"
+   ],
+   "implementation_hint": "codes SSH_CLOSED PROBE_TIMEOUT QUOTA_STALE",
+   "scrub": []
+  },
+  {
+   "phrase": "costs",
+   "aliases": [
+    "quotas",
+    "usage",
+    "spend"
+   ],
+   "category": "data",
+   "default": false,
+   "replacements": [
+    {
+     "term": "quota_state machine",
+     "meaning": "OK/STALE/EXCEEDED reset countdown",
+     "target": "subscription lanes",
+     "description": "UTC+local burn or NO_TELEMETRY"
+    },
+    {
+     "term": "local compute estimate",
+     "meaning": "labelled not-a-bill",
+     "target": "local nodes",
+     "description": "measured W else NO_TELEMETRY"
+    }
+   ],
+   "default_negative_constraints": [
+    "estimate never invoice",
+    "no quota% without timestamp"
+   ],
+   "implementation_hint": "separate local/cloud",
+   "scrub": []
+  },
+  {
+   "phrase": "data density",
+   "aliases": [
+    "dense"
+   ],
+   "category": "ux",
+   "default": false,
+   "replacements": [
+    {
+     "term": "dense inventory table",
+     "meaning": "sortable aligned",
+     "target": "inventory",
+     "description": "row<=36px sticky header"
+    },
+    {
+     "term": "drawer inspection",
+     "meaning": "detail on demand",
+     "target": "node/task",
+     "description": "probe PID brief actions"
+    }
+   ],
+   "default_negative_constraints": [
+    "no card sprawl",
+    "no wasted whitespace 1440+"
+   ],
+   "implementation_hint": "grid 1px borders flat dark",
+   "scrub": []
+  },
+  {
+   "phrase": "silent n/a",
+   "aliases": [
+    "n/a",
+    "senza timestamp",
+    "no timestamp",
+    "stima plausibile",
+    "senza dire che manca",
+    "inventa una stima",
+    "n/a muto"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "freshness contract",
+     "meaning": "last_updated_at + age_sec + explicit state",
+     "target": "every metric cell",
+     "description": "STALE/OFFLINE/NO_TELEMETRY instead of silent N/A"
+    }
+   ],
+   "default_negative_constraints": [
+    "no silent N/A",
+    "no invented estimates",
+    "no hidden missing data"
+   ],
+   "implementation_hint": "schema: {value,last_updated_at,age_sec,state}",
+   "scrub": []
+  },
+  {
+   "phrase": "at a glance",
+   "aliases": [
+    "a colpo d occhio",
+    "colpo d occhio"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "5-second status test",
+     "meaning": "healthy/broken named in 5s",
+     "target": "overview header",
+     "description": "one headline sentence plus worst offender"
+    },
+    {
+     "term": "golden signals row",
+     "meaning": "latency traffic errors saturation",
+     "target": "service overview",
+     "description": "p95 latency, error rate, saturation named"
+    }
+   ],
+   "default_negative_constraints": [
+    "no glance claim without 5-second test",
+    "no status by color alone"
+   ],
+   "implementation_hint": "overview contract",
+   "scrub": [
+    "at a glance",
+    "a colpo d occhio",
+    "colpo d occhio"
+   ]
+  },
+  {
+   "phrase": "everything green",
+   "aliases": [
+    "tutto verde",
+    "all green"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "worst-child rollup",
+     "meaning": "parent status = worst child",
+     "target": "node groups",
+     "description": "one red child makes group amber/red, count shown"
+    }
+   ],
+   "default_negative_constraints": [
+    "no green hiding stale data",
+    "no aggregate hiding one red node"
+   ],
+   "implementation_hint": "status rollup",
+   "scrub": [
+    "everything green",
+    "tutto verde",
+    "all green"
+   ]
+  },
+  {
+   "phrase": "smart alerts",
+   "aliases": [
+    "alert intelligenti",
+    "notifiche intelligenti"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "burn-rate alerts",
+     "meaning": "error budget consumption speed",
+     "target": "SLO alerts",
+     "description": "14.4x/6x/1x windows, page only fast burn"
+    },
+    {
+     "term": "alert fatigue budget",
+     "meaning": "pages per week ceiling",
+     "target": "on-call rotation",
+     "description": "under 2 actionable pages/week or tune"
+    }
+   ],
+   "default_negative_constraints": [
+    "no alert without runbook link",
+    "no page for non-actionable signal"
+   ],
+   "implementation_hint": "SLO alerting",
+   "scrub": [
+    "smart alerts",
+    "alert intelligenti",
+    "notifiche intelligenti"
+   ]
+  },
+  {
+   "phrase": "graph everything",
+   "aliases": [
+    "grafici ovunque",
+    "tutto in grafici"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "RED method panels",
+     "meaning": "rate errors duration per endpoint",
+     "target": "service dashboards",
+     "description": "one panel trio per endpoint group"
+    },
+    {
+     "term": "USE method panels",
+     "meaning": "utilization saturation errors per resource",
+     "target": "host dashboards",
+     "description": "saturation separate from utilization"
+    }
+   ],
+   "default_negative_constraints": [
+    "no chart without decision it informs",
+    "no dual-axis misleading correlation"
+   ],
+   "implementation_hint": "chart contract",
+   "scrub": [
+    "graph everything",
+    "grafici ovunque",
+    "tutto in grafici"
+   ]
+  },
+  {
+   "phrase": "average latency",
+   "aliases": [
+    "latenza media",
+    "tempo medio"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "latency percentiles",
+     "meaning": "p50 p95 p99 distribution",
+     "target": "latency panels",
+     "description": "never mean alone, sample count shown"
+    }
+   ],
+   "default_negative_constraints": [
+    "no mean latency alone",
+    "no average hiding tail"
+   ],
+   "implementation_hint": "percentile contract",
+   "scrub": [
+    "average latency",
+    "latenza media",
+    "tempo medio"
+   ]
+  },
+  {
+   "phrase": "show topology",
+   "aliases": [
+    "mostra topologia",
+    "grafo dei nodi"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "stable layered layout",
+     "meaning": "Sugiyama ranks, positions persist",
+     "target": "topology graph",
+     "description": "same input = same layout, edges labeled transport"
+    }
+   ],
+   "default_negative_constraints": [
+    "no layout reshuffle on refresh",
+    "no edge without meaning label"
+   ],
+   "implementation_hint": "DAG layout",
+   "scrub": []
+  },
+  {
+   "phrase": "drill down",
+   "aliases": [
+    "approfondisci",
+    "drill-down"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "context-preserving drill",
+     "meaning": "filters/range carry down",
+     "target": "overview to detail",
+     "description": "breadcrumb returns with state intact"
+    },
+    {
+     "term": "exemplar trace link",
+     "meaning": "metric spike to example trace",
+     "target": "latency panels",
+     "description": "one click to exemplar with correlation ID"
+    }
+   ],
+   "default_negative_constraints": [
+    "no drill losing time range context",
+    "no dead-end detail without back path"
+   ],
+   "implementation_hint": "navigation contract",
+   "scrub": []
+  },
+  {
+   "phrase": "up-to-date data",
+   "aliases": [
+    "dati aggiornati",
+    "dati in tempo reale"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "staleness budget",
+     "meaning": "max age before STALE badge",
+     "target": "each panel",
+     "description": "age_sec shown, budget per source named"
+    },
+    {
+     "term": "watermark timestamp",
+     "meaning": "event-time vs ingest-time",
+     "target": "stream panels",
+     "description": "both timestamps, lag computed"
+    }
+   ],
+   "default_negative_constraints": [
+    "no freshness claim without age",
+    "no silent stale presented current"
+   ],
+   "implementation_hint": "freshness budget",
+   "scrub": [
+    "up-to-date data",
+    "dati aggiornati",
+    "dati in tempo reale"
+   ]
+  },
+  {
+   "phrase": "self-healing",
+   "aliases": [
+    "auto-riparante",
+    "self healing",
+    "si ripara da solo"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "bounded reconciliation",
+     "meaning": "desired vs actual, capped retries",
+     "target": "control loop",
+     "description": "max 3 attempts, then escalate with evidence"
+    },
+    {
+     "term": "spec/status separation",
+     "meaning": "desired state vs observed state",
+     "target": "node records",
+     "description": "both fields shown, divergence is the alert"
+    }
+   ],
+   "default_negative_constraints": [
+    "no unbounded remediation loop",
+    "no healing hiding root cause"
+   ],
+   "implementation_hint": "reconciliation contract",
+   "scrub": [
+    "self-healing",
+    "auto-riparante",
+    "self healing",
+    "si ripara da solo"
+   ]
+  },
+  {
+   "phrase": "backlog saturation",
+   "aliases": [
+    "coda satura",
+    "backlog"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "queue drain ETA",
+     "meaning": "depth divided by throughput",
+     "target": "work queues",
+     "description": "ETA plus oldest-item age shown"
+    }
+   ],
+   "default_negative_constraints": [
+    "no queue depth without drain rate",
+    "no saturation confused with utilization"
+   ],
+   "implementation_hint": "queue contract",
+   "scrub": []
+  },
+  {
+   "phrase": "single pane of glass",
+   "aliases": [
+    "tutto in un posto",
+    "everything in one place"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "panel budget hierarchy",
+     "meaning": "limited primary panels, drill levels",
+     "target": "overview dashboard",
+     "description": "<=6 primary panels above fold, overview-service-component drill"
+    }
+   ],
+   "default_negative_constraints": [
+    "no panel without primary question",
+    "no overview hiding drill path"
+   ],
+   "implementation_hint": "panel budget",
+   "scrub": [
+    "single pane of glass",
+    "tutto in un posto",
+    "everything in one place"
+   ]
+  },
+  {
+   "phrase": "health score",
+   "aliases": [
+    "punteggio di salute",
+    "system health score"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "SLI/SLO error budget",
+     "meaning": "good/valid events vs target",
+     "target": "service health",
+     "description": "99.9% 30d example, budget remaining + burn rate shown"
+    }
+   ],
+   "default_negative_constraints": [
+    "no composite score without disclosed weights",
+    "no score hiding breached SLO"
+   ],
+   "implementation_hint": "SLI/SLO contract",
+   "scrub": [
+    "health score",
+    "punteggio di salute",
+    "system health score"
+   ]
+  },
+  {
+   "phrase": "predictive insights",
+   "aliases": [
+    "insights predittivi",
+    "ai-powered insights"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "forecast precision/recall",
+     "meaning": "alert quality metrics",
+     "target": "predictive alerts",
+     "description": "horizon, lead time, false pages/week, owner+runbook"
+    }
+   ],
+   "default_negative_constraints": [
+    "no anomaly score without precision/recall",
+    "no prediction without recommended action"
+   ],
+   "implementation_hint": "forecast contract",
+   "scrub": [
+    "predictive insights",
+    "insights predittivi",
+    "ai-powered insights"
+   ]
+  },
+  {
+   "phrase": "color-coded dashboard",
+   "aliases": [
+    "semafori ovunque",
+    "color coded"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "semantic status color map",
+     "meaning": "one meaning per hue, gray=no-data",
+     "target": "dashboard panels",
+     "description": "max ~10 categorical hues, text contrast 4.5:1, redundant text/shape"
+    }
+   ],
+   "default_negative_constraints": [
+    "no red/green as only channel",
+    "no status colors reused for categories"
+   ],
+   "implementation_hint": "semantic color map",
+   "scrub": [
+    "color-coded dashboard",
+    "semafori ovunque",
+    "color coded"
+   ]
+  },
+  {
+   "phrase": "log everything",
+   "aliases": [
+    "logghiamo tutto",
+    "trace everything",
+    "visibilita completa"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "cardinality budget",
+     "meaning": "active series = label cardinality product",
+     "target": "metrics pipeline",
+     "description": "series count named, IDs in logs/traces via exemplar"
+    },
+    {
+     "term": "tail sampling policy",
+     "meaning": "keep errors/slow, sample rest",
+     "target": "trace pipeline",
+     "description": "head 1-5% example, tail 100% errors, GB/day+retention named"
+    }
+   ],
+   "default_negative_constraints": [
+    "no high-cardinality IDs as metric labels",
+    "no sampled traces estimating error rate"
+   ],
+   "implementation_hint": "sampling contract",
+   "scrub": [
+    "log everything",
+    "logghiamo tutto",
+    "trace everything",
+    "visibilita completa"
+   ]
+  }
+ ]
+}

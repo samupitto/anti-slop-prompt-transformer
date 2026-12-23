@@ -13,7 +13,7 @@ States loading/offline/stale/empty/error/no_telemetry; last_updated_at + age_sec
 - non-destructive polling -> refresh only -> scroll/drawer/filters preserved -> constraints: no rerender on poll; no probe spam
 - scoped technique -> every effect only -> term-target-description-negative -> constraints: no global bleed; no filler
 ## 4. Global Banned List
-buzzwords as instructions (sleek/awesome/trendy/super modern/user-friendly), purple-pink default gradient, emoji icons, filler copy, layout-shifting animation, silent N/A, global effect bleed.
+buzzwords as instructions (sleek/awesome/trendy/super modern/user-friendly), purple-pink default gradient, emoji icons, filler copy, layout-shifting animation, global effect bleed, silent N/A, invented prices, reviews, quotes, sources or metrics shown as real.
 ## 5. Accessibility & Usability Rules
 Contrast >=4.5:1; keyboard + ARIA; visible focus; prefers-reduced-motion; human brief before raw codes.
 ## 6. Verification Gate

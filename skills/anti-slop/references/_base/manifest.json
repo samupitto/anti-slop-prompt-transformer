@@ -1,0 +1,12 @@
+{
+  "id": "_base",
+  "domain": "universal",
+  "extends": null,
+  "visual": true,
+  "signals": {
+    "artifact_signals": [],
+    "signals": [],
+    "weak_signals": []
+  },
+  "variants": {}
+}

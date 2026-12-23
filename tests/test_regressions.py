@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
@@ -84,8 +85,12 @@ class TestPluginPackaging(unittest.TestCase):
                   encoding="utf-8") as fh:
             skill = fh.read()
         self.assertIn("${CLAUDE_PLUGIN_ROOT}", skill)
-        self.assertIn("prompt_builder.py", skill)
-        self.assertIn("single-quoted", skill)
+        # Shell variables do not survive between tool calls.
+        self.assertNotIn("$S", skill)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        for text in ("prompt_builder.py", "less precise", "single quotes"):
+            self.assertIn(text, readme)
 
 
 DOMAIN_CASES = [
@@ -241,11 +246,41 @@ class TestMinors(unittest.TestCase):
     def test_examples_match_generator(self):
         sys.path.insert(0, ROOT)
         import generate_examples
-        for filename, raw in generate_examples.EXAMPLES.items():
+        for filename, text in generate_examples.build().items():
             with open(os.path.join(ROOT, "examples", filename),
                       encoding="utf-8") as fh:
-                self.assertEqual(fh.read(),
-                                 transform(raw)["prompt"] + "\n", filename)
+                self.assertEqual(fh.read(), text, filename)
+
+
+REFS = os.path.join("skills", "anti-slop", "references")
+SCRIPTS = os.path.join("skills", "anti-slop", "scripts")
+
+# name -> (file, regex, replacement). Each must break the suite.
+MUTATIONS = {
+    "control: comment only": ("index.py", r"\Z", "# unchanged\n"),
+    "empty gate": (os.path.join(REFS, "web", "gate.md"), r"(?s).+", ""),
+    "no aesthetic defaults": (os.path.join(REFS, "_base", "contract.md"),
+                              r"(?m)^- .*\n", ""),
+    "no accessibility": (os.path.join(REFS, "_base", "contract.md"),
+                         r"Contrast >=4\.5:1.*", "none"),
+    "no domain filter": ("index.py", r"(def _allowed\(.*\):)",
+                         r"\1\n        return True"),
+    "technique limit": ("prompt_builder.py", r"min\(5, int", "min(9, int"),
+    "brief technique limit": (os.path.join(SCRIPTS, "compile.py"),
+                              r"MAX_TECHNIQUES = 5", "MAX_TECHNIQUES = 9"),
+    "invented values accepted": (os.path.join(SCRIPTS, "validate_brief.py"),
+                                 r"if invented:", "if False:"),
+    "gate fails open": (os.path.join(SCRIPTS, "compile.py"),
+                        r"return _fail\(\"conflict gate.*",
+                        "status, gate = 'PASS', {'warnings': []}"),
+    "delimiter not escaped": (os.path.join(SCRIPTS, "compile.py"),
+                              r"flags=re\.IGNORECASE\)", "count=1)"),
+    "requested items banned": (os.path.join(SCRIPTS, "compile.py"),
+                               r"return bool\(about\) and.*", "return False"),
+    "forbidden techniques return": (os.path.join(SCRIPTS, "compile.py"),
+                                    r"and not banned & concepts\(.*\)\]",
+                                    "]"),
+}
 
 
 @unittest.skipIf(os.environ.get("ANTI_SLOP_MUTATION_CHILD"),
@@ -253,67 +288,32 @@ class TestMinors(unittest.TestCase):
 class TestMutations(unittest.TestCase):
     """Each mutation, applied to a temp copy, must break the suite."""
 
-    def run_mutated(self, mutate):
-        tmp = tempfile.mkdtemp(prefix="anti-slop-mutant-")
-        try:
+    def survives(self, name):
+        filename, pattern, replacement = MUTATIONS[name]
+        with tempfile.TemporaryDirectory(prefix="anti-slop-mutant-") as tmp:
             dst = os.path.join(tmp, "repo")
-            shutil.copytree(
-                ROOT, dst,
-                ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-            mutate(dst)
-            env = dict(os.environ, ANTI_SLOP_MUTATION_CHILD="1")
-            proc = subprocess.run(
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
-                cwd=dst, env=env, stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT, timeout=120)
-            self.assertNotEqual(
-                proc.returncode, 0,
-                "mutation survived:\n" + proc.stdout.decode("utf-8", "replace")[-2000:])
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
-
-    def edit_templates(self, fn):
-        def mutate(dst):
-            path = os.path.join(dst, "templates.json")
-            with open(path, encoding="utf-8") as fh:
-                data = json.load(fh)
-            fn(data)
-            with open(path, "w", encoding="utf-8") as fh:
-                json.dump(data, fh)
-        return mutate
-
-    def edit_file(self, name, old, new):
-        def mutate(dst):
-            path = os.path.join(dst, name)
+            shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(
+                "__pycache__", ".git", "evals"))
+            path = os.path.join(dst, filename)
             with open(path, encoding="utf-8") as fh:
                 text = fh.read()
-            self.assertIn(old, text, "mutation anchor missing in " + name)
+            mutated, count = re.subn(pattern, replacement, text, count=0)
+            if not count or mutated == text:
+                return "anchor missing"
             with open(path, "w", encoding="utf-8") as fh:
-                fh.write(text.replace(old, new, 1))
-        return mutate
+                fh.write(mutated)
+            proc = subprocess.run(
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests",
+                 "-f"], cwd=dst, capture_output=True, text=True, timeout=120,
+                env=dict(os.environ, ANTI_SLOP_MUTATION_CHILD="1"))
+            return "survived" if proc.returncode == 0 else None
 
-    def test_mutation_empty_gate(self):
-        self.run_mutated(self.edit_templates(
-            lambda d: [v.update(gate="") for v in d["domains"].values()]))
-
-    def test_mutation_remove_banned_list(self):
-        self.run_mutated(self.edit_templates(
-            lambda d: d.update(banned="")))
-
-    def test_mutation_remove_a11y(self):
-        self.run_mutated(self.edit_templates(lambda d: d.update(a11y="")))
-
-    def test_mutation_remove_domain_filter(self):
-        self.run_mutated(self.edit_file(
-            "index.py", "def _allowed(self, entry, domain, exact=False):",
-            "def _allowed(self, entry, domain, exact=False):\n"
-            "        return True  # mutant\n"
-            "    def _allowed_orig(self, entry, domain, exact=False):"))
-
-    def test_mutation_raise_technique_limit(self):
-        self.run_mutated(self.edit_file(
-            "prompt_builder.py", "min(5, int(max_techniques))",
-            "min(9, int(max_techniques))"))
+    def test_every_mutation_is_caught(self):
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = dict(zip(MUTATIONS, pool.map(self.survives, MUTATIONS)))
+        # The control proves the copy itself runs: only real mutants fail.
+        self.assertEqual({k: v for k, v in results.items() if v},
+                         {"control: comment only": "survived"})
 
 
 if __name__ == "__main__":

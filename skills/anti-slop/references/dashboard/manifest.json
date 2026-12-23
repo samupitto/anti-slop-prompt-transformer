@@ -1,0 +1,43 @@
+{
+  "id": "dashboard",
+  "domain": "dashboard",
+  "extends": "_base",
+  "visual": true,
+  "signals": {
+    "artifact_signals": [
+      "dashboard",
+      "cruscotto",
+      "pannello di controllo",
+      "control plane",
+      "ops console",
+      "grafana",
+      "panels",
+      "pannelli",
+      "pannello",
+      "console"
+    ],
+    "signals": [
+      "observability",
+      "telemetry",
+      "topology",
+      "dag",
+      "quota",
+      "monitoring",
+      "monitoraggio",
+      "tabella",
+      "nodi",
+      "metriche",
+      "alerts",
+      "costi",
+      "latency",
+      "latenza",
+      "pagamenti"
+    ],
+    "weak_signals": [
+      "cluster",
+      "metrics",
+      "server"
+    ]
+  },
+  "variants": {}
+}

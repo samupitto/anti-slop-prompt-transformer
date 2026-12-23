@@ -59,7 +59,7 @@
       "purpose": "Select max 5 scoped technique cards for the detected domain"
     },
     {
-      "cli": "schema contract in slop_bank professional dashboard entry",
+      "cli": "schema contract: references/dashboard, entry professional dashboard",
       "constraints": [
         "never stale as current",
         "no silent N/A"
@@ -78,7 +78,7 @@
       "purpose": "Report metric age and STALE/NO_TELEMETRY state honestly"
     },
     {
-      "cli": "protocol in slop_bank fast model entry",
+      "cli": "protocol: references/local-inference, entry fast model",
       "constraints": [
         "serial CPU bench",
         "near-record is not success",
@@ -296,5 +296,5 @@
       "when_to_use": "node unreachable / no telemetry"
     }
   ],
-  "version": "0.1.0"
+  "version": "0.3.1"
 }

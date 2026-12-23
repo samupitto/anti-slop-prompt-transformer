@@ -1,0 +1,59 @@
+{
+  "id": "web",
+  "domain": "web",
+  "extends": "_base",
+  "visual": true,
+  "signals": {
+    "artifact_signals": [
+      "website",
+      "web site",
+      "sito web",
+      "sito",
+      "web app",
+      "landing page",
+      "landing",
+      "homepage",
+      "pagina web",
+      "e-commerce",
+      "site",
+      "app mobile",
+      "mobile app",
+      "portfolio",
+      "applicazione web",
+      "online store",
+      "booking page",
+      "pagina di prenotazione"
+    ],
+    "signals": [
+      "coffee shop",
+      "gallery",
+      "hero section",
+      "caffetteria",
+      "restaurant",
+      "ristorante",
+      "prenotazione",
+      "prenotare",
+      "booking",
+      "store",
+      "shop",
+      "vetrina online",
+      "pagina"
+    ],
+    "weak_signals": [
+      "menu",
+      "marketing",
+      "responsive",
+      "vetrina"
+    ]
+  },
+  "variants": {
+    "storefront": {
+      "contract": "Price, currency, tax and shipping shown before checkout; stock state explicit; unknown prices are asked for and the item is left out or labelled as a sample until they come.",
+      "gate": "Add to cart, change quantity, empty cart and failed payment all exercised."
+    },
+    "booking": {
+      "contract": "Time zone, availability source, cancellation terms and confirmation state named; no fake scarcity.",
+      "gate": "Full, past-date and double-booking cases exercised; confirmation repeats date, time and party size."
+    }
+  }
+}

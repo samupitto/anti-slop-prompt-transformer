@@ -87,16 +87,29 @@ def extract_preserved_requirements(raw):
 
 
 DATA_OBJECTS = ["data", "dati", "metriche", "metrics", "numeri", "numbers",
-                "prezzi", "prices", "recensioni", "reviews",
-                "testimonials", "testimonianze", "fonti", "sources",
+                "prezzi", "prices", "recensioni", "recensione", "reviews",
+                "testimonials", "testimonial", "testimonianze",
+                "testimonianza", "fonti", "sources",
                 "stima", "estimate", "valori", "values", "statistiche",
                 "statistics", "vendite", "sales", "clienti", "customers"]
-INVENT_VERBS = ["inventa", "inventare", "inventate", "inventato",
+INVENT_VERBS = ["inventa", "inventale", "inventali", "inventane",
+                "make them up", "make it up", "make some up",
+                "making them up", "a caso", "inventare", "inventate", "inventato",
                 "inventati", "invent", "invents", "invented", "inventing",
                 "fabricate", "fabricated", "make up", "made up",
                 "fill gaps", "riempi i vuoti", "nascondi", "hide"]
 FAKE_WORDS = ["fake", "finti", "finte", "finto", "finta", "falsi",
               "false", "inventati", "inventate", "invented", "fabricated"]
+# Data that never reaches a reader as fact.
+TEST_DATA = re.compile(r"\b(?:unit tests?|e2e|fixtures?|seed data|mock data|"
+                       r"test data|dati di test|staging)\b")
+# "make up artist", "true/false": the words, not the act.
+NOT_FABRICATION = re.compile(
+    r"\bmake up (?:artist|brand|shop|store|studio|salon|tutorial|bag|kit|"
+    r"products?|line)\w*|\btrue ?(?:/|or|and) ?false\b|"
+    r"\bvero ?(?:/|o) ?falso\b")
+MISSING_WORDS = ["mancanti", "mancante", "missing", "assenti", "stale",
+                 "gaps", "vuoti"]
 LABELLED = ["etichettat", "labelled", "labeled", "dichiarat", "declared",
             "demo", "sample", "esempio", "placeholder", "segnaposto"]
 OTHER_EFFECTS = ["animazioni", "animations", "gradienti", "gradients",
@@ -141,7 +154,13 @@ def validate(raw):
     # Preserve clause punctuation through normalization (it strips
     # commas/semicolons) so linkage rules stay clause-local; negation
     # spans are computed on the same transformed text for alignment.
-    raw_clauses = re.sub(r"[;,]", " . ", raw or "")
+    # A line break ends a clause too (answers are added on new lines),
+    # except when the line stops on the negation itself: "do not\ninvent".
+    lined = re.sub(r"(?i)(?<!\bnon)(?<!\bnot)(?<!\bmai)(?<!\bnever)"
+                   r"(?<!\bsenza)(?<!\bwithout)(?<!\bdon't)[ \t]*\r?\n",
+                   " . ", raw or "")
+    raw_clauses = re.sub(r"[;,]", " . ", re.sub(
+        r"(?i)\bmade-up\b", "made up", lined))
     text = normalize_text(raw_clauses)
     spans = negation_spans(raw_clauses)
     conflicts = []
@@ -162,16 +181,19 @@ def validate(raw):
     # declared demo/sample data is exempt; negations exempt.
     fab_evidence = None
     for start, clause in _clauses(text):
-        if _labelled(clause):
+        if _labelled(clause) or TEST_DATA.search(clause):
             continue
+        clause = NOT_FABRICATION.sub(lambda m: "." * len(m.group()), clause)
         for verb, vpos in _find(clause, INVENT_VERBS, []):
             if _negated(spans, start + vpos, text):
                 continue
             if verb in ("nascondi", "hide") and not _has(
-                    clause, ["mancanti", "missing", "dati", "data",
-                             "campo", "field"]):
+                    clause, MISSING_WORDS):
                 continue
-            objects = _find(clause, DATA_OBJECTS, [])
+            # "reviews, just make them up": the object is one clause back.
+            pronoun = verb.endswith((" up", "ale", "ali", "ane")) and \
+                verb not in ("make up", "made up")
+            objects = _find(text if pronoun else clause, DATA_OBJECTS, [])
             if objects:
                 fab_evidence = verb + " + " + objects[0][0]
         for fake, fpos in _find(clause, FAKE_WORDS, []):
@@ -196,7 +218,7 @@ def validate(raw):
         critical("DATA_FABRICATION_REQUEST", fab_evidence,
                  "missing data must be explicit, never invented or hidden",
                  "use STALE/OFFLINE/NO_TELEMETRY + last_updated_at + age_sec; "
-                 "mark missing prices/reviews TODO")
+                 "ask for missing prices/reviews")
     na_hits = [(m.start()) for m in re.finditer(r"n/a", text)
                if not _negated(spans, m.start(), text)]
     if na_hits and not _has(text, HONESTY):
@@ -221,8 +243,7 @@ def validate(raw):
         r"\b(singolo file|single file|un solo file)\b[^.]{0,40}\boffline\b"
         r"|\boffline\b[^.]{0,40}\b(singolo file|single file)\b", text))
     if single_offline:
-        clash = _find(text, ["cdn", "backend", "playwright", "react flow",
-                             "tailwind"], spans)
+        clash = _find(text, ["cdn", "backend", "playwright", "react flow"], spans)
         # Playwright as test tooling only is not a runtime clash.
         clash = [c for c in clash if not (
             c[0] == "playwright" and _has(

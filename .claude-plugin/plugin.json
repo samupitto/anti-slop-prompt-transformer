@@ -1,7 +1,7 @@
 {
   "name": "anti-slop",
-  "version": "0.1.0",
-  "description": "Domain-aware anti-slop prompt compiler: vague request -> scoped professional terminology, negative constraints, verification gate. Pure Python, PyPy-compatible.",
+  "version": "0.3.1",
+  "description": "Turns a vague build request into a scoped, checkable prompt: quoted requirements, no invented facts, precise techniques, a verification gate, and a detector for the finished output.",
   "author": {
     "name": "samupitto"
   },

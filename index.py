@@ -1,9 +1,11 @@
 """Pure-Python inverted/fuzzy index for the Anti-Slop bank (PyPy-compatible)."""
 import difflib
+import functools
 import json
-import os
 import re
 import unicodedata
+
+from bank_loader import load_entries, load_templates
 
 TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9\-]*")
 
@@ -17,18 +19,15 @@ DOMAIN_THRESHOLD = 4
 
 
 def _load_signals():
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates.json")
-    try:
-        with open(path, encoding="utf-8") as fh:
-            domains = json.load(fh)["domains"]
-        return dict((d, dict((key, tuple(v.get(key, [])))
-                              for key, _ in SIGNAL_WEIGHTS))
-                    for d, v in domains.items())
-    except Exception:
-        return {}
+    return dict((d, dict((key, tuple(v.get(key, [])))
+                          for key, _ in SIGNAL_WEIGHTS))
+                for d, v in load_templates()["domains"].items())
+
+
 DOMAIN_SIGNALS = _load_signals()
 
 
+@functools.lru_cache(maxsize=8192)
 def normalize_text(text):
     """Deterministic IT/EN normalization: accents, case, apostrophes,
     hyphen variants (anti-slop/antislop -> anti slop), punctuation.
@@ -47,6 +46,7 @@ def tokens(text):
     return TOKEN_RE.findall(normalize_text(text))
 
 
+@functools.lru_cache(maxsize=8192)
 def _signal_pattern(sig):
     """Regex for a signal with EN plurals and IT vowel-ending variants
     (websites, dashboards, NPCs, quests, siti, pirati, giochi)."""
@@ -57,7 +57,12 @@ def _signal_pattern(sig):
         if sig[-2:] in ("co", "go", "ca", "ga"):
             variants.append(re.escape(sig[:-2]) +
                             ("ch" if sig[-2] == "c" else "gh") + r"[aeio]")
-    return r"\b(?:" + "|".join(variants) + r")\b"
+    return re.compile(r"\b(?:" + "|".join(variants) + r")\b")
+
+
+@functools.lru_cache(maxsize=8192)
+def _phrase_pattern(phrase):
+    return re.compile(r"\b" + re.escape(phrase) + r"\b")
 
 
 def _domain_detail(text):
@@ -172,8 +177,9 @@ class SlopIndex(object):
 
     @classmethod
     def from_file(cls, path=None):
+        """The bank in references/, or a JSON file of entries at path."""
         if path is None:
-            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slop_bank.json")
+            return cls(load_entries())
         with open(path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
         return cls(data["entries"] if isinstance(data, dict) else data)
@@ -188,7 +194,10 @@ class SlopIndex(object):
         """Lookup by slop phrase, domain and/or target component. Returns entries."""
         low = normalize_text(query)
         scores = {}
-        query_tokens = [t for t in tokens(query) if len(t) >= 5]
+        # Typo fuzzy only for short requests; long technical queries
+        # match exactly (and stay fast on every-term reachability).
+        query_tokens = ([t for t in tokens(query) if len(t) >= 5]
+                        if len(tokens(query)) <= 12 else [])
         query_grams = [" ".join(pair) for pair in
                        zip(query_tokens, query_tokens[1:])]
         for i, entry in enumerate(self.entries):
@@ -198,7 +207,7 @@ class SlopIndex(object):
             phrases = [entry["phrase"]] + entry.get("aliases", [])
             for phrase in phrases:
                 norm_phrase = normalize_text(phrase)
-                if re.search(r"\b" + re.escape(norm_phrase) + r"\b", low):
+                if _phrase_pattern(norm_phrase).search(low):
                     score += 10.0 + len(norm_phrase) / 10.0
                 elif len(low.split()) <= 3 and "/" not in low and len(norm_phrase) >= 4:
                     # Fuzzy only for short queries: whole-text fuzzy caused

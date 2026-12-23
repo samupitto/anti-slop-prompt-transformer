@@ -1,17 +1,16 @@
 """Bank expansion (research merge): dedup, conflicts, preservation."""
-import json
 import os
 import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from bank_loader import load_entries  # noqa: E402
 from prompt_builder import transform  # noqa: E402
 
 
 def bank():
-    with open(os.path.join(ROOT, "slop_bank.json"), encoding="utf-8") as fh:
-        return json.load(fh)["entries"]
+    return load_entries()
 
 
 class TestExpansion(unittest.TestCase):

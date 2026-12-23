@@ -230,7 +230,7 @@ class TestFixtureEndToEnd(unittest.TestCase):
         self.assertNotIn("purple-pink default gradient", prompt)
         self.assertNotIn("emoji icons", prompt)
         self.assertIn("aria-hidden", prompt)
-        self.assertIn("TODO", prompt)
+        self.assertRegex(prompt, "ask for missing")
         self.assertRegex(prompt.lower(), r"non inventare|never invent|do not invent")
         for broken in ("e per il", "molto e"):
             self.assertNotIn(broken, prompt.lower())

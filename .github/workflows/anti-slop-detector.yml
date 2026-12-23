@@ -1,0 +1,31 @@
+name: anti-slop detector
+
+# Post-generation detector as a CI gate: exit 2 from detect_slop.py fails
+# the job. Pure stdlib; the only network use is checkout/setup-python.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  detector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Detector gate on examples/
+        # Warnings are shown but only errors gate (fail-on error is the
+        # default; tighten to --fail-on warning once examples are clean
+        # at warning level too).
+        run: >-
+          python3 skills/anti-slop/scripts/detect_slop.py
+          --config anti-slop-detector.json
+          examples/

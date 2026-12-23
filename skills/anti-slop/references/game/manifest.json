@@ -1,0 +1,64 @@
+{
+  "id": "game",
+  "domain": "game",
+  "extends": "_base",
+  "visual": true,
+  "signals": {
+    "artifact_signals": [
+      "game",
+      "gioco",
+      "videogioco",
+      "rpg",
+      "platformer",
+      "gameplay",
+      "roguelike",
+      "dungeon crawler",
+      "gioco di ruolo",
+      "crawler"
+    ],
+    "signals": [
+      "pirate",
+      "pirata",
+      "piratesco",
+      "npc",
+      "quest",
+      "boss",
+      "checkpoint",
+      "hud",
+      "duel",
+      "duello",
+      "tavern",
+      "taverna",
+      "open world",
+      "steam",
+      "loot",
+      "permadeath",
+      "dungeon",
+      "dungeons",
+      "procedural",
+      "inventario",
+      "missioni"
+    ],
+    "weak_signals": [
+      "chapter",
+      "capitolo",
+      "physics",
+      "fisica",
+      "level",
+      "livello",
+      "player",
+      "giocatore",
+      "shader"
+    ]
+  },
+  "variants": {
+    "narrative": {
+      "contract": "Each choice names the flag it sets and where it pays off; every named NPC has a goal.",
+      "gate": "Every branch reaches an ending; no flag is set and never read."
+    },
+    "systems": {
+      "contract": "Every tunable has a name, unit, start value and range; randomness is seeded.",
+      "gate": "Simulation or playtest log per tunable; same seed gives the same run."
+    }
+  }
+}

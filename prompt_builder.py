@@ -11,20 +11,20 @@ on quality conflicts sections 2-6 prevail over the data block.
 Contradictory traps FAIL_CLOSED in conflict_gate before any rewriting.
 """
 import argparse
+import functools
 import json
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bank_loader import load_templates  # noqa: E402
 from conflict_gate import validate  # noqa: E402
 from index import (SlopIndex, detect_domain, negated_phrases,  # noqa: E402
                    negation_spans, normalize_text, tokens)
 
-_TPL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates.json")
-with open(_TPL_PATH, encoding="utf-8") as _fh:
-    _TPL = json.load(_fh)
-DOMAINS = _TPL["domains"]  # extensible: add domain in templates.json + bank entries, no code change
+_TPL = load_templates()
+DOMAINS = _TPL["domains"]  # extensible: add a folder under references/, no code change
 BANNED = _TPL["banned"]
 A11Y = _TPL["a11y"]
 
@@ -49,6 +49,21 @@ def _rep_relevance(rep, query_tokens):
     return score
 
 
+def request_tokens(raw):
+    return set(_stem(t) for t in tokens(raw) if len(t) >= 3 and t not in _STOP)
+
+
+def best_replacement(candidates, query_tokens):
+    """The replacement most relevant to the request. Weak overlap (<4)
+    keeps the first one, so the choice stays deterministic."""
+    best, best_score = candidates[0], 3
+    for rep in candidates:
+        score = _rep_relevance(rep, query_tokens)
+        if score > best_score:
+            best, best_score = rep, score
+    return best
+
+
 def select_techniques(index, raw, domain, max_techniques=5):
     """Pick replacement terms: matched slop first, domain defaults fill
     gaps. One term per entry, max 5, deduped. The replacement most
@@ -63,8 +78,7 @@ def select_techniques(index, raw, domain, max_techniques=5):
     for entry in index.defaults(domain, limit=8):
         if entry["phrase"] not in seen_phrases:
             entries.append(entry)
-    query_tokens = set(_stem(t) for t in tokens(raw)
-                       if len(t) >= 3 and t not in _STOP)
+    query_tokens = request_tokens(raw)
     picked, seen_terms = [], set()
     for entry in entries:
         if entry["phrase"] in negated:
@@ -73,13 +87,7 @@ def select_techniques(index, raw, domain, max_techniques=5):
                       if r["term"].lower() not in seen_terms]
         if not candidates:
             continue
-        # Weak/incidental overlap keeps the first-term fallback; only a
-        # strong relevance match (>=4) overrides it.
-        best, best_score = candidates[0], 0
-        for rep in candidates:
-            score = _rep_relevance(rep, query_tokens)
-            if score >= 4 and score > best_score:
-                best, best_score = rep, score
+        best = best_replacement(candidates, query_tokens)
         seen_terms.add(best["term"].lower())
         picked.append((entry, best))
         if len(picked) >= max_techniques:
@@ -126,6 +134,13 @@ def _cleanup_markers(text):
     return text
 
 
+@functools.lru_cache(maxsize=4096)
+def _scrub_pattern(phrase):
+    return re.compile(
+        r"\b" + re.escape(phrase).replace(r"\-", r"[-\s]") +
+        r"(?:s|es)?\b", re.IGNORECASE)
+
+
 def scrub_request(raw, index):
     """User request as data: remove only buzzwords recognized in the
     bank (`scrub` field), keep names/stack/numbers/language/prohibitions.
@@ -147,9 +162,7 @@ def scrub_request(raw, index):
 
     text = re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', protect, raw)
     for phrase in phrases:
-        pattern = re.compile(
-            r"\b" + re.escape(phrase).replace(r"\-", r"[-\s]") +
-            r"(?:s|es)?\b", re.IGNORECASE)
+        pattern = _scrub_pattern(phrase)
 
         def repl(m, text=text):
             before = normalize_text(text[max(0, m.start() - 40):m.start()])
@@ -272,7 +285,7 @@ def transform(raw, domain=None, max_techniques=5, index=None):
     if re.search(r"\b(prezzi|prices|recensioni|reviews|testimonials)\b",
                  normalize_text(raw)):
         lines.append("Never invent prices or reviews (non inventare "
-                     "prezzi/recensioni): mark missing ones TODO.")
+                     "prezzi/recensioni): ask for missing ones.")
     preserved = [r for r in gate["preserved_requirements"]
                  if not r.startswith(("entity:", "domain:"))]
     if preserved:

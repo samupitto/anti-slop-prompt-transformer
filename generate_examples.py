@@ -1,11 +1,14 @@
-"""Regenerate examples/*.md from the inputs below. Pure Python stdlib.
+"""Regenerate examples/*.md: four fallback prompts, one from a brief. Pure Python stdlib.
 
   python3 generate_examples.py
 """
+import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, "skills", "anti-slop", "scripts")]
+from compile import compile_brief  # noqa: E402
 from prompt_builder import transform  # noqa: E402
 
 EXAMPLES = {
@@ -26,12 +29,21 @@ EXAMPLES = {
 }
 
 
+def build():
+    """{filename: text} for every generated example."""
+    out = dict((name, transform(raw)["prompt"] + "\n")
+               for name, raw in EXAMPLES.items())
+    with open(os.path.join(HERE, "examples", "terra-smalto-brief.json"),
+              encoding="utf-8") as fh:
+        out["terra-smalto-prompt.md"] = compile_brief(json.load(fh))["prompt"]
+    return out
+
+
 def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    for filename, raw in sorted(EXAMPLES.items()):
-        path = os.path.join(here, "examples", filename)
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(transform(raw)["prompt"] + "\n")
+    for filename, text in sorted(build().items()):
+        with open(os.path.join(HERE, "examples", filename), "w",
+                  encoding="utf-8") as fh:
+            fh.write(text)
         print("wrote examples/" + filename)
     return 0
 

@@ -1,0 +1,786 @@
+{
+ "techniques": [
+  {
+   "phrase": "more pbr",
+   "aliases": [
+    "materiali piu realistici",
+    "more realistic materials",
+    "procedural textures",
+    "texture procedurali",
+    "procedural pbr",
+    "pbr materials",
+    "materiali pbr"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "binary metallic workflow",
+     "meaning": "metallic 0 dielectric or 1 bare metal",
+     "target": "hero materials",
+     "description": "dielectric F0~0.04, albedo ranges justified, histogram audit 0/1 clusters"
+    },
+    {
+     "term": "height-derived PBR texture set",
+     "meaning": "one procedural height field drives albedo, normal and roughness",
+     "target": "tileable scene surfaces",
+     "description": "3-5 noise octaves, baked once at 1024 px, roughness spread >=0.15; test: seam difference <=2/255 on a 2x2 tile, bake time reported"
+    }
+   ],
+   "default_negative_constraints": [
+    "no metallic 0.5 semi-metal",
+    "no baked directional shadow in base color",
+    "no independent noise per channel"
+   ],
+   "implementation_hint": "metallic-roughness contract",
+   "scrub": [
+    "more pbr",
+    "materiali piu realistici",
+    "more realistic materials"
+   ]
+  },
+  {
+   "phrase": "more lights",
+   "aliases": [
+    "piu luci",
+    "make it brighter",
+    "piu luminoso"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "physical light units + locked exposure",
+     "meaning": "lux/lumen/candela with EV100",
+     "target": "scene lighting",
+     "description": "sun 110-120k lux, exposure fixed first, ratios via named lights"
+    }
+   ],
+   "default_negative_constraints": [
+    "no ambient lift compensating wrong exposure",
+    "no unitless intensity"
+   ],
+   "implementation_hint": "physical light units",
+   "scrub": [
+    "more lights",
+    "piu luci",
+    "make it brighter",
+    "piu luminoso"
+   ]
+  },
+  {
+   "phrase": "softer shadows",
+   "aliases": [
+    "ombre piu morbide",
+    "shadow resolution",
+    "ombre migliori",
+    "soft shadows",
+    "ombre morbide",
+    "ombre soffuse"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "shadow-texel world size",
+     "meaning": "frustum width divided by map size",
+     "target": "shadow cascades",
+     "description": "2048 over 30m=1.46cm/texel, near cascade 10-15m, texel-snapped, slope+normal bias"
+    },
+    {
+     "term": "distance-scaled shadow penumbra",
+     "meaning": "penumbra widens with blocker distance (PCSS)",
+     "target": "key-light shadows",
+     "description": "sun disc 0.53 deg = about 9 mm of blur per metre of blocker distance, 16-32 rotated samples; test: a pole shadow is sharp at its base and wider at its tip"
+    }
+   ],
+   "default_negative_constraints": [
+    "no single 4096 map over whole level",
+    "no constant bias causing peter-panning",
+    "no uniform blur radius on every shadow"
+   ],
+   "implementation_hint": "shadow cascades",
+   "scrub": [
+    "softer shadows",
+    "ombre piu morbide",
+    "shadow resolution",
+    "ombre migliori"
+   ]
+  },
+  {
+   "phrase": "add lods",
+   "aliases": [
+    "aggiungi lod",
+    "level of detail"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "screen-size LOD chain",
+     "meaning": "switch by screen-height fraction",
+     "target": "distant meshes",
+     "description": "LOD0>50% to impostor<10%, tris 100/50/25/10%, hysteresis 0.1-0.2"
+    }
+   ],
+   "default_negative_constraints": [
+    "no distance-only thresholds breaking under zoom",
+    "no decimation eating silhouette first"
+   ],
+   "implementation_hint": "screen-size LOD",
+   "scrub": []
+  },
+  {
+   "phrase": "reduce draw calls",
+   "aliases": [
+    "riduci draw call",
+    "merge everything",
+    "unisci tutto",
+    "instancing",
+    "gpu instancing",
+    "instanced meshes",
+    "mesh istanziate",
+    "istanze gpu"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "instancing + co-visibility merging",
+     "meaning": "repeated mesh+material as instances",
+     "target": "repeated props",
+     "description": "500 chairs 500->1 call, merge only co-visible cells <=10m diagonal"
+    },
+    {
+     "term": "seeded per-instance variation",
+     "meaning": "one instanced mesh, transform and tint stored per instance",
+     "target": "repeated scene props",
+     "description": "1 draw call per material at 10k instances, scale +-15%, yaw 0-360, tint +-5%, culled in 16-32 m cells; test: same seed gives the same layout, draw calls stay flat from 100 to 10k"
+    }
+   ],
+   "default_negative_constraints": [
+    "no whole-level merge defeating culling",
+    "no merging before material consolidation",
+    "no per-frame matrix upload for static instances"
+   ],
+   "implementation_hint": "instancing",
+   "scrub": []
+  },
+  {
+   "phrase": "fix gi",
+   "aliases": [
+    "fix the gi",
+    "more bounce light",
+    "piu luce indiretta"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "probe-volume leak control",
+     "meaning": "spacing follows lighting contrast",
+     "target": "GI probes",
+     "description": "1-3m interiors, denser at boundaries, invalid probes=0, leak <5% bright wall"
+    }
+   ],
+   "default_negative_constraints": [
+    "no global GI boost hiding leaks",
+    "no fog hiding light leaks"
+   ],
+   "implementation_hint": "probe volumes",
+   "scrub": [
+    "fix gi",
+    "fix the gi",
+    "more bounce light",
+    "piu luce indiretta"
+   ]
+  },
+  {
+   "phrase": "add anti-aliasing",
+   "aliases": [
+    "anti-aliasing",
+    "antialiasing",
+    "cinematic smooth"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "TAA history rejection",
+     "meaning": "jittered temporal resolve with clipping",
+     "target": "main viewport",
+     "description": "Halton jitter +-0.5px, alpha~0.1, 3x3 variance clip, resolve HDR before bloom"
+    }
+   ],
+   "default_negative_constraints": [
+    "no FXAA+sharpen as temporal substitute",
+    "no TAA without motion vectors on animated meshes"
+   ],
+   "implementation_hint": "TAA contract",
+   "scrub": []
+  },
+  {
+   "phrase": "effects pop",
+   "aliases": [
+    "effetti piu evidenti",
+    "particles pop",
+    "particelle"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "transparent overdraw budget",
+     "meaning": "cap stacked alpha layers",
+     "target": "particles and translucency",
+     "description": "p95 <=3 layers, half-res soft particles, pass ms delta reported"
+    }
+   ],
+   "default_negative_constraints": [
+    "no hundreds of screen-filling alpha sprites",
+    "no full-res stacked transparent post"
+   ],
+   "implementation_hint": "overdraw budget",
+   "scrub": [
+    "effects pop",
+    "effetti piu evidenti",
+    "particles pop",
+    "particelle"
+   ]
+  },
+  {
+   "phrase": "flat interior render",
+   "aliases": [
+    "render interno piatto",
+    "washed out interior"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "sun-sky ratio first",
+     "meaning": "daylight solved before practicals",
+     "target": "archviz interior",
+     "description": "sun:sky 2:1-4:1, EV11-13 interior, 6500K, clay render key direction"
+    }
+   ],
+   "default_negative_constraints": [
+    "no fill rig before daylight works",
+    "no fog hiding flat daylight"
+   ],
+   "implementation_hint": "sun-sky balance",
+   "scrub": [
+    "flat interior render",
+    "render interno piatto",
+    "washed out interior"
+   ]
+  },
+  {
+   "phrase": "cleaner render",
+   "aliases": [
+    "render piu pulito",
+    "crank samples",
+    "piu campioni"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "AOV noise triage",
+     "meaning": "isolate noise by pass, raise only that",
+     "target": "path-traced render",
+     "description": "noise threshold stop criterion, fireflies=0 worst crop, time delta recorded"
+    }
+   ],
+   "default_negative_constraints": [
+    "no uniform sample increase all ray types",
+    "no denoiser substituting sampling"
+   ],
+   "implementation_hint": "adaptive sampling",
+   "scrub": [
+    "cleaner render",
+    "render piu pulito",
+    "crank samples",
+    "piu campioni"
+   ]
+  },
+  {
+   "phrase": "aces film look",
+   "aliases": [
+    "look aces",
+    "film look",
+    "look cinematografico"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "ACEScg scene-linear pipeline",
+     "meaning": "AP1 linear comp, one display transform",
+     "target": "film/archviz delivery",
+     "description": "16-bit half EXR, values >1 preserved, transform once at delivery"
+    }
+   ],
+   "default_negative_constraints": [
+    "no double tone mapping",
+    "no 8-bit sRGB comp intermediate"
+   ],
+   "implementation_hint": "color pipeline",
+   "scrub": [
+    "aces film look",
+    "look aces",
+    "film look",
+    "look cinematografico"
+   ]
+  },
+  {
+   "phrase": "cinematic motion blur",
+   "aliases": [
+    "motion blur cinematografico",
+    "sfocatura di movimento"
+   ],
+   "category": "motion",
+   "replacements": [
+    {
+     "term": "shutter-angle sampling",
+     "meaning": "exposure time from angle and fps",
+     "target": "moving edges",
+     "description": "24fps 180deg=1/48s, blur=velocity x shutter, steps <=2px hero edge"
+    }
+   ],
+   "default_negative_constraints": [
+    "no 360 degree default smear",
+    "no frame blending without shutter angle"
+   ],
+   "implementation_hint": "shutter contract",
+   "scrub": [
+    "cinematic motion blur",
+    "motion blur cinematografico",
+    "sfocatura di movimento"
+   ]
+  },
+  {
+   "phrase": "procedural trees",
+   "aliases": [
+    "procedural tree",
+    "alberi procedurali",
+    "albero procedurale",
+    "space colonization",
+    "colonizzazione dello spazio",
+    "realistic trees",
+    "alberi realistici"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "space colonization branching",
+     "meaning": "tree branches grow toward attraction points and consume them",
+     "target": "trunk-to-twig skeletons",
+     "description": "500-2000 points per crown, kill distance 2-4 segments, influence 8-15 segments, parent radius^n = sum of child radius^n with n 2-3; test: same seed gives the same skeleton, every twig ends inside the crown envelope"
+    }
+   ],
+   "default_negative_constraints": [
+    "no straight cone branches at a fixed angle",
+    "no regrowth per frame"
+   ],
+   "implementation_hint": "seeded branch skeleton",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "cherry blossoms",
+   "aliases": [
+    "cherry blossom",
+    "cherry trees",
+    "sakura",
+    "ciliegi in fiore",
+    "ciliegio in fiore",
+    "fiori di ciliegio",
+    "alberi di ciliegio",
+    "instanced blossoms"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "instanced blossom cards",
+     "meaning": "alpha-tested blossom clusters instanced on twig tips",
+     "target": "outer twigs of the crown",
+     "description": "2-4 crossed cards per cluster, alpha test 0.5, <=3 draw calls for all trees, tint +-5%, far trees as impostors below 10% screen height; test: draw calls stay flat when the tree count doubles"
+    }
+   ],
+   "default_negative_constraints": [
+    "no single pink sphere as a crown",
+    "no sorted alpha blending for blossoms"
+   ],
+   "implementation_hint": "instanced foliage",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "procedural buildings",
+   "aliases": [
+    "procedural building",
+    "edifici procedurali",
+    "edificio procedurale",
+    "procedural village",
+    "villaggio procedurale",
+    "procedural architecture",
+    "architettura procedurale",
+    "shape grammar",
+    "grammatica di forme"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "split shape grammar",
+     "meaning": "building footprint splits into mass, floors, bays and openings by rule",
+     "target": "building massing and facades",
+     "description": "8-15 named rules, split depth <=5, bays snapped to 2-4 m, one seed per building; test: contact sheet of 20 seeds with zero clipped openings and zero floating parts"
+    }
+   ],
+   "default_negative_constraints": [
+    "no random box scatter",
+    "no opening cut by a facade edge"
+   ],
+   "implementation_hint": "seeded split rules",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "ambient occlusion",
+   "aliases": [
+    "occlusione ambientale",
+    "ssao",
+    "gtao",
+    "contact shadows",
+    "ombre di contatto"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "horizon-based ambient occlusion",
+     "meaning": "screen-space horizon search (GTAO) darkens ambient light only",
+     "target": "creases and ground contacts",
+     "description": "world radius 0.3-1 m, half resolution with depth-aware upsample, <=1.5 ms; test: AO-only view shows contacts under props and a clean open wall"
+    }
+   ],
+   "default_negative_constraints": [
+    "no AO multiplied over direct light",
+    "no dark halo around silhouettes"
+   ],
+   "implementation_hint": "ambient-only occlusion",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "glowing lanterns",
+   "aliases": [
+    "glowing lantern",
+    "paper lanterns",
+    "paper lantern",
+    "lantern light",
+    "lanterne di carta",
+    "lanterna di carta",
+    "lanterne luminose",
+    "luce delle lanterne"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "budgeted lantern lights",
+     "meaning": "warm lantern body is emissive, only the nearest ones cast real light",
+     "target": "lantern bodies and nearby ground",
+     "description": "1800-2400 K, 4-8 point lights at most, inverse-square falloff, range 6-10 m; test: paper reads brighter than the ground it lights and frame time stays flat at 50 lanterns"
+    }
+   ],
+   "default_negative_constraints": [
+    "no shadow-casting light per lantern",
+    "no lantern lit by bloom alone"
+   ],
+   "implementation_hint": "emissive body plus light budget",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "translucency",
+   "aliases": [
+    "translucent paper",
+    "translucent petals",
+    "translucent leaves",
+    "traslucenza",
+    "carta traslucida",
+    "petali traslucidi",
+    "foglie traslucide"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "thin-walled translucency",
+     "meaning": "diffuse light transmitted through a sheet too thin to refract",
+     "target": "paper, petals and leaves",
+     "description": "transmitted share 0.3-0.5 for paper, 0.2-0.4 for petals; test: orbit the key light 180 deg, the back-lit side glows and the frame structure shows through"
+    }
+   ],
+   "default_negative_constraints": [
+    "no refraction pass on thin sheets",
+    "no bloom or flat emissive standing in for transmission"
+   ],
+   "implementation_hint": "thin-surface transmission",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "realistic water",
+   "aliases": [
+    "refractive water",
+    "acqua realistica",
+    "acqua rifrangente",
+    "clear water",
+    "acqua limpida",
+    "water surface",
+    "superficie dell'acqua",
+    "water refraction",
+    "rifrazione dell'acqua"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "depth-tinted water refraction",
+     "meaning": "scene behind the water is offset by the surface normal and absorbed by depth",
+     "target": "water surface only",
+     "description": "IOR 1.33, red absorbed fastest (about 0.35 per metre), offset fades to 0 at the shoreline; test: submerged stones bend, objects above the water stay out of the refraction"
+    },
+    {
+     "term": "Fresnel-weighted water reflection",
+     "meaning": "reflection strength follows the viewing angle",
+     "target": "water surface at grazing angles",
+     "description": "F0 0.02 rising toward 1 at grazing, reflection pass at half resolution, pass ms reported; test: bed visible looking down, sky and trees visible looking across"
+    }
+   ],
+   "default_negative_constraints": [
+    "no flat blue tint standing in for depth",
+    "no refraction applied outside the water mask"
+   ],
+   "implementation_hint": "water surface pass",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "water caustics",
+   "aliases": [
+    "caustics",
+    "caustic",
+    "caustiche",
+    "caustica",
+    "caustiche dell'acqua"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "sun-projected water caustics",
+     "meaning": "two scrolling caustic layers combined by minimum, projected along the sun direction",
+     "target": "pond bed and submerged bodies",
+     "description": "256-512 px tileable pattern, mean light change within +-5%, fades out by 2-3 m depth; test: pattern vanishes in shadow, above the waterline and when the sun is off"
+    }
+   ],
+   "default_negative_constraints": [
+    "no caustics on dry surfaces",
+    "no caustic texture as an unlit overlay"
+   ],
+   "implementation_hint": "light-space projection",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "koi fish",
+   "aliases": [
+    "koi",
+    "koi pond",
+    "carpe koi",
+    "carpa koi",
+    "pesci koi",
+    "laghetto koi",
+    "swimming fish",
+    "pesci che nuotano",
+    "fish animation",
+    "animazione dei pesci"
+   ],
+   "category": "motion",
+   "replacements": [
+    {
+     "term": "bounded fish steering",
+     "meaning": "separation, alignment, cohesion and a soft pond boundary drive each fish",
+     "target": "koi agents in the pond",
+     "description": "8-20 fish, separation 1 body length, neighbour radius 3-4, turn <=90 deg/s, speed 0.5-1.5 body lengths/s, seeded; test: 60 s run with zero fish outside the pond"
+    },
+    {
+     "term": "travelling body wave",
+     "meaning": "sine wave runs from head to tail in the vertex shader",
+     "target": "fish spine deformation",
+     "description": "tail amplitude about 0.1 body length, head under 0.02, forward travel 0.6-0.7 body length per tail beat; test: beat rate rises with speed, body still when speed is 0"
+    }
+   ],
+   "default_negative_constraints": [
+    "no identical phase across fish",
+    "no path loop shorter than 30 s"
+   ],
+   "implementation_hint": "agent steering plus vertex wave",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "god rays",
+   "aliases": [
+    "volumetric light",
+    "volumetric lighting",
+    "volumetric lights",
+    "light shafts",
+    "luce volumetrica",
+    "luci volumetriche",
+    "raggi di luce",
+    "illuminazione volumetrica"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "raymarched light shafts",
+     "meaning": "in-scattering sampled along the view ray against the shadow map",
+     "target": "key light through openings and canopy",
+     "description": "16-32 dithered steps at half resolution, Henyey-Greenstein g 0.6-0.8, <=2 ms; test: remove the occluder and the shaft goes, subject contrast stays readable"
+    }
+   ],
+   "default_negative_constraints": [
+    "no additive cone mesh fixed to the camera",
+    "no uniform haze over the whole frame"
+   ],
+   "implementation_hint": "shadowed in-scattering",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "falling petals",
+   "aliases": [
+    "petals",
+    "petal",
+    "petali",
+    "petalo",
+    "petali che cadono",
+    "petali al vento",
+    "drifting petals",
+    "petal particles",
+    "falling leaves",
+    "foglie che cadono"
+   ],
+   "category": "motion",
+   "replacements": [
+    {
+     "term": "instanced petal budget",
+     "meaning": "petals recycled inside a box around the camera, one instanced draw",
+     "target": "air volume near the camera",
+     "description": "500-2000 petals on desktop, 200-400 on phones, fall 0.5-1.5 m/s with 1-2 Hz flutter, zero allocations per frame; test: 1 draw call at any count, emission stops under prefers-reduced-motion"
+    }
+   ],
+   "default_negative_constraints": [
+    "no petal crossing the subject at full opacity",
+    "no emitter per tree"
+   ],
+   "implementation_hint": "pooled instanced particles",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "cinematic finish",
+   "aliases": [
+    "finitura cinematografica",
+    "finitura cinematica",
+    "cinematic post-processing",
+    "post-processing cinematografico",
+    "post-processing",
+    "tone mapping",
+    "tonemapping",
+    "mappatura dei toni"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "ordered finishing chain",
+     "meaning": "HDR scene composited in a fixed order, each stage once",
+     "target": "final composite pass",
+     "description": "bloom, one tone map, grade, then only if wanted vignette <=0.5 stop and grain sigma <=1.5%; mid-grey 0.18 lands at 0.35-0.50 display value, clipped pixels under 1%; test: capture with each stage off, every stage justifies its ms"
+    }
+   ],
+   "default_negative_constraints": [
+    "no second tone map or gamma step",
+    "no finishing pass over UI or text"
+   ],
+   "implementation_hint": "single output transform",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "color grading",
+   "aliases": [
+    "colour grading",
+    "color grade",
+    "correzione colore",
+    "correzione del colore",
+    "gradazione colore"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "bounded grading LUT",
+     "meaning": "one 33-point lookup applied after the tone map",
+     "target": "final image, UI excluded",
+     "description": "saturation 0.9-1.1, shadow and highlight tint within +-5%, blend 0-1 exposed; test: neutral grey patch shifts by dE00 <=3 and black stays black"
+    }
+   ],
+   "default_negative_constraints": [
+    "no teal-orange grade by default",
+    "no grade hiding a wrong exposure"
+   ],
+   "implementation_hint": "post tone-map LUT",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "vignette",
+   "aliases": [
+    "vignettatura",
+    "vignetting",
+    "vignette effect",
+    "effetto vignetta"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "luminance-bounded vignette",
+     "meaning": "smooth radial falloff in exposure stops",
+     "target": "frame corners only",
+     "description": "corners darkened by <=0.5 stop (about 30% less light), central 60% of the frame untouched; test: difference image is zero in the centre"
+    }
+   ],
+   "default_negative_constraints": [
+    "no pure black corners",
+    "no vignette over UI and text"
+   ],
+   "implementation_hint": "last-stage image finish",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "cinematic grain",
+   "aliases": [
+    "film grain pass",
+    "grana cinematografica",
+    "grana pellicola",
+    "grana da pellicola"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "midtone-weighted film grain",
+     "meaning": "luminance noise strongest in midtones, added after the tone map",
+     "target": "final image, UI excluded",
+     "description": "sigma 0.5-1.5%, 1-2 px grain, refreshed at 24 Hz, frozen under prefers-reduced-motion; test: a flat grey patch measures the stated sigma and text stays clean"
+    }
+   ],
+   "default_negative_constraints": [
+    "no grain over UI and text",
+    "no grain hiding banding or render noise"
+   ],
+   "implementation_hint": "last-stage luminance noise",
+   "scrub": [],
+   "feature": true
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "editor",
+  "domain": "editor",
+  "extends": "_base",
+  "visual": true,
+  "signals": {
+    "artifact_signals": [
+      "video editing",
+      "video edit",
+      "montaggio video",
+      "montaggio",
+      "reel",
+      "vlog"
+    ],
+    "signals": [
+      "captions",
+      "caption",
+      "sottotitoli",
+      "sottotitolo",
+      "lufs",
+      "b-roll",
+      "jump cut",
+      "voiceover",
+      "voce fuori campo",
+      "youtube video",
+      "video youtube",
+      "podcast episode",
+      "puntata podcast"
+    ],
+    "weak_signals": [
+      "retention",
+      "editor",
+      "clip",
+      "footage",
+      "audio"
+    ]
+  },
+  "variants": {}
+}

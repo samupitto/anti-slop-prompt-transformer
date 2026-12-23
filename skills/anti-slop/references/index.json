@@ -1,0 +1,242 @@
+{
+  "version": "0.3.1",
+  "folders": [
+    {
+      "id": "_base",
+      "artifacts": [],
+      "use_when": "No other folder fits. Its contract, bans and universal techniques are inherited by every other folder automatically.",
+      "not_when": "Any listed folder matches the artifact.",
+      "ask": [
+        "Who is it for, and what should they do or know afterwards?",
+        "What must it contain that only you know: names, facts, figures?",
+        "What does finished look like, and by when?"
+      ],
+      "variants": []
+    },
+    {
+      "id": "web",
+      "artifacts": [
+        "website",
+        "landing page",
+        "web app",
+        "portfolio",
+        "e-commerce storefront",
+        "booking page",
+        "sito web",
+        "sito",
+        "pagina web",
+        "applicazione web",
+        "online store",
+        "homepage",
+        "web site",
+        "site",
+        "vetrina online",
+        "pagina di prenotazione",
+        "negozio online",
+        "mobile app",
+        "app mobile"
+      ],
+      "use_when": "The artifact is a public-facing site or web app whose job is presentation, browsing or conversion.",
+      "not_when": "Telemetry/ops panels (use dashboard), a playable game (use game), or prose with no visual surface (use text).",
+      "ask": [
+        "Who visits, and what is the one thing they should do?",
+        "What is really on offer: items, prices, availability?",
+        "Address, hours, contacts and the true story to tell?",
+        "Which photos, logo, colours or existing site can be used?",
+        "Are there real reviews or press, with permission to publish them?"
+      ],
+      "variants": [
+        {
+          "id": "storefront",
+          "use_when": "Selling products online: catalogue, cart, checkout."
+        },
+        {
+          "id": "booking",
+          "use_when": "Reserving a date, table, room or appointment."
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "artifacts": [
+        "dashboard",
+        "control plane",
+        "ops console",
+        "monitoring panel",
+        "cruscotto",
+        "pannello di controllo",
+        "pannello",
+        "console"
+      ],
+      "use_when": "The artifact shows operational state: metrics, nodes, quotas, alerts, freshness/staleness.",
+      "not_when": "Marketing/presentation pages (use web) or model performance work itself (use local-inference; a dashboard *about* inference still uses dashboard for the UI contract).",
+      "ask": [
+        "Who looks at it, how often, and what do they decide from it?",
+        "Where does the data come from, in which format, and how often does it update?",
+        "Which metrics matter, with units and the thresholds that mean trouble?",
+        "What are the real names of the things monitored?",
+        "Is there an existing dashboard or stack to extend?"
+      ],
+      "variants": []
+    },
+    {
+      "id": "game",
+      "artifacts": [
+        "game",
+        "game chapter or level",
+        "NPC/quest design",
+        "gameplay prototype",
+        "gioco",
+        "videogioco",
+        "videogame",
+        "roguelike",
+        "rpg",
+        "platformer",
+        "gioco di ruolo",
+        "capitolo di gioco"
+      ],
+      "use_when": "The artifact is playable: mechanics, NPCs, quests, levels, HUD, fail states.",
+      "not_when": "Image pipeline / material / lighting work with no gameplay (use rendering).",
+      "ask": [
+        "Which platform and engine, and keyboard, controller or touch?",
+        "One player or more, and how long is a session?",
+        "What should the player be good at after an hour?",
+        "Which game is close to it, and what must be different?",
+        "Is this a first playable or something to release? Any art or audio to use?"
+      ],
+      "variants": [
+        {
+          "id": "narrative",
+          "use_when": "Story, dialogue or a chapter is the main deliverable."
+        },
+        {
+          "id": "systems",
+          "use_when": "Combat, loot, economy or run structure is the main deliverable."
+        }
+      ]
+    },
+    {
+      "id": "local-inference",
+      "artifacts": [
+        "local model serving",
+        "quantization or benchmark report",
+        "local chat",
+        "inference optimization",
+        "modello locale",
+        "local model",
+        "local inference",
+        "inferenza locale",
+        "chat locale",
+        "llm locale",
+        "local llm"
+      ],
+      "use_when": "Running or measuring a model on local hardware: quantization, tok/s, KV cache, wattage, quality gates.",
+      "not_when": "Cloud API integration with no local model, or a UI that merely displays inference metrics (use dashboard for the UI).",
+      "ask": [
+        "Exact CPU/GPU model, memory size and channels, and operating system?",
+        "What will the model be used for, and in which language?",
+        "Which model and runtime are in use now, and how fast are they?",
+        "Is the power limit for the chip or the whole machine?",
+        "What loss of quality is acceptable for speed?"
+      ],
+      "variants": []
+    },
+    {
+      "id": "text",
+      "artifacts": [
+        "essay",
+        "review",
+        "email",
+        "summary",
+        "articolo",
+        "article",
+        "saggio",
+        "recensione",
+        "riassunto",
+        "lettera",
+        "letter",
+        "speech",
+        "discorso",
+        "tesi",
+        "thesis",
+        "newsletter",
+        "relazione",
+        "blog post"
+      ],
+      "use_when": "The artifact is prose with no visual surface: essay, article, email, letter, speech, summary or review.",
+      "not_when": "Anything primarily visual or interactive (use its folder); short UI copy inside a website or dashboard stays with that folder.",
+      "ask": [
+        "Who is it from and who reads it?",
+        "What should the reader do, think or feel afterwards?",
+        "Which true details can be used: names, offer, dates, numbers, sources?",
+        "How long, where will it appear, and is there an example of the voice?"
+      ],
+      "variants": [
+        {
+          "id": "email",
+          "use_when": "An email or newsletter."
+        },
+        {
+          "id": "essay",
+          "use_when": "An essay, article or thesis."
+        }
+      ]
+    },
+    {
+      "id": "rendering",
+      "artifacts": [
+        "render",
+        "archviz scene",
+        "shader/material look",
+        "real-time rendering pass",
+        "rendering",
+        "archviz",
+        "shader",
+        "materiale",
+        "3d scene",
+        "scena 3d",
+        "three.js scene",
+        "scena three.js",
+        "webgl scene",
+        "scena webgl",
+        "3d environment",
+        "ambiente 3d"
+      ],
+      "use_when": "The artifact is image formation: materials, lighting, passes, exposure, frame/render budgets, or a real-time 3D scene to look at (Three.js, WebGL).",
+      "not_when": "Playable gameplay (use game), or a website that contains images or a 3D section (use web).",
+      "ask": [
+        "Which renderer or engine and which hardware?",
+        "Still, animation or real time, at what resolution and time budget?",
+        "What is the subject and which reference images show the look?",
+        "Which models, textures or measurements already exist?"
+      ],
+      "variants": []
+    },
+    {
+      "id": "editor",
+      "artifacts": [
+        "video edit",
+        "video editing",
+        "montaggio video",
+        "montaggio",
+        "reel",
+        "reel edit",
+        "vlog",
+        "podcast edit",
+        "captions",
+        "sottotitoli",
+        "video youtube",
+        "youtube video"
+      ],
+      "use_when": "The artifact is an edited video or audio piece: cuts, captions, loudness, retention.",
+      "not_when": "Building editing software or a text/code editor (use web), or writing a script only (use text).",
+      "ask": [
+        "Where will it be published, in which format and at what length?",
+        "What footage and transcript exist, and where?",
+        "What is the one moment or message it exists for?",
+        "Which music, captions style or brand elements are cleared for use?"
+      ],
+      "variants": []
+    }
+  ]
+}

@@ -1,0 +1,1022 @@
+{
+ "techniques": [
+  {
+   "phrase": "realistic graphics",
+   "aliases": [
+    "aaa graphics",
+    "realistic",
+    "photorealistic"
+   ],
+   "category": "visual",
+   "default": true,
+   "replacements": [
+    {
+     "term": "PBR material set",
+     "meaning": "albedo/metallic/roughness/normal/AO together",
+     "target": "hero surfaces",
+     "description": "validate under 2 lighting rigs"
+    },
+    {
+     "term": "subsurface scattering",
+     "meaning": "light scatters inside skin/wax",
+     "target": "skin and candles",
+     "description": "warm wrap at grazing angles"
+    },
+    {
+     "term": "anisotropic sheen",
+     "meaning": "direction-dependent highlight",
+     "target": "hair/brushed metal",
+     "description": "band follows strand direction"
+    },
+    {
+     "term": "volumetric fog",
+     "meaning": "density-scattered light",
+     "target": "sea mist/window light",
+     "description": "extinction <=0.05 per metre keeps about 22% contrast at 30 m; silhouettes stay readable"
+    }
+   ],
+   "default_negative_constraints": [
+    "no uniform roughness everywhere",
+    "no bloom as art direction"
+   ],
+   "implementation_hint": "engine-agnostic material contract",
+   "scrub": [
+    "realistic graphics",
+    "aaa graphics",
+    "photorealistic",
+    "realistic"
+   ]
+  },
+  {
+   "phrase": "immersive",
+   "aliases": [
+    "deep story",
+    "immersive world",
+    "immersivo",
+    "coinvolgente"
+   ],
+   "category": "narrative",
+   "default": true,
+   "replacements": [
+    {
+     "term": "environmental storytelling",
+     "meaning": "narrative from space/props",
+     "target": "level dressing",
+     "description": "prior event implied, no text dump"
+    },
+    {
+     "term": "diegetic UI",
+     "meaning": "interface in fiction+world",
+     "target": "ship instruments",
+     "description": "readable at gameplay speed"
+    },
+    {
+     "term": "branching flags",
+     "meaning": "persistent state gates outcomes",
+     "target": "quest state",
+     "description": "choices change flags/scenes"
+    },
+    {
+     "term": "escalation curve",
+     "meaning": "build-peak-relax pacing",
+     "target": "chapter",
+     "description": "peaks require valleys"
+    }
+   ],
+   "default_negative_constraints": [
+    "no lore dump vs core verb",
+    "no identical-outcome choices"
+   ],
+   "implementation_hint": "state machine + flag table",
+   "scrub": [
+    "immersive world",
+    "immersive",
+    "immersivo",
+    "coinvolgente"
+   ]
+  },
+  {
+   "phrase": "juicy combat",
+   "aliases": [
+    "impactful",
+    "tight controls",
+    "responsive",
+    "duel",
+    "duello",
+    "combattimento",
+    "combat feel"
+   ],
+   "category": "ux",
+   "default": true,
+   "replacements": [
+    {
+     "term": "hitstop",
+     "meaning": "freeze scaled by weight",
+     "target": "struck actors",
+     "description": "30-45ms light; UI/audio continue"
+    },
+    {
+     "term": "input buffering",
+     "meaning": "early press stored",
+     "target": "attack/parry",
+     "description": "100-150ms window"
+    },
+    {
+     "term": "coyote time",
+     "meaning": "ledge grace",
+     "target": "jump",
+     "description": "80-120ms"
+    },
+    {
+     "term": "telegraph phases",
+     "meaning": "windup-active-recovery",
+     "target": "enemy attacks",
+     "description": "distinct silhouette+sound"
+    }
+   ],
+   "default_negative_constraints": [
+    "no shake on every hit",
+    "no animation-lock without cancel"
+   ],
+   "implementation_hint": "tunable ms + frame test",
+   "scrub": [
+    "juicy combat",
+    "juicy",
+    "impactful",
+    "tight controls"
+   ]
+  },
+  {
+   "phrase": "smart npc",
+   "aliases": [
+    "living world",
+    "intelligent npc",
+    "npc intelligenti",
+    "personaggi intelligenti"
+   ],
+   "category": "narrative",
+   "default": true,
+   "replacements": [
+    {
+     "term": "agenda state machine",
+     "meaning": "goals by time/state",
+     "target": "key NPCs",
+     "description": "goal/location/interrupts explicit"
+    },
+    {
+     "term": "episodic memory flags",
+     "meaning": "remembered deeds decay",
+     "target": "key dialogue",
+     "description": "insult/compliment/request shift disposition"
+    },
+    {
+     "term": "barks",
+     "meaning": "contextual short lines",
+     "target": "ambient NPCs",
+     "description": "trigger table, no spam"
+    },
+    {
+     "term": "fail-forward",
+     "meaning": "failure advances at cost",
+     "target": "quests",
+     "description": "no soft-lock"
+    }
+   ],
+   "default_negative_constraints": [
+    "no generation from zero",
+    "no clone crowd"
+   ],
+   "implementation_hint": "sheet templates + validator + fallback",
+   "scrub": [
+    "smart",
+    "intelligent",
+    "intelligenti"
+   ]
+  },
+  {
+   "phrase": "open world",
+   "aliases": [
+    "explorable",
+    "sandbox",
+    "mondo aperto",
+    "open-world"
+   ],
+   "category": "architecture",
+   "default": false,
+   "replacements": [
+    {
+     "term": "landmark sightlines",
+     "meaning": "anchors orient map",
+     "target": "districts",
+     "description": "signposted without hue-only"
+    },
+    {
+     "term": "gating",
+     "meaning": "lock/ability order control",
+     "target": "routes",
+     "description": "reachability validated"
+    },
+    {
+     "term": "greybox blockout",
+     "meaning": "true-metric primitives",
+     "target": "new areas",
+     "description": "playtest before art"
+    },
+    {
+     "term": "systemic weather",
+     "meaning": "weather as sim variable",
+     "target": "sea/routes/magic",
+     "description": "signals, never certainty"
+    }
+   ],
+   "default_negative_constraints": [
+    "no art before blockout",
+    "no dead-end without reward"
+   ],
+   "implementation_hint": "metrics-blockout-playtest-dress",
+   "scrub": []
+  },
+  {
+   "phrase": "epic magic",
+   "aliases": [
+    "cool spells",
+    "magic"
+   ],
+   "category": "visual",
+   "default": false,
+   "replacements": [
+    {
+     "term": "scoped VFX layers",
+     "meaning": "anticipation/impact/aftermath",
+     "target": "each spell",
+     "description": "readable, target-only glow"
+    },
+    {
+     "term": "resource contract",
+     "meaning": "cost/cooldown/backlash",
+     "target": "casting",
+     "description": "abuse priced"
+    },
+    {
+     "term": "diegetic casting",
+     "meaning": "gesture/ingredient/scroll",
+     "target": "player",
+     "description": "not one-button"
+    }
+   ],
+   "default_negative_constraints": [
+    "no particles obscuring hitboxes"
+   ],
+   "implementation_hint": "spell table cost/telegraph/counterplay",
+   "scrub": [
+    "cool spells",
+    "epic",
+    "cool"
+   ]
+  },
+  {
+   "phrase": "cinematic lighting",
+   "aliases": [
+    "illuminazione cinematografica",
+    "movie lighting"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "key/fill ratio",
+     "meaning": "contrast between main and fill light",
+     "target": "hero scene",
+     "description": "2:1 dialogue, 4:1 threat; faces readable"
+    },
+    {
+     "term": "highlight-threshold bloom",
+     "meaning": "glow only on pixels over luminance cap",
+     "target": "lamps and speculars",
+     "description": "threshold set so skin/UI never bloom"
+    }
+   ],
+   "default_negative_constraints": [
+    "bloom only above highlight threshold, never as art direction",
+    "no crushed blacks hiding gameplay"
+   ],
+   "implementation_hint": "lighting rig contract",
+   "scrub": [
+    "cinematic lighting",
+    "illuminazione cinematografica",
+    "movie lighting"
+   ]
+  },
+  {
+   "phrase": "stylized graphics",
+   "aliases": [
+    "grafica stilizzata",
+    "cartoon graphics"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "shape language",
+     "meaning": "repeated geometry motifs per faction",
+     "target": "characters and props",
+     "description": "round=ally, angular=threat, tested in silhouette"
+    },
+    {
+     "term": "flat-shaded palette bands",
+     "meaning": "quantized color steps",
+     "target": "terrain and buildings",
+     "description": "3-4 bands per material, hue shifts in shadow"
+    }
+   ],
+   "default_negative_constraints": [
+    "no inconsistent outline weights",
+    "no style that breaks silhouette readability"
+   ],
+   "implementation_hint": "art-direction tokens",
+   "scrub": [
+    "stylized graphics",
+    "grafica stilizzata",
+    "cartoon graphics"
+   ]
+  },
+  {
+   "phrase": "detailed textures",
+   "aliases": [
+    "texture dettagliate",
+    "high-res textures",
+    "4k textures"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "texel density budget",
+     "meaning": "pixels per meter by importance",
+     "target": "hero vs background surfaces",
+     "description": "512px/m hero, 128px/m backdrop, mip-checked"
+    },
+    {
+     "term": "ORM packing",
+     "meaning": "AO/roughness/metallic in RGB channels",
+     "target": "PBR materials",
+     "description": "R=AO G=roughness B=metallic, linear space"
+    }
+   ],
+   "default_negative_constraints": [
+    "no uniform texel density waste",
+    "no detail noise at gameplay distance"
+   ],
+   "implementation_hint": "texture budget",
+   "scrub": [
+    "detailed textures",
+    "texture dettagliate",
+    "high-res textures",
+    "4k textures"
+   ]
+  },
+  {
+   "phrase": "next-gen graphics",
+   "aliases": [
+    "grafica next-gen",
+    "next gen",
+    "grafica di nuova generazione"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "frame-time budget",
+     "meaning": "ms ceiling per system",
+     "target": "rendering pipeline",
+     "description": "16.6ms total at 60fps, per-pass timings recorded"
+    },
+    {
+     "term": "temporal upscaling contract",
+     "meaning": "render below output, reconstruct",
+     "target": "main viewport",
+     "description": "quality mode named, ghosting tested on fast motion"
+    }
+   ],
+   "default_negative_constraints": [
+    "no feature without frame-time budget",
+    "no resolution claim without fps target"
+   ],
+   "implementation_hint": "frame budget",
+   "scrub": [
+    "next-gen graphics",
+    "grafica next-gen",
+    "next gen",
+    "grafica di nuova generazione"
+   ]
+  },
+  {
+   "phrase": "smooth movement",
+   "aliases": [
+    "movimento fluido",
+    "fluid movement",
+    "movimento liscio"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "acceleration/deceleration curves",
+     "meaning": "time to full speed and stop",
+     "target": "player character",
+     "description": "0.12s accel, 0.08s stop, direction change snappy"
+    },
+    {
+     "term": "animation root-motion blend",
+     "meaning": "feet match ground speed",
+     "target": "locomotion set",
+     "description": "stride length matched, slide under 2cm/step"
+    }
+   ],
+   "default_negative_constraints": [
+    "no acceleration curve that delays first input",
+    "no foot sliding at cruise speed"
+   ],
+   "implementation_hint": "locomotion tuning",
+   "scrub": [
+    "smooth movement",
+    "movimento fluido",
+    "fluid movement",
+    "movimento liscio"
+   ]
+  },
+  {
+   "phrase": "cinematic camera",
+   "aliases": [
+    "telecamera cinematografica",
+    "camera cinematografica"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "camera damping + lookahead",
+     "meaning": "smoothed follow toward velocity",
+     "target": "follow camera",
+     "description": "lookahead 1.5m at sprint, critically damped"
+    },
+    {
+     "term": "FOV kick budget",
+     "meaning": "field-of-view change on speed",
+     "target": "sprint and aim states",
+     "description": "max +6 degrees sprint, -8 aim, eased 200ms"
+    }
+   ],
+   "default_negative_constraints": [
+    "no camera taking control during combat input",
+    "no FOV change causing motion sickness"
+   ],
+   "implementation_hint": "camera contract",
+   "scrub": [
+    "cinematic camera",
+    "telecamera cinematografica",
+    "camera cinematografica"
+   ]
+  },
+  {
+   "phrase": "fluid animations",
+   "aliases": [
+    "animazioni fluide",
+    "smooth animations"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "blend tree crossfade",
+     "meaning": "pose interpolation between states",
+     "target": "locomotion/combat states",
+     "description": "80-150ms blends, interruptible by buffered input"
+    },
+    {
+     "term": "anticipation/follow-through budget",
+     "meaning": "wind-up and settle frames",
+     "target": "enemy attacks",
+     "description": "telegraph readable, player attacks near-instant"
+    }
+   ],
+   "default_negative_constraints": [
+    "no blend longer than input buffer",
+    "no anticipation delaying player verbs"
+   ],
+   "implementation_hint": "animation state machine",
+   "scrub": [
+    "fluid animations",
+    "animazioni fluide",
+    "smooth animations"
+   ]
+  },
+  {
+   "phrase": "epic soundtrack",
+   "aliases": [
+    "colonna sonora epica",
+    "musica epica"
+   ],
+   "category": "audio",
+   "replacements": [
+    {
+     "term": "adaptive music stems",
+     "meaning": "layered tracks by game state",
+     "target": "exploration/combat/threat",
+     "description": "stems crossfade on state change within 1 bar"
+    },
+    {
+     "term": "leitmotif mapping",
+     "meaning": "theme per faction/place",
+     "target": "key scenes",
+     "description": "motif returns transformed, listed in cue sheet"
+    }
+   ],
+   "default_negative_constraints": [
+    "no full-intensity loop in exploration",
+    "no music masking dialogue frequencies"
+   ],
+   "implementation_hint": "adaptive music stems",
+   "scrub": [
+    "epic soundtrack",
+    "colonna sonora epica",
+    "musica epica"
+   ]
+  },
+  {
+   "phrase": "great sound design",
+   "aliases": [
+    "ottimo sound design",
+    "audio immersivo"
+   ],
+   "category": "audio",
+   "replacements": [
+    {
+     "term": "ducking sidechain",
+     "meaning": "music/effects lower under dialogue",
+     "target": "mix bus",
+     "description": "-6dB duck, 100ms attack, release 300ms"
+    },
+    {
+     "term": "round-robin samples",
+     "meaning": "varied takes per repeated sound",
+     "target": "footsteps and hits",
+     "description": "4+ variants, pitch jitter +-3%"
+    }
+   ],
+   "default_negative_constraints": [
+    "no loudness war, dialogue always intelligible",
+    "no identical repeat samples"
+   ],
+   "implementation_hint": "audio mix contract",
+   "scrub": [
+    "great sound design",
+    "ottimo sound design",
+    "audio immersivo"
+   ]
+  },
+  {
+   "phrase": "realistic physics",
+   "aliases": [
+    "fisica realistica",
+    "physics simulation"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "fixed-timestep simulation",
+     "meaning": "deterministic physics steps",
+     "target": "rigid bodies",
+     "description": "60Hz fixed step, interpolation for render"
+    },
+    {
+     "term": "CCD sweep",
+     "meaning": "continuous collision for fast movers",
+     "target": "projectiles and vehicles",
+     "description": "swept shapes, no pass-through at max speed"
+    }
+   ],
+   "default_negative_constraints": [
+    "no physics deciding quest-critical outcomes",
+    "no tunneling at max projectile speed"
+   ],
+   "implementation_hint": "physics contract",
+   "scrub": [
+    "realistic physics",
+    "fisica realistica",
+    "physics simulation"
+   ]
+  },
+  {
+   "phrase": "destructible environment",
+   "aliases": [
+    "ambiente distruttibile",
+    "distruzione ambientale"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "fracture cell budget",
+     "meaning": "pre-fractured pieces per prop",
+     "target": "breakable props",
+     "description": "max 24 chunks, sleep after 3s, pooled"
+    },
+    {
+     "term": "persistent damage state",
+     "meaning": "destruction saved in world flags",
+     "target": "hub areas",
+     "description": "state flag per prop, reset rules named"
+    }
+   ],
+   "default_negative_constraints": [
+    "no destruction blocking critical path permanently",
+    "no debris without lifetime cap"
+   ],
+   "implementation_hint": "destruction budget",
+   "scrub": []
+  },
+  {
+   "phrase": "well-designed levels",
+   "aliases": [
+    "livelli ben progettati",
+    "level design"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "sightline to objective",
+     "meaning": "goal or landmark visible early",
+     "target": "level entry points",
+     "description": "landmark framed within first 5 seconds"
+    },
+    {
+     "term": "loop-and-shortcut topology",
+     "meaning": "routes reconnect, shortcuts unlock",
+     "target": "level graph",
+     "description": "graph drawn, dead ends hold reward or lore"
+    }
+   ],
+   "default_negative_constraints": [
+    "no corridor without decision or reveal",
+    "no objective invisible from entry"
+   ],
+   "implementation_hint": "level blockout gate",
+   "scrub": [
+    "well-designed levels",
+    "livelli ben progettati",
+    "level design"
+   ]
+  },
+  {
+   "phrase": "challenging but fair",
+   "aliases": [
+    "difficile ma giusto",
+    "hard but fair"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "telegraph window",
+     "meaning": "warning time before damage",
+     "target": "enemy attacks",
+     "description": "min 400ms readable wind-up at base difficulty"
+    },
+    {
+     "term": "death-cause attribution",
+     "meaning": "player can name why they died",
+     "target": "combat encounters",
+     "description": "playtest: 8/10 deaths explained by tester"
+    }
+   ],
+   "default_negative_constraints": [
+    "no damage without readable telegraph",
+    "no difficulty from input delay"
+   ],
+   "implementation_hint": "difficulty contract",
+   "scrub": [
+    "challenging but fair",
+    "difficile ma giusto",
+    "hard but fair"
+   ]
+  },
+  {
+   "phrase": "deep lore",
+   "aliases": [
+    "lore profonda",
+    "storia profonda"
+   ],
+   "category": "narrative",
+   "replacements": [
+    {
+     "term": "lore bible consistency",
+     "meaning": "single source of world facts",
+     "target": "all narrative content",
+     "description": "facts table, contradictions flagged in review"
+    },
+    {
+     "term": "optional-depth layering",
+     "meaning": "surface story complete alone",
+     "target": "quests and items",
+     "description": "main path needs zero optional reading"
+    }
+   ],
+   "default_negative_constraints": [
+    "no lore dump blocking core verb",
+    "no contradiction with faction facts"
+   ],
+   "implementation_hint": "lore bible",
+   "scrub": [
+    "deep lore",
+    "lore profonda",
+    "storia profonda"
+   ]
+  },
+  {
+   "phrase": "meaningful choices",
+   "aliases": [
+    "scelte significative",
+    "scelte che contano"
+   ],
+   "category": "narrative",
+   "replacements": [
+    {
+     "term": "consequence latency",
+     "meaning": "effect appears within named window",
+     "target": "major choices",
+     "description": "visible result within same chapter"
+    },
+    {
+     "term": "flag-gated scenes",
+     "meaning": "state changes later content",
+     "target": "quest graph",
+     "description": "each choice flips at least one persistent flag"
+    }
+   ],
+   "default_negative_constraints": [
+    "no identical-outcome choices",
+    "no choice without visible consequence"
+   ],
+   "implementation_hint": "branching flags",
+   "scrub": [
+    "meaningful choices",
+    "scelte significative",
+    "scelte che contano"
+   ]
+  },
+  {
+   "phrase": "memorable characters",
+   "aliases": [
+    "personaggi memorabili",
+    "personaggi indimenticabili"
+   ],
+   "category": "narrative",
+   "replacements": [
+    {
+     "term": "want/need/wound triangle",
+     "meaning": "desire vs need vs past hurt",
+     "target": "key NPCs",
+     "description": "each drives one agenda behavior in play"
+    },
+    {
+     "term": "voice fingerprint",
+     "meaning": "distinct diction and rhythm",
+     "target": "dialogue lines",
+     "description": "blind test: speaker identified 7/10"
+    }
+   ],
+   "default_negative_constraints": [
+    "no trait list without behavior",
+    "no identical voice across cast"
+   ],
+   "implementation_hint": "character sheet",
+   "scrub": [
+    "memorable characters",
+    "personaggi memorabili",
+    "personaggi indimenticabili"
+   ]
+  },
+  {
+   "phrase": "clean hud",
+   "aliases": [
+    "hud pulita",
+    "interfaccia pulita"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "glance hierarchy",
+     "meaning": "critical state readable in 300ms",
+     "target": "health/ammo/objective",
+     "description": "size/contrast rank matches urgency rank"
+    },
+    {
+     "term": "contextual HUD fade",
+     "meaning": "elements hide when irrelevant",
+     "target": "exploration state",
+     "description": "fade after 4s idle, instant return on change"
+    }
+   ],
+   "default_negative_constraints": [
+    "no diegetic purity hiding critical state",
+    "no element without glance test"
+   ],
+   "implementation_hint": "HUD contract",
+   "scrub": [
+    "clean hud",
+    "hud pulita",
+    "interfaccia pulita"
+   ]
+  },
+  {
+   "phrase": "accessible gameplay",
+   "aliases": [
+    "gameplay accessibile",
+    "accessibilita gioco"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "full input remapping",
+     "meaning": "every verb rebindable",
+     "target": "controls menu",
+     "description": "no hard-coded keys, prompts update live"
+    },
+    {
+     "term": "hold/toggle + timing assists",
+     "meaning": "alternatives to mashing/precision",
+     "target": "QTE and parry windows",
+     "description": "toggle options, window widening +50%"
+    }
+   ],
+   "default_negative_constraints": [
+    "no remap that breaks fixed prompts",
+    "no color-only state encoding"
+   ],
+   "implementation_hint": "accessibility checklist",
+   "scrub": []
+  },
+  {
+   "phrase": "seamless world",
+   "aliases": [
+    "mondo senza caricamenti",
+    "no loading screens"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "cell streaming budget",
+     "meaning": "world chunks load by distance",
+     "target": "open world cells",
+     "description": "load radius > view distance, hitch under 4ms"
+    },
+    {
+     "term": "LOD transition masking",
+     "meaning": "detail swaps hidden by distance/fog",
+     "target": "terrain and props",
+     "description": "crossfade or dither, tested at sprint speed"
+    }
+   ],
+   "default_negative_constraints": [
+    "no streaming hitch over frame budget",
+    "no pop-in inside player focus cone"
+   ],
+   "implementation_hint": "streaming budget",
+   "scrub": [
+    "seamless world",
+    "mondo senza caricamenti",
+    "no loading screens"
+   ]
+  },
+  {
+   "phrase": "dynamic weather",
+   "aliases": [
+    "meteo dinamico",
+    "meteo variabile"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "weather state machine",
+     "meaning": "named states with transition rules",
+     "target": "world simulation",
+     "description": "states affect visibility, NPC routine, sailing"
+    },
+    {
+     "term": "weather forecast signals",
+     "meaning": "diegetic cues before change",
+     "target": "sky, wind, animals",
+     "description": "player can predict change 1 phase ahead"
+    }
+   ],
+   "default_negative_constraints": [
+    "no weather purely cosmetic if marketed systemic",
+    "no storm without gameplay readability floor"
+   ],
+   "implementation_hint": "weather state machine",
+   "scrub": []
+  },
+  {
+   "phrase": "balanced gameplay",
+   "aliases": [
+    "gameplay bilanciato",
+    "bilanciato"
+   ],
+   "category": "ux",
+   "replacements": [
+    {
+     "term": "win/pick-rate brackets",
+     "meaning": "viability by skill tier",
+     "target": "characters and builds",
+     "description": "45-55% win rate per bracket, pick floor, n shown"
+    },
+    {
+     "term": "time-to-kill targets",
+     "meaning": "seconds to kill by enemy class",
+     "target": "combat tuning",
+     "description": "fodder 1-3s, standard 4-8s, elite 15-20s"
+    }
+   ],
+   "default_negative_constraints": [
+    "no balance claim without sample size",
+    "no win-rate tuning hiding pick-rate collapse"
+   ],
+   "implementation_hint": "balance telemetry",
+   "scrub": [
+    "balanced gameplay",
+    "gameplay bilanciato",
+    "bilanciato"
+   ]
+  },
+  {
+   "phrase": "replayable",
+   "aliases": [
+    "rigiocabile",
+    "contenuti infiniti",
+    "endless content"
+   ],
+   "category": "narrative",
+   "replacements": [
+    {
+     "term": "variance axes",
+     "meaning": "independent run variation sources",
+     "target": "roguelike runs",
+     "description": "3+ axes: class, modifiers, item pool; 20-40min runs"
+    },
+    {
+     "term": "repeat-encounter rate",
+     "meaning": "same encounter frequency",
+     "target": "first 10 runs",
+     "description": "max repeat rate named, unlock every 1-3 runs"
+    }
+   ],
+   "default_negative_constraints": [
+    "no variance axis that is only cosmetic",
+    "no meta-unlock gating core verb"
+   ],
+   "implementation_hint": "run structure",
+   "scrub": [
+    "replayable",
+    "rigiocabile",
+    "contenuti infiniti",
+    "endless content"
+   ]
+  },
+  {
+   "phrase": "fair loot",
+   "aliases": [
+    "loot bilanciato",
+    "balanced loot",
+    "loot table",
+    "tabella loot",
+    "tabella del bottino",
+    "random loot",
+    "loot casuale",
+    "exciting loot",
+    "loot emozionante"
+   ],
+   "category": "systems",
+   "replacements": [
+    {
+     "term": "rarity-first cascading roll",
+     "meaning": "roll rarity, then category, then item",
+     "target": "loot tables",
+     "description": "each stage has its own weights summing to 1; one seeded RNG; stage results logged"
+    },
+    {
+     "term": "pool-dilution guard",
+     "meaning": "new items never lower a rarity tier",
+     "target": "item pools",
+     "description": "tier odds fixed before the item roll; report the per-item chance before and after every content addition"
+    },
+    {
+     "term": "balance-drift simulation",
+     "meaning": "observed against intended drop rates",
+     "target": "loot economy",
+     "description": "100k seeded rolls per table in CI; fail when a tier leaves its stated tolerance"
+    }
+   ],
+   "default_negative_constraints": [
+    "no single flat pool mixing rarities",
+    "no hidden odds on paid loot"
+   ],
+   "implementation_hint": "data-driven weights plus a simulation test",
+   "scrub": [
+    "exciting loot",
+    "loot emozionante"
+   ]
+  }
+ ]
+}
