@@ -17,7 +17,7 @@ conflict codes instead of a silently corrected prompt.
 1. `conflict_gate.py` — pre-compilation FAIL_CLOSED gate (data fabrication,
    runtime/packaging, optical bleed, contradictory constraints) with
    structured conflicts and preserved-requirements extraction.
-2. `slop_bank.json` — terminology bank, 26 entries, IT/EN aliases. Slop
+2. `slop_bank.json` — terminology bank, 122 entries, IT/EN aliases. Slop
    phrase -> precise terms with meaning, target, description, negatives.
 2. `templates.json` — domain templates (role/contract/gate/signals). Extensible:
    new domain = new key + bank entries, zero code change.

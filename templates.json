@@ -39,7 +39,8 @@
         "gioco",
         "videogioco",
         "rpg",
-        "platformer"
+        "platformer",
+        "gameplay"
       ],
       "contract": "Concrete beats/flags/state machine, named NPCs with goals, fail-forward outcomes; no placeholder quests.",
       "gate": "Playable greybox start->objective->outcome; input/collision/fail-state checks; screenshot/video each effect on target only.",
@@ -96,7 +97,14 @@
         "moe",
         "vram",
         "ttft",
-        "streaming di token"
+        "streaming di token",
+        "inference",
+        "inferenza",
+        "ryzen",
+        "token streaming",
+        "laptop",
+        "gpu",
+        "model"
       ],
       "weak_signals": []
     },
@@ -140,8 +148,35 @@
         "pagina",
         "vetrina"
       ]
+    },
+    "rendering": {
+      "artifact_signals": [
+        "rendering",
+        "archviz",
+        "render"
+      ],
+      "signals": [
+        "pbr",
+        "global illumination",
+        "lod",
+        "draw calls",
+        "aces",
+        "motion blur",
+        "shadow map",
+        "taa",
+        "ray tracing",
+        "path tracing"
+      ],
+      "weak_signals": [
+        "lighting",
+        "shadows",
+        "materials"
+      ],
+      "role": "Senior rendering engineer. Name renderer/engine only if user did; physical units, budgets in ms not FPS.",
+      "contract": "Scene scale, exposure, frame/render-time budget, color pipeline named; every effect scoped to pass/material/region.",
+      "gate": "Fixed-exposure captures before/after; pass ms deltas vs budget; target-only effect audit; no FPS-only claims."
     }
   },
   "how_to_extend": "Add domain key here (role/contract/gate/signals) + entries with that domain in slop_bank.json. No code change; unknown domains are rejected, universal is fallback for undetected.",
-  "version": "0.0.1"
+  "version": "0.0.2"
 }

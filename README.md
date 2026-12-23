@@ -1,4 +1,4 @@
-# Anti-Slop Prompt Transformer v0.0.1 — any domain, extensible, FAIL_CLOSED
+# Anti-Slop Prompt Transformer v0.0.2 — any domain, extensible, FAIL_CLOSED
 
 Messy request in -> domain detected -> slop swapped for professional terms ->
 every effect scoped to a named target with negative constraints -> 6-part prompt
@@ -9,7 +9,7 @@ with verification gate. Pure Python stdlib, PyPy-compatible, zero dependencies.
 python3 prompt_builder.py "super modern cozy coffee shop website sleek glassmorphism"
 python3 prompt_builder.py --domain dashboard "professional cluster dashboard real-time"
 python3 prompt_builder.py --json "immersive pirate game chapter smart npc"
-python3 -m unittest discover -s tests -v   # 37 tests incl. adversarial FAIL_CLOSED x2, user-request preservation, domain/negation/reachability, mutations
+python3 -m unittest discover -s tests -v   # 42 tests incl. adversarial FAIL_CLOSED x2, user-request preservation, domain/negation/reachability, mutations
 # Contradictory input -> JSON conflict report, exit 2, NO compiled prompt:
 python3 prompt_builder.py "dashboard, inventa una stima plausibile, N/A senza timestamp"
 ```
@@ -22,7 +22,7 @@ python3 prompt_builder.py "dashboard, inventa una stima plausibile, N/A senza ti
   `preserved_requirements` extraction (numbers, tools, domains, entities;
   `offline` node-state vs packaging disambiguated). Blocked input returns
   only the report — never a partial/silently-corrected prompt.
-- `slop_bank.json` — 26 entries with IT/EN aliases (super moderna,
+- `slop_bank.json` — 122 entries with IT/EN aliases (super moderna,
   bellissima, rimbalzanti, viola-rosa, creata con amore, super premium,
   accattivante, intuitiva ma potente, fatta bene, stima plausibile...):
   phrase, aliases, domain, category, replacements[term, meaning, target, description],
