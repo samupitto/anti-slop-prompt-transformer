@@ -127,6 +127,255 @@
    ],
    "implementation_hint": "pure SVG, aria-label required",
    "scrub": []
+  },
+  {
+   "phrase": "split brain and hands",
+   "aliases": [
+    "brain and hands split",
+    "brain/hands split",
+    "brain/hands",
+    "brain hands split",
+    "split brain hands",
+    "brain on my server",
+    "brain on my own server",
+    "brain on its own server",
+    "tools in a sandbox",
+    "sandboxed tools",
+    "agent architecture",
+    "agent loop",
+    "agent runtime",
+    "separare cervello e mani",
+    "separa cervello e mani",
+    "cervello/mani",
+    "cervello sul mio server",
+    "cervello su server proprio",
+    "cervello su un server proprio",
+    "strumenti in una sandbox",
+    "architettura agente",
+    "architettura dell agente",
+    "architettura agentica",
+    "loop dell agente"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "brain-hands process split",
+     "meaning": "agent loop, model calls and memory run on your own server, a sandbox only executes tools",
+     "target": "agent runtime",
+     "description": "3 tools cross the boundary: run_command, read_file, write_file; each call has an id, a 120 s timeout and a 64 KB output cap; test: kill the sandbox during a call, the agent process stays up and receives a tool error within the timeout"
+    }
+   ],
+   "default_negative_constraints": [
+    "no agent loop, memory or model key inside the sandbox",
+    "no tool call without id and timeout"
+   ],
+   "implementation_hint": "agent outside, tools inside",
+   "scrub": [],
+   "feature": true,
+   "exact": true
+  },
+  {
+   "phrase": "ephemeral sandbox",
+   "aliases": [
+    "disposable sandbox",
+    "sandbox respawn",
+    "sandbox recovery",
+    "sandbox effimera",
+    "sandbox effimere",
+    "sandbox usa e getta"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "ephemeral sandbox respawn",
+     "meaning": "a dead sandbox is replaced and the session continues from the server log",
+     "target": "tool execution environment",
+     "description": "3 respawns per session with 1-2-4 s backoff, clean image plus last checkpoint, disk quota 10 GB, side-effecting calls checked by call id before a retry; test: kill it once and fill its disk once, the session goes on with 0 lost messages"
+    }
+   ],
+   "default_negative_constraints": [
+    "no session state kept only in the sandbox",
+    "no blind retry of a command that may have run"
+   ],
+   "implementation_hint": "replace, then resume from log",
+   "scrub": [],
+   "feature": true,
+   "exact": true
+  },
+  {
+   "phrase": "credential proxy",
+   "aliases": [
+    "credentials in the sandbox",
+    "credentials in a sandbox",
+    "credentials never in the sandbox",
+    "credentials never in a sandbox",
+    "credentials out of the sandbox",
+    "credentials outside the sandbox",
+    "secrets never in the sandbox",
+    "api keys in the sandbox",
+    "api keys never in the sandbox",
+    "keys never in the sandbox",
+    "credenziali in sandbox",
+    "credenziali nella sandbox",
+    "credenziali mai in sandbox",
+    "credenziali mai nella sandbox",
+    "credenziali fuori dalla sandbox",
+    "chiavi api nella sandbox",
+    "chiavi mai in sandbox",
+    "chiavi mai nella sandbox",
+    "proxy per le credenziali",
+    "proxy delle credenziali"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "credential proxy on the server side",
+     "meaning": "the proxy adds the key to approved outbound requests, so injected commands see only a short-lived token",
+     "target": "outbound calls from the sandbox",
+     "description": "allowlist of <=10 host and method pairs, everything else refused, per-session token valid 15 min, every request logged; test: put a canary key on the server, then search env, files and process arguments in the sandbox: 0 hits, and a host outside the list is refused"
+    }
+   ],
+   "default_negative_constraints": [
+    "no key in sandbox env, files, arguments or logs",
+    "no wildcard host in the allowlist",
+    "no claim that the proxy stops misuse of allowed calls"
+   ],
+   "implementation_hint": "keys stay with the proxy",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "persistent agent state",
+   "aliases": [
+    "agent session history",
+    "agent run history",
+    "agent memory",
+    "history readable without the sandbox",
+    "readable with the sandbox off",
+    "stato persistente dell agente",
+    "memoria dell agente",
+    "cronologia dell agente",
+    "storia leggibile a sandbox spenta",
+    "leggibile a sandbox spenta",
+    "storia senza sandbox"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "append-only session log",
+     "meaning": "every message, tool call and result is stored on the server as it happens",
+     "target": "agent session history",
+     "description": "one row per event with a sequence number, written before the next model call, outputs over 64 KB stored by reference; test: with 0 sandboxes running the full history opens and the last sequence number matches"
+    }
+   ],
+   "default_negative_constraints": [
+    "no sandbox restore needed to read the history",
+    "no entry edited or deleted after it is written"
+   ],
+   "implementation_hint": "history lives on the server",
+   "scrub": [],
+   "feature": true,
+   "exact": true
+  },
+  {
+   "phrase": "sandbox workspace files",
+   "aliases": [
+    "separate state from compute",
+    "state and compute separation",
+    "separare stato e calcolo",
+    "sandbox snapshot",
+    "snapshot della sandbox",
+    "separazione tra stato e calcolo",
+    "persistent sandbox",
+    "sandbox persistente",
+    "stato persistente della sandbox",
+    "file di lavoro della sandbox"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "checkpointed workspace volume",
+     "meaning": "files worth keeping live in storage apart from the disposable compute",
+     "target": "working files of the sandbox",
+     "description": "checkpoint to a branch or volume after each task and at least every 5 min, so the stated loss window is <=5 min, restore time reported; test: destroy the sandbox, start another, checkpointed files match by hash"
+    }
+   ],
+   "default_negative_constraints": [
+    "no working file kept only in the sandbox past the loss window",
+    "no promise that running processes or installed packages survive"
+   ],
+   "implementation_hint": "files apart from compute",
+   "scrub": [],
+   "feature": true,
+   "exact": true
+  },
+  {
+   "phrase": "sandbox cost",
+   "aliases": [
+    "sandbox billing",
+    "idle sandbox",
+    "costo sandbox",
+    "costo della sandbox",
+    "costi della sandbox",
+    "sandbox inattiva",
+    "sandbox ferma",
+    "billed on execution",
+    "pay per execution"
+   ],
+   "category": "data",
+   "replacements": [
+    {
+     "term": "execution-seconds billing",
+     "meaning": "the sandbox starts at the first tool call and stops while the model thinks",
+     "target": "sandbox lifetime",
+     "description": "idle stop after 30 s, start time p50/p95 reported, execution seconds and wall seconds logged per session; test: in a session with 10 min of thinking and 60 s of commands, billed seconds <= execution seconds + 30 s per idle stop"
+    }
+   ],
+   "default_negative_constraints": [
+    "no sandbox kept warm while the model thinks",
+    "no saving claimed without both counters and the provider billing step"
+   ],
+   "implementation_hint": "execution versus wall seconds",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "sandbox blast radius",
+   "aliases": [
+    "agent blast radius",
+    "blast radius of the sandbox",
+    "blast radius della sandbox",
+    "blast radius dell agente",
+    "raggio d impatto della sandbox",
+    "sandbox crash",
+    "sandbox crashes",
+    "crash della sandbox",
+    "sandbox crasha",
+    "sandbox disk full",
+    "sandbox piena",
+    "disco pieno nella sandbox",
+    "sandbox isolation",
+    "isolamento della sandbox"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "blast-radius containment",
+     "meaning": "damage from a crash or a hijacked command ends at one sandbox",
+     "target": "each agent session",
+     "description": "1 sandbox per session, caps of 2 vCPU, 4 GB RAM, 10 GB disk and 15 min per command, private networks blocked; test: a full disk, a runaway process and a wiped file system in one sandbox leave the agent process up and a second session unaffected"
+    }
+   ],
+   "default_negative_constraints": [
+    "no sandbox shared between sessions or users",
+    "no host mount or container socket inside the sandbox"
+   ],
+   "implementation_hint": "one session, one sandbox",
+   "scrub": [],
+   "guard": true,
+   "exact": true
   }
  ]
 }

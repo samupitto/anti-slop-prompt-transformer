@@ -151,6 +151,8 @@ def negated_phrases(entries, text):
         return set()
     negated = set()
     for entry in entries:
+        if entry.get("guard"):
+            continue  # names a risk: "no keys in the sandbox" asks for it
         for phrase in [entry["phrase"]] + entry.get("aliases", []):
             pattern = _signal_pattern(phrase)
             if any(re.search(pattern, w) for w in windows):
@@ -209,6 +211,8 @@ class SlopIndex(object):
                 norm_phrase = normalize_text(phrase)
                 if _phrase_pattern(norm_phrase).search(low):
                     score += 10.0 + len(norm_phrase) / 10.0
+                elif entry.get("exact"):
+                    continue  # offered in every domain: a near miss is noise
                 elif len(low.split()) <= 3 and "/" not in low and len(norm_phrase) >= 4:
                     # Fuzzy only for short queries: whole-text fuzzy caused
                     # false positives (crafted with love -> long context,
@@ -248,6 +252,8 @@ class SlopIndex(object):
                                 best = max(best, matcher.ratio())
                     if best >= 0.85:
                         score += best * 6.0
+            if entry.get("exact") and not score:
+                continue
             for word in set(tokens(query)):
                 if len(word) < 4 or word in ("with", "only", "every", "super"):
                     continue  # stopwords caused false positives

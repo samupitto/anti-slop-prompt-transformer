@@ -9,7 +9,9 @@
     "texture procedurali",
     "procedural pbr",
     "pbr materials",
-    "materiali pbr"
+    "materiali pbr",
+    "physically based materials",
+    "materiali fisicamente corretti"
    ],
    "category": "visual",
    "replacements": [
@@ -74,7 +76,11 @@
     "ombre migliori",
     "soft shadows",
     "ombre morbide",
-    "ombre soffuse"
+    "ombre soffuse",
+    "soft shadow",
+    "ombra morbida",
+    "penumbra",
+    "penombra"
    ],
    "category": "visual",
    "replacements": [
@@ -217,7 +223,10 @@
    "aliases": [
     "effetti piu evidenti",
     "particles pop",
-    "particelle"
+    "particelle",
+    "particle system",
+    "particle systems",
+    "sistema di particelle"
    ],
    "category": "visual",
    "replacements": [
@@ -236,9 +245,9 @@
    "scrub": [
     "effects pop",
     "effetti piu evidenti",
-    "particles pop",
-    "particelle"
-   ]
+    "particles pop"
+   ],
+   "feature": true
   },
   {
    "phrase": "flat interior render",
@@ -416,7 +425,12 @@
     "procedural architecture",
     "architettura procedurale",
     "shape grammar",
-    "grammatica di forme"
+    "grammatica di forme",
+    "procedural modeling",
+    "procedural modelling",
+    "modellazione procedurale",
+    "procedural geometry",
+    "geometria procedurale"
    ],
    "category": "architecture",
    "replacements": [
@@ -425,6 +439,12 @@
      "meaning": "building footprint splits into mass, floors, bays and openings by rule",
      "target": "building massing and facades",
      "description": "8-15 named rules, split depth <=5, bays snapped to 2-4 m, one seed per building; test: contact sheet of 20 seeds with zero clipped openings and zero floating parts"
+    },
+    {
+     "term": "parametric modeling function",
+     "meaning": "named parameters and one seed go in, a finished mesh comes out",
+     "target": "repeated props and small structures",
+     "description": "5-10 parameters with stated ranges, <=50 ms per prop on the target machine, triangles per prop reported; test: 20 seeds give 20 valid meshes with 0 flipped normals, same seed gives the same mesh"
     }
    ],
    "default_negative_constraints": [
@@ -695,7 +715,7 @@
      "term": "ordered finishing chain",
      "meaning": "HDR scene composited in a fixed order, each stage once",
      "target": "final composite pass",
-     "description": "bloom, one tone map, grade, then only if wanted vignette <=0.5 stop and grain sigma <=1.5%; mid-grey 0.18 lands at 0.35-0.50 display value, clipped pixels under 1%; test: capture with each stage off, every stage justifies its ms"
+     "description": "bloom if wanted, one tone map, grade, then only if wanted vignette <=0.5 stop and grain sigma <=1.5%; mid-grey 0.18 lands at 0.35-0.50 display value, clipped pixels under 1%; test: capture with each stage off, every stage justifies its ms"
     }
    ],
    "default_negative_constraints": [
@@ -779,6 +799,204 @@
     "no grain hiding banding or render noise"
    ],
    "implementation_hint": "last-stage luminance noise",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "beveled edges",
+   "aliases": [
+    "bevel",
+    "bevels",
+    "beveled edge",
+    "bevelled edges",
+    "bevel and subdivision",
+    "subdivision surface",
+    "subdivision modeling",
+    "bordi smussati",
+    "spigoli smussati",
+    "smussatura",
+    "smusso",
+    "superfici di suddivisione",
+    "suddivisione della mesh"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "bevel-weighted subdivision",
+     "meaning": "support bevels hold the edge while subdivision rounds the rest",
+     "target": "hero props with visible edges",
+     "description": "bevel width 0.5-2% of the object size, 2-3 segments, subdivision level 1-2 in real time and 3 for stills, each level x4 triangles, hero prop <=50k triangles; test: a grazing light draws a thin highlight along every edge in close-up, triangles listed per level"
+    }
+   ],
+   "default_negative_constraints": [
+    "no subdivision level above the triangle budget",
+    "no razor-sharp edge on a hero prop",
+    "no extra loops on flat or hidden faces"
+   ],
+   "implementation_hint": "bevel plus subdivision budget",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "glass dome",
+   "aliases": [
+    "glass transmission",
+    "glass globe",
+    "glass sphere",
+    "realistic glass",
+    "refractive glass",
+    "transmissive glass",
+    "transmission material",
+    "cupola di vetro",
+    "cupola in vetro",
+    "sfera di vetro",
+    "globo di vetro",
+    "vetro realistico",
+    "vetro rifrangente",
+    "trasmissione del vetro",
+    "materiale trasmissivo"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "thickness-aware glass transmission",
+     "meaning": "light refracts through a closed shell of known thickness and is tinted by distance",
+     "target": "glass dome shell",
+     "description": "IOR 1.5, transmission 1, roughness 0-0.05, wall 2-4% of the dome radius, attenuation distance 5-10 radii, one transmission pass <=2 ms; particles inside are alpha-tested, because blended ones can drop out of that pass; test: contents readable through the centre, background bends at the rim, objects outside look the same with the dome hidden"
+    }
+   ],
+   "default_negative_constraints": [
+    "no transmission on any other mesh",
+    "no plain opacity standing in for refraction",
+    "no second transmissive shell over the first"
+   ],
+   "implementation_hint": "one scoped transmission pass",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "emissive windows",
+   "aliases": [
+    "emissive lighting",
+    "emissive light",
+    "emissive material",
+    "emissive materials",
+    "emissive lights",
+    "glowing window",
+    "glowing windows",
+    "lit windows",
+    "finestre illuminate",
+    "finestra illuminata",
+    "finestre luminose",
+    "finestre accese",
+    "finestre emissive",
+    "illuminazione emissiva",
+    "luce emissiva",
+    "luci emissive",
+    "materiali emissivi",
+    "materiale emissivo"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "calibrated emissive panes",
+     "meaning": "window panes emit above scene white while walls and snow stay below it",
+     "target": "window panes",
+     "description": "emissive 2-4x scene white, 2700-3000 K, bloom threshold 1.0 in linear HDR when bloom is on, one warm fill light per building at most; test: with fixed exposure the panes outshine the wall, a bloom-only view shows the panes and a black wall"
+    }
+   ],
+   "default_negative_constraints": [
+    "no bloom threshold below scene white",
+    "no point light per window",
+    "no whole facade set to emissive"
+   ],
+   "implementation_hint": "emissive intensity tied to threshold",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "falling snow",
+   "aliases": [
+    "snow particles",
+    "snow particle system",
+    "snowfall",
+    "snowflakes",
+    "swirling snow",
+    "neve che cade",
+    "particelle di neve",
+    "sistema di particelle di neve",
+    "fiocchi di neve",
+    "nevicata"
+   ],
+   "category": "motion",
+   "replacements": [
+    {
+     "term": "bounded snow particle system",
+     "meaning": "flakes fall under gravity and drag, then recycle inside a fixed volume",
+     "target": "air volume inside the dome or near the camera",
+     "description": "300-1500 flakes of 0.5-1.5% of the dome radius, lifetime 4-8 s, gravity and drag tuned to a fall of 0.1-0.3 radii per second, 1 draw call, update <=0.5 ms; test: 60 s run with 0 flakes outside the volume, live count at or under the cap, emission stops under prefers-reduced-motion"
+    }
+   ],
+   "default_negative_constraints": [
+    "no flake passing through the dome or the ground",
+    "no spawn or allocation per frame past the cap",
+    "no identical speed for every flake"
+   ],
+   "implementation_hint": "capped recycled particles",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "depth of field",
+   "aliases": [
+    "dof",
+    "bokeh",
+    "shallow focus",
+    "selective focus",
+    "rack focus",
+    "profondita di campo",
+    "messa a fuoco selettiva"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "subject-locked depth of field",
+     "meaning": "thin-lens blur with the focal distance tied to the subject",
+     "target": "background and foreground around the subject",
+     "description": "focal distance read from the subject each frame, 50 mm at f/2.8-f/5.6, bokeh radius capped at 8 px at 1080p, half resolution, <=1.5 ms, off or f/8 and above during play; test: the subject is as sharp as with the effect off, and every interactive object stays in focus"
+    }
+   ],
+   "default_negative_constraints": [
+    "no blur on the subject, UI or text",
+    "no autofocus hunting between frames",
+    "no bokeh hiding missing detail"
+   ],
+   "implementation_hint": "focal distance, aperture, bokeh cap",
+   "scrub": [],
+   "feature": true
+  },
+  {
+   "phrase": "bloom",
+   "aliases": [
+    "bloom effect",
+    "bloom pass",
+    "effetto bloom",
+    "unreal bloom"
+   ],
+   "category": "visual",
+   "replacements": [
+    {
+     "term": "energy-capped HDR bloom",
+     "meaning": "blurred highlights added in linear HDR ahead of the tone map",
+     "target": "pixels above scene white",
+     "description": "threshold 1.0, soft knee 0.5, strength 0.2-0.5, 5-6 mips from half resolution, <=1 ms; test: a bloom-only view shows light sources and speculars, average frame luminance rises by <=5%"
+    }
+   ],
+   "default_negative_constraints": [
+    "no bloom on UI, text or skin",
+    "no bloom standing in for a light source"
+   ],
+   "implementation_hint": "pre tone-map highlight pass",
    "scrub": [],
    "feature": true
   }

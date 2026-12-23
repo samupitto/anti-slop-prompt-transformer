@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from helpers import ROOT, q  # noqa: E402
+from helpers import ROOT, VERSION, q  # noqa: E402
 from bank_loader import load_entries  # noqa: E402
 from compile import compile_brief  # noqa: E402
 from index import (NEGATION_CUES, SlopIndex, detect_domain,  # noqa: E402
@@ -14,7 +14,6 @@ from index import (NEGATION_CUES, SlopIndex, detect_domain,  # noqa: E402
 from prompt_builder import transform as _transform  # noqa: E402
 from route import route_artifact  # noqa: E402
 
-VERSION = "0.3.1"
 # phrase: terms added by 0.3.1
 NEW = {
     "procedural trees": ["space colonization branching"],

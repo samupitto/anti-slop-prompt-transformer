@@ -1,6 +1,6 @@
 # Anti-Slop
 
-Version 0.3.1. A Claude Code plugin with one skill. It turns a vague request ("super modern cozy website, wow effects, some nice reviews") into a prompt file that a separate agent can build from, and checks the finished output for the usual AI tells.
+Version 0.3.2. A Claude Code plugin with one skill. It turns a vague request ("super modern cozy website, wow effects, some nice reviews") into a prompt file that a separate agent can build from, and checks the finished output for the usual AI tells.
 
 What it guarantees, by script and not by good intentions:
 
@@ -8,14 +8,14 @@ What it guarantees, by script and not by good intentions:
 - **Nothing you asked for is banned.** Ask for emoji or a purple-pink gradient and it gets a usage rule instead of a ban.
 - **Invented or hidden data stops the work** (`FAIL_CLOSED`, exit 2, no prompt). Aesthetic conflicts only warn. This check matches words, so an unusual phrasing can slip past it; the skill also tells Claude to stop in that case.
 - **The prompt is written and checked before the build.** `check_prompt.py` rejects a prompt that drops most of a requirement, copies the compiled notes, has no checkable "finished when" list, or orders unfinished markers on the page. It compares words, not meaning: a requirement cut in half or turned into its opposite can pass, so read the prompt you are shown. It cannot force Claude to run it: the skill has no hooks.
-- **At most five techniques,** each citing the words it answers, from a bank of 142 entries and 248 terms. A request that names nine effects still gets five; the others stay listed as requirements.
+- **At most five techniques,** each citing the words it answers, from a bank of 155 entries and 262 terms. A request that names nine effects still gets five; the others stay listed as requirements.
 
 ## What is measured, and what is not
 
 - **Strong on objective checks.** Version 0.2.0 passed every check on a sealed set of requests, 48 runs out of 48. That set was used once, so 0.3.x has no sealed measurement. Version 0.3.0 passed 35 of 36 development runs.
 - **Not shown to look better.** On 0.2.0, blind automatic judges did not prefer the skill's prompts over the model on its own. The owner's blind votes on finished products, all from versions before 0.3.0, were tied 2 to 2. There is no claim of higher quality.
 - **It costs more.** In three trial builds with the skill, the average was 883 s against 158 s and about 2.8 times the price.
-- **0.3.1 changes the technique bank, routing for 3D scenes and packaging.** It passes the test suite; the model evaluations were not run again.
+- **0.3.1 and 0.3.2 change the technique bank, routing for 3D scenes, technique matching and packaging.** They pass the test suite; the model evaluations were not run again. The numbers inside the techniques are starting values, not measurements.
 
 Method, tables and mistakes, in Italian: [REPORT.md](REPORT.md).
 
@@ -88,7 +88,7 @@ tools.py            search the bank and the tool catalogue
 tests/  examples/
 ```
 
-`references/` is the only copy of the bank. Real-time 3D scenes (Three.js, WebGL) use `rendering`: procedural trees and buildings, blossoms, petals, water, caustics, koi, lanterns, light shafts, ambient occlusion and the final image finish. A website with a 3D section stays in `web`, which does not have those entries. To add a domain, add a folder with those four files and an entry in `index.json`; no code changes.
+`references/` is the only copy of the bank. Real-time 3D scenes (Three.js, WebGL) use `rendering`: procedural trees and buildings, blossoms, petals, water, caustics, koi, lanterns, light shafts, ambient occlusion, beveled edges, a glass dome, emissive windows, snow, depth of field, bloom and the final image finish. A website with a 3D section stays in `web`, which does not have those entries. AI agent backends use `_base`, whose entries reach every folder: agent loop outside the sandbox, credential proxy, disposable sandbox, session log, execution cost, blast radius. To add a domain, add a folder with those four files and an entry in `index.json`; no code changes.
 
 ## Detector in CI
 

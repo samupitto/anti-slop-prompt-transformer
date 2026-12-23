@@ -1,6 +1,27 @@
 # REPORT: anti-slop
 
-Versione pubblicata: **0.3.1**, 2026-12-23. La prima sezione riguarda la 0.3.1. Tutto il resto è il report della **0.3.0**, scritto prima della pubblicazione: "tu" e "l'utente" sono il proprietario del progetto. Le cartelle `evals/` e `reports/` citate non sono nel repository, di proposito: contengono anche il set sigillato.
+Versione pubblicata: **0.3.2**, 2026-12-23. Le prime due sezioni riguardano la 0.3.2 e la 0.3.1. Tutto il resto è il report della **0.3.0**, scritto prima della pubblicazione: "tu" e "l'utente" sono il proprietario del progetto. Le cartelle `evals/` e `reports/` citate non sono nel repository, di proposito: contengono anche il set sigillato.
+
+## La 0.3.2: cosa cambia
+
+Cambiano la banca delle tecniche e il modo in cui alcune voci vengono scelte. **Le valutazioni con i modelli non sono state ripetute.** I numeri nelle tecniche sono valori di partenza, non misurati su una scena o un agente costruiti.
+
+| | 0.3.1 | 0.3.2 |
+|---|---|---|
+| Voci della banca | 142 | 155 |
+| Termini | 248 | 262 |
+| Voci in `rendering` | 27 | 33 |
+| Voci in `_base` | 4 | 11 |
+| Test | 226 | 242 |
+
+- **6 voci nuove in `rendering`** (palla di neve): beveled edges, glass dome, emissive windows, falling snow, depth of field, bloom.
+- **7 voci nuove in `_base`** (agente fuori, strumenti in una sandbox): split brain and hands, ephemeral sandbox, credential proxy, persistent agent state, sandbox workspace files, sandbox cost, sandbox blast radius. Stanno in `_base` perché così valgono per ogni cartella: il contratto di `local-inference` chiede tok/s e quantizzazione, che un agente su API non ha.
+- **5 voci aggiornate:** procedural buildings (un termine in più e i nomi della modellazione procedurale), more pbr, softer shadows, effects pop (nomi in più), cinematic finish (il bloom ora è facoltativo).
+- **Corrispondenza esatta** per le 7 voci sugli agenti: con quella approssimativa comparivano in siti di agenti immobiliari, hosting e yoga.
+- **Divieti che sono richieste:** "credenziali mai nella sandbox" ora porta al proxy delle credenziali, non fa più scartare le altre tecniche che nominano la sandbox e, se le tecniche sono troppe, non è il primo a restare fuori.
+- **"particelle"** non viene più cancellata dalla richiesta nel fallback, e "niente particelle" non propone più una tecnica sulle particelle.
+- **Questione aperta:** lo stato persistente di una sandbox non è risolto. File non salvati, pacchetti installati e processi si perdono, e la voce chiede di dichiararlo.
+- **Limiti:** nove effetti chiesti, cinque tecniche al massimo. Un gioco 3D resta in `game` e non riceve le voci di `rendering`, profondità di campo compresa.
 
 ## La 0.3.1: cosa cambia
 
@@ -478,7 +499,7 @@ Hash usato per le tre prove finali e per il ricontrollo dev, prima delle ultime 
 Hash 0.2.0, quella misurata sul set sigillato: `2da638a4b05bba16e43a26e2d2c350317307c884cf4e320d39d6656fac65cd78`.
 Hash held-out: `9b1a041c311e9d0382cbbf65054202693ccfd7046146547a29b37b9e419dfcde`.
 
-## Albero (0.3.1)
+## Albero (0.3.2)
 
 ```
 .claude-plugin/marketplace.json
@@ -545,6 +566,7 @@ tests/helpers.py
 tests/test_anti_slop.py
 tests/test_ask.py
 tests/test_bank_031.py
+tests/test_bank_032.py
 tests/test_bank_expansion.py
 tests/test_brief.py
 tests/test_check_prompt.py

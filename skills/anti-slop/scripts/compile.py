@@ -111,10 +111,12 @@ def _matches(tech, text):
 
 def select_techniques(brief, techniques):
     from prompt_builder import best_replacement, request_tokens
-    banned = set()
+    prohibited = set()
     for entry in brief.get("forbidden") or []:
-        banned |= set(c for c in concepts(entry["value"]) if len(c) > 3)
+        prohibited |= set(c for c in concepts(entry["value"]) if len(c) > 3)
     requested = requested_concepts(brief)
+    # "ephemeral sandbox, no credentials in the sandbox" bans no sandbox.
+    prohibited -= requested
     query = request_tokens(brief["request"])
     ranked = []
     for order, tech in enumerate(techniques):
@@ -126,6 +128,8 @@ def select_techniques(brief, techniques):
             continue
         best = None
         for rank, key in enumerate(("effects", "vague", "must", "forbidden")):
+            if key == "forbidden" and tech.get("guard"):
+                rank = 2  # a safety demand is not the first to be cut
             for entry in brief.get(key) or []:
                 size = _matches(tech, entry["value"] + " . " + entry["quote"])
                 if size and (best is None or (-size, rank) < best[:2]):
@@ -134,6 +138,8 @@ def select_techniques(brief, techniques):
             ranked.append((best[1], best[0], order, tech, best[2], best[3]))
     out, used = [], set()
     for _, _, _, tech, key, entry in sorted(ranked, key=lambda r: r[:3]):
+        # A "guard" names a risk: the prohibition is what asks for it.
+        banned = set() if tech.get("guard") else prohibited
         options = [r for r in tech["replacements"] if r["term"] not in used
                    and not banned & concepts(r["term"] + " " + r["meaning"])]
         if not options:
