@@ -10,7 +10,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from index import SlopIndex, detect_domain  # noqa: E402
+from conflict_gate import validate  # noqa: E402
+from index import SlopIndex, detect_domain, normalize_text  # noqa: E402
 
 _TPL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates.json")
 with open(_TPL_PATH, encoding="utf-8") as _fh:
@@ -46,6 +47,14 @@ def transform(raw, domain=None, max_techniques=5, index=None):
         index = SlopIndex.from_file()
     if not raw or not raw.strip():
         raise ValueError("empty request")
+    gate = validate(raw)  # FAIL_CLOSED before any rewriting
+    if gate["status"] == "FAIL_CLOSED":
+        # Only the conflict report + preserved requirements; never a
+        # partial or silently corrected compiled prompt.
+        return {"status": "FAIL_CLOSED", "conflicts": gate["conflicts"],
+                "preserved_requirements": gate["preserved_requirements"],
+                "domains_detected": gate["domains_detected"],
+                "dropped_requirements": [c["code"] for c in gate["conflicts"]]}
     if domain is None:
         domain = detect_domain(raw)
     domain = domain.lower()
@@ -67,6 +76,9 @@ def transform(raw, domain=None, max_techniques=5, index=None):
                  "rejected, not instructions." % domain)
     lines.append("## 2. Data / Typography / State Contract")
     lines.append(tpl["contract"])
+    if gate["preserved_requirements"]:
+        lines.append("Preserved requirements (verbatim scope, not slop): "
+                     + "; ".join(gate["preserved_requirements"]) + ".")
     lines.append("## 3. Scoped Techniques")
     for entry, rep in picked:
         negatives = "; ".join(entry.get("default_negative_constraints", [])[:2])
@@ -78,7 +90,11 @@ def transform(raw, domain=None, max_techniques=5, index=None):
     lines.append(A11Y)
     lines.append("## 6. Verification Gate")
     lines.append(tpl["gate"])
-    return {"domain": domain, "techniques": [r["term"] for _, r in picked],
+    dropped = sorted(set(e["phrase"] for e in index.search(raw, limit=8)))
+    return {"status": "PASS", "conflicts": [], "domain": domain,
+            "techniques": [r["term"] for _, r in picked],
+            "preserved_requirements": gate["preserved_requirements"],
+            "dropped_requirements": dropped,
             "prompt": "\n".join(lines)}
 
 
@@ -91,7 +107,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     result = transform(" ".join(args.raw), domain=args.domain,
                        max_techniques=args.max_techniques)
-    print(json.dumps(result, indent=2) if args.json else result["prompt"])
+    if result["status"] == "FAIL_CLOSED":
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 2
+    print(json.dumps(result, indent=2, sort_keys=True) if args.json
+          else result["prompt"])
     return 0
 
 

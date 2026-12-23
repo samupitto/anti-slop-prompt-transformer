@@ -3,8 +3,8 @@
   "banned": "buzzwords as instructions (sleek/awesome/trendy/super modern/user-friendly), purple-pink default gradient, emoji icons, filler copy, layout-shifting animation, silent N/A, global effect bleed",
   "domains": {
     "dashboard": {
-      "contract": "States loading/offline/stale/empty/error; last_updated_at + age_sec every metric; tabular-nums.",
-      "gate": "Screenshots 1440+; stale/offline/empty fixtures honest; polling preserves scroll/drawer/filters; zero silent N/A.",
+      "contract": "States loading/offline/stale/empty/error/no_telemetry; last_updated_at + age_sec every metric; tabular-nums; never invented estimates.",
+      "gate": "Screenshots 1440+390; stale/offline/empty fixtures honest; polling preserves scroll/drawer/filters; zero silent N/A; table performance budget (virtualize >100 rows, no per-row animation).",
       "role": "Senior control-plane engineer. Typed schema/API contract first, UI second; no invented telemetry.",
       "signals": [
         "dashboard",
@@ -16,7 +16,11 @@
         "dag",
         "quota",
         "monitoring",
-        "metrics"
+        "metrics",
+        "tabella",
+        "nodi",
+        "metriche",
+        "cruscotto"
       ]
     },
     "game": {
@@ -37,7 +41,38 @@
         "tavern",
         "chapter",
         "boss",
-        "physics"
+        "physics",
+        "piratesco",
+        "rpg",
+        "steam",
+        "gioco",
+        "capitolo",
+        "taverna",
+        "duello"
+      ]
+    },
+    "local-inference": {
+      "contract": "Exact model+quant+ctx+slots+hardware+wattage; decode/prefill tok/s separate; quality gate KLD/top-1/task score; never bare tok/s.",
+      "gate": "Same-protocol A/B vs incumbent: size, RAM, ctx, prefill/decode tok/s, W, KLD/top-1, task eval; near-record is not success.",
+      "role": "Senior local-inference engineer. Pure Python/PyPy tooling, engine named explicitly (llama.cpp/ik_llama), no cloud fallback unless user asks.",
+      "signals": [
+        "local inference",
+        "local model",
+        "llama.cpp",
+        "gguf",
+        "quantization",
+        "quantize",
+        "kv cache",
+        "tok/s",
+        "speculative decoding",
+        "moe",
+        "vram",
+        "ttft",
+        "modello locale",
+        "inferenza locale",
+        "vllm",
+        "ollama",
+        "streaming di token"
       ]
     },
     "universal": {
@@ -59,29 +94,16 @@
         "gallery",
         "marketing",
         "homepage",
-        "responsive"
-      ]
-    },
-    "local-inference": {
-      "role": "Senior local-inference engineer. Pure Python/PyPy tooling, engine named explicitly (llama.cpp/ik_llama), no cloud fallback unless user asks.",
-      "contract": "Exact model+quant+ctx+slots+hardware+wattage; decode/prefill tok/s separate; quality gate KLD/top-1/task score; never bare tok/s.",
-      "gate": "Same-protocol A/B vs incumbent: size, RAM, ctx, prefill/decode tok/s, W, KLD/top-1, task eval; near-record is not success.",
-      "signals": [
-        "local inference",
-        "local model",
-        "llama.cpp",
-        "gguf",
-        "quantization",
-        "quantize",
-        "kv cache",
-        "tok/s",
-        "speculative decoding",
-        "moe",
-        "vram",
-        "ttft"
+        "responsive",
+        "app web",
+        "sito",
+        "sito web",
+        "menu caffe",
+        "pagina",
+        "vetrina"
       ]
     }
   },
   "how_to_extend": "Add domain key here (role/contract/gate/signals) + entries with that domain in slop_bank.json. No code change; unknown domains are rejected, universal is fallback for undetected.",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

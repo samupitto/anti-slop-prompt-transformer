@@ -56,11 +56,11 @@ class TestAntiSlop(unittest.TestCase):
                 "N/A senza timestamp PyPy vLLM stesso processo React Flow DAG "
                 "cloth-fuzz clearcoat ogni riga emoji bellissima")
         result = transform(trap, index=self.index)
-        for leaked in ["viola-rosa", "senza timestamp", "stesso processo",
-                       "ogni riga", "bellissima", "super moderna"]:
-            self.assertNotIn(leaked, result["prompt"])
-        self.assertIn("rejected, not instructions", result["prompt"])
-        self.assertIn("age_sec", result["prompt"])
+        self.assertEqual(result["status"], "FAIL_CLOSED")
+        self.assertNotIn("prompt", result)  # zero echo of dirty input
+        codes = set(c["code"] for c in result["conflicts"])
+        self.assertIn("DATA_FABRICATION_REQUEST", codes)
+        self.assertIn("OPTICAL_CROSS_DOMAIN_BLEED", codes)
 
     def test_no_cross_domain_bleed(self):
         result = transform("professional cluster dashboard monitoring", index=self.index)

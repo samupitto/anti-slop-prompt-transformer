@@ -10,7 +10,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from index import SlopIndex  # noqa: E402
+from index import SlopIndex, normalize_text  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -21,15 +21,24 @@ def load_tools():
 
 
 def search_tools(query, domain=None):
-    low = query.lower()
-    hits = []
+    """Exact name/alias match first (disambiguation: offline state vs
+    packaging, React Flow vs screenshot-gate); substring only as fallback."""
+    low = normalize_text(query)
+    exact, fuzzy = [], []
     for tool in load_tools():
         if domain and tool["domain"] not in (domain, "universal"):
             continue
-        hay = " ".join([tool["name"], tool["purpose"], tool["domain"]]).lower()
-        if low in hay or any(w in hay for w in low.split()):
-            hits.append(tool)
-    return hits
+        names = [normalize_text(tool["name"])] + \
+            [normalize_text(a) for a in tool.get("aliases", [])]
+        if low in names:
+            exact.append(tool)
+            continue
+        hay = normalize_text(" ".join(
+            [tool["name"], tool["purpose"], tool["domain"]] +
+            tool.get("aliases", [])))
+        if low and low in hay:
+            fuzzy.append(tool)
+    return exact if exact else fuzzy
 
 
 def main(argv=None):

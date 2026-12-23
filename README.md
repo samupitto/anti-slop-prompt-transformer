@@ -1,4 +1,4 @@
-# Anti-Slop Prompt Transformer v2 — any domain, extensible
+# Anti-Slop Prompt Transformer v2.1 — any domain, extensible, FAIL_CLOSED
 
 Messy request in -> domain detected -> slop swapped for professional terms ->
 every effect scoped to a named target with negative constraints -> 6-part prompt
@@ -9,17 +9,33 @@ with verification gate. Pure Python stdlib, PyPy-compatible, zero dependencies.
 python3 prompt_builder.py "super modern cozy coffee shop website sleek glassmorphism"
 python3 prompt_builder.py --domain dashboard "professional cluster dashboard real-time"
 python3 prompt_builder.py --json "immersive pirate game chapter smart npc"
-python3 -m unittest discover -s tests -v   # 8 tests: coffee / pirate / cluster / local-inference / tools / fuzzy / no-bleed
+python3 -m unittest discover -s tests -v   # 13 tests incl. adversarial FAIL_CLOSED x2, clean IT/EN preservation, determinism
+# Contradictory input -> JSON conflict report, exit 2, NO compiled prompt:
+python3 prompt_builder.py "dashboard, inventa una stima plausibile, N/A senza timestamp"
 ```
 
 ## Files
-- `slop_bank.json` — 23 entries (game 6, web 6, dashboard 5, local-inference 4, universal 2):
+- `conflict_gate.py` — pre-compilation gate: `PASS` or `FAIL_CLOSED` with
+  structured conflicts `{code, severity, evidence, reason, suggested_fix}`
+  (DATA_FABRICATION_REQUEST, RUNTIME_PACKAGING_CONFLICT,
+  OPTICAL_CROSS_DOMAIN_BLEED, CONTRADICTORY_CONSTRAINTS) plus
+  `preserved_requirements` extraction (numbers, tools, domains, entities;
+  `offline` node-state vs packaging disambiguated). Blocked input returns
+  only the report — never a partial/silently-corrected prompt.
+- `slop_bank.json` — 26 entries with IT/EN aliases (super moderna,
+  bellissima, rimbalzanti, viola-rosa, creata con amore, super premium,
+  accattivante, intuitiva ma potente, fatta bene, stima plausibile...):
   phrase, aliases, domain, category, replacements[term, meaning, target, description],
   default_negative_constraints, implementation_hint.
 - `templates.json` — per-domain role/contract/gate/signals + banned/a11y. **Extensible:**
   new domain = add key here + bank entries with that domain. No code change.
-- `tools_bank.json` + `tools.py` — tool catalog (prompt-builder, slop-index, technique-router, freshness-probe, inference-bench-gate, screenshot-gate); `tools.py list|search|show`.
-- `index.py` — inverted index + fuzzy (difflib) lookup by phrase/domain/target; domain detection from template signals.
+- `tools_bank.json` + `tools.py` — 15 tools incl. PyPy, vLLM, llama.cpp,
+  Ollama, LM Studio, React Flow, Tailwind, Playwright, offline-state, each
+  with aliases/when_to_use/avoid_when/contract; exact alias match before
+  fuzzy. `tools.py list|search|show`.
+- `index.py` — deterministic IT/EN normalization (accents, apostrophes,
+  anti-slop/antislop), inverted index + short-query fuzzy lookup,
+  multi-domain scores.
 - `prompt_builder.py` — max 5 scoped techniques, one per matched slop phrase, domain defaults fill gaps.
 - `examples/` — transformed prompts: coffee website, pirate chapter, cluster dashboard, local inference (~1.5 KB each, local-model friendly).
 - `tests/test_anti_slop.py` — the 3 required raw inputs + fuzzy + cross-domain bleed guard.
@@ -41,3 +57,7 @@ non-destructive polling, quota_state (Grafana/Argo CD/Tailscale/Langfuse pattern
 ## Rules enforced
 No global bleed; no cross-domain jargon injection (tested); prompts short/scannable;
 buzzwords banned as instructions; stale data never shown as current.
+Contradictions FAIL_CLOSED with codes instead of silent correction;
+legitimate requirements are preserved and listed, never over-pruned;
+deterministic bit-for-bit (tested). Pure stdlib, PyPy-compatible
+(static check; no PyPy binary in CI here).

@@ -1,1 +1,300 @@
-{"schema":"name,domain,purpose,inputs,outputs,cli,constraints","tools":[{"cli":"python3 prompt_builder.py [--domain D] [--json] \"raw request\"","constraints":["max 5 techniques","no global bleed","PyPy-compatible"],"domain":"universal","inputs":["raw text","optional domain"],"name":"prompt-builder","outputs":["structured prompt","selected techniques"],"purpose":"Transform vague request into 6-part anti-slop prompt"},{"cli":"python3 tools.py search \"sleek\" --domain web","constraints":["pure Python","no preload of whole bank into prompts"],"domain":"universal","inputs":["query","domain","target"],"name":"slop-index","outputs":["ranked bank entries"],"purpose":"Fuzzy/inverted lookup of slop phrases by domain/target"},{"cli":"see ../templates/SLOP-PROMPT-INSERT.md","constraints":["max 1 pack","one variable per iteration"],"domain":"game","inputs":["occasion","engine","risk"],"name":"technique-router","outputs":["pack","technique cards","gate"],"purpose":"Select occasion pack + max 5 technique cards for a scene task"},{"cli":"schema contract in slop_bank professional dashboard entry","constraints":["never stale as current","no silent N/A"],"domain":"dashboard","inputs":["checked_at","ttl_sec"],"name":"freshness-probe","outputs":["age_sec","state","reason"],"purpose":"Report metric age and STALE/NO_TELEMETRY state honestly"},{"cli":"protocol in slop_bank fast model entry","constraints":["serial CPU bench","near-record is not success","wattage exact"],"domain":"local-inference","inputs":["candidate","incumbent","protocol"],"name":"inference-bench-gate","outputs":["verdict table","pass/fail"],"purpose":"Same-protocol A/B: size/RAM/ctx/prefill/decode/W/KLD/top-1/task"},{"cli":"gate section of transformed prompt","constraints":["1440+390","contrast >=4.5:1"],"domain":"web","inputs":["url/file","viewports"],"name":"screenshot-gate","outputs":["screenshots","pass/fail"],"purpose":"Desktop+mobile screenshot, contrast, overflow, target-only effect audit"}],"version":"2.0.0"}
+{
+  "schema": "name,aliases,domain,purpose,inputs,outputs,cli,constraints,primary,alternatives,when_to_use,avoid_when,contract",
+  "tools": [
+    {
+      "cli": "python3 prompt_builder.py [--domain D] [--json] \"raw request\"",
+      "constraints": [
+        "max 5 techniques",
+        "no global bleed",
+        "PyPy-compatible"
+      ],
+      "domain": "universal",
+      "inputs": [
+        "raw text",
+        "optional domain"
+      ],
+      "name": "prompt-builder",
+      "outputs": [
+        "structured prompt",
+        "selected techniques"
+      ],
+      "purpose": "Transform vague request into 6-part anti-slop prompt"
+    },
+    {
+      "cli": "python3 tools.py search \"sleek\" --domain web",
+      "constraints": [
+        "pure Python",
+        "no preload of whole bank into prompts"
+      ],
+      "domain": "universal",
+      "inputs": [
+        "query",
+        "domain",
+        "target"
+      ],
+      "name": "slop-index",
+      "outputs": [
+        "ranked bank entries"
+      ],
+      "purpose": "Fuzzy/inverted lookup of slop phrases by domain/target"
+    },
+    {
+      "cli": "see ../templates/SLOP-PROMPT-INSERT.md",
+      "constraints": [
+        "max 1 pack",
+        "one variable per iteration"
+      ],
+      "domain": "game",
+      "inputs": [
+        "occasion",
+        "engine",
+        "risk"
+      ],
+      "name": "technique-router",
+      "outputs": [
+        "pack",
+        "technique cards",
+        "gate"
+      ],
+      "purpose": "Select occasion pack + max 5 technique cards for a scene task"
+    },
+    {
+      "cli": "schema contract in slop_bank professional dashboard entry",
+      "constraints": [
+        "never stale as current",
+        "no silent N/A"
+      ],
+      "domain": "dashboard",
+      "inputs": [
+        "checked_at",
+        "ttl_sec"
+      ],
+      "name": "freshness-probe",
+      "outputs": [
+        "age_sec",
+        "state",
+        "reason"
+      ],
+      "purpose": "Report metric age and STALE/NO_TELEMETRY state honestly"
+    },
+    {
+      "cli": "protocol in slop_bank fast model entry",
+      "constraints": [
+        "serial CPU bench",
+        "near-record is not success",
+        "wattage exact"
+      ],
+      "domain": "local-inference",
+      "inputs": [
+        "candidate",
+        "incumbent",
+        "protocol"
+      ],
+      "name": "inference-bench-gate",
+      "outputs": [
+        "verdict table",
+        "pass/fail"
+      ],
+      "purpose": "Same-protocol A/B: size/RAM/ctx/prefill/decode/W/KLD/top-1/task"
+    },
+    {
+      "cli": "gate section of transformed prompt",
+      "constraints": [
+        "1440+390",
+        "contrast >=4.5:1"
+      ],
+      "domain": "web",
+      "inputs": [
+        "url/file",
+        "viewports"
+      ],
+      "name": "screenshot-gate",
+      "outputs": [
+        "screenshots",
+        "pass/fail"
+      ],
+      "purpose": "Desktop+mobile screenshot, contrast, overflow, target-only effect audit"
+    },
+    {
+      "aliases": [
+        "pypy",
+        "pure python orchestration"
+      ],
+      "alternatives": [],
+      "avoid_when": "running vLLM/GPU inference in-process",
+      "cli": "pypy3 prompt_builder.py ...",
+      "constraints": [
+        "zero CPython-only dependencies"
+      ],
+      "contract": "out-of-process calls only; HTTP/OpenAI-compatible endpoint",
+      "domain": "universal",
+      "inputs": [],
+      "name": "pypy",
+      "outputs": [],
+      "primary": "pypy",
+      "purpose": "Pure-Python orchestration/glue; calls external endpoints",
+      "when_to_use": "orchestration, indexing, prompt compilation"
+    },
+    {
+      "aliases": [
+        "vllm"
+      ],
+      "alternatives": [],
+      "avoid_when": "CPU-only local or PyPy in-process",
+      "cli": "separate process, OpenAI-compatible server",
+      "constraints": [
+        "CPython/GPU",
+        "never in-process under PyPy"
+      ],
+      "contract": "separate process + endpoint; report ctx/slots/W with tok/s",
+      "domain": "local-inference",
+      "inputs": [],
+      "name": "vllm",
+      "outputs": [],
+      "primary": "vllm",
+      "purpose": "GPU LLM serving (CPython)",
+      "when_to_use": "high-throughput GPU serving"
+    },
+    {
+      "aliases": [
+        "llama.cpp",
+        "ik_llama",
+        "gguf"
+      ],
+      "alternatives": [],
+      "avoid_when": "inside PyPy process",
+      "cli": "llama-server (separate process)",
+      "constraints": [
+        "separate process"
+      ],
+      "contract": "endpoint contract; exact GB/ctx/slots",
+      "domain": "local-inference",
+      "inputs": [],
+      "name": "llama.cpp",
+      "outputs": [],
+      "primary": "llama.cpp",
+      "purpose": "CPU/GPU local inference, GGUF",
+      "when_to_use": "local CPU inference, quantized GGUF"
+    },
+    {
+      "aliases": [
+        "ollama"
+      ],
+      "alternatives": [],
+      "avoid_when": "fine-grained bench control",
+      "cli": "ollama serve (separate process)",
+      "constraints": [
+        "separate process"
+      ],
+      "contract": "endpoint contract; name exact model+quant",
+      "domain": "local-inference",
+      "inputs": [],
+      "name": "ollama",
+      "outputs": [],
+      "primary": "ollama",
+      "purpose": "Local model runner",
+      "when_to_use": "quick local models"
+    },
+    {
+      "aliases": [
+        "lm studio",
+        "lmstudio"
+      ],
+      "alternatives": [],
+      "avoid_when": "headless automation",
+      "cli": "LM Studio server (separate process)",
+      "constraints": [
+        "separate process"
+      ],
+      "contract": "endpoint contract; name exact model+quant",
+      "domain": "local-inference",
+      "inputs": [],
+      "name": "lm-studio",
+      "outputs": [],
+      "primary": "lm-studio",
+      "purpose": "Desktop local model GUI/server",
+      "when_to_use": "interactive local testing"
+    },
+    {
+      "aliases": [
+        "react flow",
+        "reactflow"
+      ],
+      "alternatives": [],
+      "avoid_when": "dense data tables",
+      "cli": "bundled JS dependency",
+      "constraints": [
+        "bundle locally for offline; no CDN in offline file"
+      ],
+      "contract": "nodes/edges with explicit state + freshness; keyboard/ARIA",
+      "domain": "dashboard",
+      "inputs": [],
+      "name": "react-flow",
+      "outputs": [],
+      "primary": "react-flow",
+      "purpose": "DAG/topology node-edge UI",
+      "when_to_use": "interactive DAG/topology"
+    },
+    {
+      "aliases": [
+        "tailwind",
+        "tailwind cdn"
+      ],
+      "alternatives": [],
+      "avoid_when": "single offline file via CDN",
+      "cli": "build-time compile or CDN (online only)",
+      "constraints": [
+        "CDN != offline"
+      ],
+      "contract": "compile/bundle CSS for offline",
+      "domain": "web",
+      "inputs": [],
+      "name": "tailwind",
+      "outputs": [],
+      "primary": "tailwind",
+      "purpose": "Utility CSS",
+      "when_to_use": "utility-first styling"
+    },
+    {
+      "aliases": [
+        "playwright"
+      ],
+      "alternatives": [],
+      "avoid_when": "runtime dependency",
+      "cli": "test-time only",
+      "constraints": [
+        "never shipped in runtime/offline file"
+      ],
+      "contract": "test-time contract: viewports, fixtures, pass/fail",
+      "domain": "universal",
+      "inputs": [],
+      "name": "playwright",
+      "outputs": [],
+      "primary": "playwright",
+      "purpose": "Browser test automation 1440/390 gates",
+      "when_to_use": "screenshot/interaction/overflow gates"
+    },
+    {
+      "aliases": [
+        "offline",
+        "nodo offline",
+        "node offline"
+      ],
+      "alternatives": [],
+      "avoid_when": "meaning single-file packaging",
+      "cli": "freshness-probe schema",
+      "constraints": [
+        "explicit OFFLINE + age_sec, never silent N/A"
+      ],
+      "contract": "{state:OFFLINE,last_updated_at,age_sec,reason}",
+      "domain": "dashboard",
+      "inputs": [],
+      "name": "offline-state",
+      "outputs": [],
+      "primary": "offline-state",
+      "purpose": "Node/network offline state (not HTML packaging)",
+      "when_to_use": "node unreachable / no telemetry"
+    }
+  ],
+  "version": "2.1.0"
+}

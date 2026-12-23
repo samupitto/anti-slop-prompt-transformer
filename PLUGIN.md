@@ -9,9 +9,11 @@ verification gate. Output is a compact 6-part prompt (~1.5 KB) that works on
 small local models as well as frontier models.
 
 **Components**
-1. `slop_bank.json` — terminology bank, 23 entries across game/web/dashboard/
-   local-inference/universal. Slop phrase -> precise terms with meaning, target,
-   description, negatives, implementation hint.
+1. `conflict_gate.py` — pre-compilation FAIL_CLOSED gate (data fabrication,
+   runtime/packaging, optical bleed, contradictory constraints) with
+   structured conflicts and preserved-requirements extraction.
+2. `slop_bank.json` — terminology bank, 26 entries, IT/EN aliases. Slop
+   phrase -> precise terms with meaning, target, description, negatives.
 2. `templates.json` — domain templates (role/contract/gate/signals). Extensible:
    new domain = new key + bank entries, zero code change.
 3. `index.py` — inverted + fuzzy index; lookup by phrase, domain, or target.

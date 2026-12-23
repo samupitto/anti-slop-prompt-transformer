@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "entries": [
     {
       "phrase": "realistic graphics",
@@ -47,7 +47,9 @@
       "phrase": "immersive",
       "aliases": [
         "deep story",
-        "immersive world"
+        "immersive world",
+        "immersivo",
+        "coinvolgente"
       ],
       "domain": "game",
       "category": "narrative",
@@ -130,7 +132,9 @@
       "phrase": "smart npc",
       "aliases": [
         "living world",
-        "intelligent npc"
+        "intelligent npc",
+        "npc intelligenti",
+        "personaggi intelligenti"
       ],
       "domain": "game",
       "category": "narrative",
@@ -171,7 +175,9 @@
       "phrase": "open world",
       "aliases": [
         "explorable",
-        "sandbox"
+        "sandbox",
+        "mondo aperto",
+        "open-world"
       ],
       "domain": "game",
       "category": "architecture",
@@ -246,7 +252,9 @@
       "phrase": "cozy",
       "aliases": [
         "warm",
-        "inviting"
+        "inviting",
+        "accogliente",
+        "calda e accogliente"
       ],
       "domain": "web",
       "category": "visual",
@@ -285,7 +293,13 @@
         "modern",
         "trendy",
         "awesome",
-        "stunning"
+        "stunning",
+        "super moderna",
+        "modernissima",
+        "super moderno",
+        "accattivante",
+        "bellissima",
+        "bellissimo"
       ],
       "domain": "web",
       "category": "visual",
@@ -320,7 +334,12 @@
       "phrase": "glassmorphism",
       "aliases": [
         "glass",
-        "frosted"
+        "frosted",
+        "viola-rosa",
+        "viola rosa",
+        "purple-pink",
+        "piena di effetti",
+        "effetti ovunque"
       ],
       "domain": "web",
       "category": "visual",
@@ -342,7 +361,12 @@
       "phrase": "cool animations",
       "aliases": [
         "animations",
-        "engaging"
+        "engaging",
+        "animazioni rimbalzanti",
+        "rimbalzanti",
+        "bouncy animations",
+        "micro-animazione spring",
+        "micro animazione"
       ],
       "domain": "web",
       "category": "motion",
@@ -375,7 +399,10 @@
     {
       "phrase": "user-friendly",
       "aliases": [
-        "intuitive"
+        "intuitive",
+        "intuitiva ma potente",
+        "intuitivo ma potente",
+        "facile da usare"
       ],
       "domain": "web",
       "category": "ux",
@@ -409,7 +436,9 @@
     {
       "phrase": "conversion",
       "aliases": [
-        "marketing page"
+        "marketing page",
+        "copy accattivante",
+        "testo accattivante"
       ],
       "domain": "web",
       "category": "ux",
@@ -438,7 +467,9 @@
       "phrase": "professional dashboard",
       "aliases": [
         "modern dashboard",
-        "dashboard"
+        "dashboard",
+        "dashboard professionale",
+        "cruscotto professionale"
       ],
       "domain": "dashboard",
       "category": "architecture",
@@ -474,7 +505,9 @@
       "phrase": "real-time",
       "aliases": [
         "live updates",
-        "realtime"
+        "realtime",
+        "tempo reale",
+        "in tempo reale"
       ],
       "domain": "dashboard",
       "category": "data",
@@ -596,7 +629,11 @@
       "phrase": "ai slop",
       "aliases": [
         "slop",
-        "generic"
+        "generic",
+        "zero-slop",
+        "zero slop",
+        "anti-slop",
+        "antislop"
       ],
       "domain": "universal",
       "category": "ux",
@@ -625,7 +662,11 @@
       "phrase": "polished",
       "aliases": [
         "premium",
-        "high quality"
+        "high quality",
+        "super premium",
+        "fatta bene",
+        "fatto bene",
+        "curatissima"
       ],
       "domain": "universal",
       "category": "visual",
@@ -795,6 +836,77 @@
         "no demo-only quality claim"
       ],
       "implementation_hint": "validator + fallback template"
+    },
+    {
+      "phrase": "crafted with love",
+      "aliases": [
+        "creata con amore",
+        "fatta con amore",
+        "made with love",
+        "crafted"
+      ],
+      "domain": "universal",
+      "category": "ux",
+      "replacements": [
+        {
+          "term": "specific verifiable copy",
+          "meaning": "facts: origin, times, names, numbers",
+          "target": "user-facing copy",
+          "description": "every claim checkable; no filler sentiment"
+        }
+      ],
+      "default_negative_constraints": [
+        "no filler copy even in debug notes shipped to users"
+      ],
+      "implementation_hint": "copy contract: claim -> evidence"
+    },
+    {
+      "phrase": "silent n/a",
+      "aliases": [
+        "n/a",
+        "senza timestamp",
+        "no timestamp",
+        "stima plausibile",
+        "senza dire che manca",
+        "inventa una stima"
+      ],
+      "domain": "dashboard",
+      "category": "data",
+      "replacements": [
+        {
+          "term": "freshness contract",
+          "meaning": "last_updated_at + age_sec + explicit state",
+          "target": "every metric cell",
+          "description": "STALE/OFFLINE/NO_TELEMETRY instead of silent N/A"
+        }
+      ],
+      "default_negative_constraints": [
+        "no silent N/A",
+        "no invented estimates",
+        "no hidden missing data"
+      ],
+      "implementation_hint": "schema: {value,last_updated_at,age_sec,state}"
+    },
+    {
+      "phrase": "emoji icons",
+      "aliases": [
+        "emoji",
+        "emoticon"
+      ],
+      "domain": "universal",
+      "category": "ux",
+      "replacements": [
+        {
+          "term": "inline SVG icon set",
+          "meaning": "one stroke weight, currentColor",
+          "target": "icon slots only",
+          "description": "accessible name on every icon"
+        }
+      ],
+      "default_negative_constraints": [
+        "no emoji as icons"
+      ],
+      "implementation_hint": "pure SVG, aria-label required"
     }
   ]
 }
