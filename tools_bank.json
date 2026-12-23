@@ -39,7 +39,7 @@
       "purpose": "Fuzzy/inverted lookup of slop phrases by domain/target"
     },
     {
-      "cli": "see ../templates/SLOP-PROMPT-INSERT.md",
+      "cli": "python3 prompt_builder.py (scoped technique selection, max 5)",
       "constraints": [
         "max 1 pack",
         "one variable per iteration"
@@ -56,7 +56,7 @@
         "technique cards",
         "gate"
       ],
-      "purpose": "Select occasion pack + max 5 technique cards for a scene task"
+      "purpose": "Select max 5 scoped technique cards for the detected domain"
     },
     {
       "cli": "schema contract in slop_bank professional dashboard entry",
@@ -296,5 +296,5 @@
       "when_to_use": "node unreachable / no telemetry"
     }
   ],
-  "version": "2.1.0"
+  "version": "0.0.1"
 }

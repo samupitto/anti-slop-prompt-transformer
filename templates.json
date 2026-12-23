@@ -3,62 +3,90 @@
   "banned": "buzzwords as instructions (sleek/awesome/trendy/super modern/user-friendly), purple-pink default gradient, emoji icons, filler copy, layout-shifting animation, silent N/A, global effect bleed",
   "domains": {
     "dashboard": {
+      "artifact_signals": [
+        "dashboard",
+        "cruscotto",
+        "pannello di controllo",
+        "control plane",
+        "ops console"
+      ],
       "contract": "States loading/offline/stale/empty/error/no_telemetry; last_updated_at + age_sec every metric; tabular-nums; never invented estimates.",
       "gate": "Screenshots 1440+390; stale/offline/empty fixtures honest; polling preserves scroll/drawer/filters; zero silent N/A; table performance budget (virtualize >100 rows, no per-row animation).",
       "role": "Senior control-plane engineer. Typed schema/API contract first, UI second; no invented telemetry.",
       "signals": [
-        "dashboard",
-        "control plane",
-        "cluster",
         "observability",
         "telemetry",
         "topology",
         "dag",
         "quota",
         "monitoring",
-        "metrics",
+        "monitoraggio",
         "tabella",
         "nodi",
         "metriche",
-        "cruscotto"
+        "alerts",
+        "costi"
+      ],
+      "weak_signals": [
+        "cluster",
+        "metrics",
+        "server"
       ]
     },
     "game": {
+      "artifact_signals": [
+        "game",
+        "gioco",
+        "videogioco",
+        "rpg",
+        "platformer"
+      ],
       "contract": "Concrete beats/flags/state machine, named NPCs with goals, fail-forward outcomes; no placeholder quests.",
       "gate": "Playable greybox start->objective->outcome; input/collision/fail-state checks; screenshot/video each effect on target only.",
       "role": "Senior game designer/engineer. Engine-agnostic GDD + greybox spec; name engine only if user did.",
       "signals": [
-        "game",
         "pirate",
+        "pirata",
+        "piratesco",
         "npc",
         "quest",
-        "level",
-        "shader",
-        "hud",
-        "player",
-        "open world",
-        "duel",
-        "tavern",
-        "chapter",
         "boss",
-        "physics",
-        "piratesco",
-        "rpg",
-        "steam",
-        "gioco",
-        "capitolo",
+        "checkpoint",
+        "hud",
+        "duel",
+        "duello",
+        "tavern",
         "taverna",
-        "duello"
+        "open world",
+        "steam"
+      ],
+      "weak_signals": [
+        "chapter",
+        "capitolo",
+        "physics",
+        "fisica",
+        "level",
+        "livello",
+        "player",
+        "giocatore",
+        "shader"
       ]
     },
     "local-inference": {
+      "artifact_signals": [
+        "local inference",
+        "local model",
+        "modello locale",
+        "inferenza locale",
+        "llama.cpp",
+        "ollama",
+        "vllm",
+        "lm studio"
+      ],
       "contract": "Exact model+quant+ctx+slots+hardware+wattage; decode/prefill tok/s separate; quality gate KLD/top-1/task score; never bare tok/s.",
       "gate": "Same-protocol A/B vs incumbent: size, RAM, ctx, prefill/decode tok/s, W, KLD/top-1, task eval; near-record is not success.",
       "role": "Senior local-inference engineer. Pure Python/PyPy tooling, engine named explicitly (llama.cpp/ik_llama), no cloud fallback unless user asks.",
       "signals": [
-        "local inference",
-        "local model",
-        "llama.cpp",
         "gguf",
         "quantization",
         "quantize",
@@ -68,42 +96,52 @@
         "moe",
         "vram",
         "ttft",
-        "modello locale",
-        "inferenza locale",
-        "vllm",
-        "ollama",
         "streaming di token"
-      ]
+      ],
+      "weak_signals": []
     },
     "universal": {
+      "artifact_signals": [],
       "contract": "Real data or explicit TODO; loading/empty/error states; no silent placeholders.",
-      "gate": "Pass/fail check per scoped technique; screenshots; no overflow; target-only audit.",
+      "gate": "Pass/fail check per scoped technique with evidence; claims checkable against sources; no overflow if visual; target-only audit.",
       "role": "Senior specialist in detected domain. Smallest stack satisfying contract.",
-      "signals": []
+      "signals": [],
+      "weak_signals": []
     },
     "web": {
+      "artifact_signals": [
+        "website",
+        "web site",
+        "sito web",
+        "sito",
+        "web app",
+        "landing page",
+        "landing",
+        "homepage",
+        "pagina web",
+        "e-commerce",
+        "site"
+      ],
       "contract": "Real items/prices/copy or explicit TODO; semantic landmarks; loading/empty/error states.",
       "gate": "Screenshots 1440+390; promised interactions work; contrast >=4.5:1; zero horizontal overflow; target-only audit.",
       "role": "Senior web designer/engineer. Pure HTML/CSS/SVG + vanilla JS; no WebGL/framework unless user named one.",
       "signals": [
-        "website",
-        "landing",
         "coffee shop",
-        "menu",
-        "hero section",
         "gallery",
+        "hero section",
+        "caffetteria",
+        "restaurant",
+        "ristorante"
+      ],
+      "weak_signals": [
+        "menu",
         "marketing",
-        "homepage",
         "responsive",
-        "app web",
-        "sito",
-        "sito web",
-        "menu caffe",
         "pagina",
         "vetrina"
       ]
     }
   },
   "how_to_extend": "Add domain key here (role/contract/gate/signals) + entries with that domain in slop_bank.json. No code change; unknown domains are rejected, universal is fallback for undetected.",
-  "version": "2.1.0"
+  "version": "0.0.1"
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "0.0.1",
   "entries": [
     {
       "phrase": "realistic graphics",
@@ -41,7 +41,13 @@
         "no uniform roughness everywhere",
         "no bloom as art direction"
       ],
-      "implementation_hint": "engine-agnostic material contract"
+      "implementation_hint": "engine-agnostic material contract",
+      "scrub": [
+        "realistic graphics",
+        "aaa graphics",
+        "photorealistic",
+        "realistic"
+      ]
     },
     {
       "phrase": "immersive",
@@ -84,7 +90,13 @@
         "no lore dump vs core verb",
         "no identical-outcome choices"
       ],
-      "implementation_hint": "state machine + flag table"
+      "implementation_hint": "state machine + flag table",
+      "scrub": [
+        "immersive world",
+        "immersive",
+        "immersivo",
+        "coinvolgente"
+      ]
     },
     {
       "phrase": "juicy combat",
@@ -126,7 +138,13 @@
         "no shake on every hit",
         "no animation-lock without cancel"
       ],
-      "implementation_hint": "tunable ms + frame test"
+      "implementation_hint": "tunable ms + frame test",
+      "scrub": [
+        "juicy combat",
+        "juicy",
+        "impactful",
+        "tight controls"
+      ]
     },
     {
       "phrase": "smart npc",
@@ -169,7 +187,12 @@
         "no generation from zero",
         "no clone crowd"
       ],
-      "implementation_hint": "sheet templates + validator + fallback"
+      "implementation_hint": "sheet templates + validator + fallback",
+      "scrub": [
+        "smart",
+        "intelligent",
+        "intelligenti"
+      ]
     },
     {
       "phrase": "open world",
@@ -212,7 +235,8 @@
         "no art before blockout",
         "no dead-end without reward"
       ],
-      "implementation_hint": "metrics-blockout-playtest-dress"
+      "implementation_hint": "metrics-blockout-playtest-dress",
+      "scrub": []
     },
     {
       "phrase": "epic magic",
@@ -246,7 +270,12 @@
       "default_negative_constraints": [
         "no particles obscuring hitboxes"
       ],
-      "implementation_hint": "spell table cost/telegraph/counterplay"
+      "implementation_hint": "spell table cost/telegraph/counterplay",
+      "scrub": [
+        "cool spells",
+        "epic",
+        "cool"
+      ]
     },
     {
       "phrase": "cozy",
@@ -284,7 +313,13 @@
         "no pastel blobs",
         "no sheen on text"
       ],
-      "implementation_hint": "pure CSS/SVG"
+      "implementation_hint": "pure CSS/SVG",
+      "scrub": [
+        "calda e accogliente",
+        "cozy",
+        "inviting",
+        "accogliente"
+      ]
     },
     {
       "phrase": "sleek",
@@ -328,7 +363,23 @@
         "no purple-pink gradient",
         "no gradient headlines"
       ],
-      "implementation_hint": "CSS custom properties clamp()"
+      "implementation_hint": "CSS custom properties clamp()",
+      "scrub": [
+        "super modern",
+        "super moderna",
+        "super moderno",
+        "modernissima",
+        "sleek",
+        "trendy",
+        "awesome",
+        "stunning",
+        "accattivante",
+        "bellissima",
+        "bellissimo",
+        "modern",
+        "moderna",
+        "moderno"
+      ]
     },
     {
       "phrase": "glassmorphism",
@@ -355,7 +406,11 @@
       "default_negative_constraints": [
         "no glass every card"
       ],
-      "implementation_hint": "backdrop-filter + fallback"
+      "implementation_hint": "backdrop-filter + fallback",
+      "scrub": [
+        "piena di effetti",
+        "effetti ovunque"
+      ]
     },
     {
       "phrase": "cool animations",
@@ -366,7 +421,10 @@
         "rimbalzanti",
         "bouncy animations",
         "micro-animazione spring",
-        "micro animazione"
+        "micro animazione",
+        "animazioni",
+        "animazione",
+        "animation"
       ],
       "domain": "web",
       "category": "motion",
@@ -394,7 +452,11 @@
       "default_negative_constraints": [
         "no layout-moving animation"
       ],
-      "implementation_hint": "CSS + IntersectionObserver"
+      "implementation_hint": "CSS + IntersectionObserver",
+      "scrub": [
+        "cool animations",
+        "cool"
+      ]
     },
     {
       "phrase": "user-friendly",
@@ -431,7 +493,15 @@
         "no emoji icons",
         "no hover-only"
       ],
-      "implementation_hint": "inline SVG one stroke"
+      "implementation_hint": "inline SVG one stroke",
+      "scrub": [
+        "intuitiva ma potente",
+        "intuitivo ma potente",
+        "facile da usare",
+        "user-friendly",
+        "user friendly",
+        "intuitive"
+      ]
     },
     {
       "phrase": "conversion",
@@ -461,7 +531,11 @@
         "no competing CTAs",
         "no invented testimonials"
       ],
-      "implementation_hint": "targets>=44px"
+      "implementation_hint": "targets>=44px",
+      "scrub": [
+        "copy accattivante",
+        "testo accattivante"
+      ]
     },
     {
       "phrase": "professional dashboard",
@@ -499,7 +573,13 @@
         "no stale as current",
         "no emoji icons"
       ],
-      "implementation_hint": "schema value/unit/checked_at/state/reason"
+      "implementation_hint": "schema value/unit/checked_at/state/reason",
+      "scrub": [
+        "dashboard professionale",
+        "cruscotto professionale",
+        "professional",
+        "professionale"
+      ]
     },
     {
       "phrase": "real-time",
@@ -530,7 +610,8 @@
         "no rerender on poll",
         "no probe spam"
       ],
-      "implementation_hint": "background probe cache_age_sec"
+      "implementation_hint": "background probe cache_age_sec",
+      "scrub": []
     },
     {
       "phrase": "monitoring",
@@ -565,7 +646,8 @@
         "no hue-only status",
         "no invented metrics"
       ],
-      "implementation_hint": "codes SSH_CLOSED PROBE_TIMEOUT QUOTA_STALE"
+      "implementation_hint": "codes SSH_CLOSED PROBE_TIMEOUT QUOTA_STALE",
+      "scrub": []
     },
     {
       "phrase": "costs",
@@ -595,7 +677,8 @@
         "estimate never invoice",
         "no quota% without timestamp"
       ],
-      "implementation_hint": "separate local/cloud"
+      "implementation_hint": "separate local/cloud",
+      "scrub": []
     },
     {
       "phrase": "data density",
@@ -623,7 +706,8 @@
         "no card sprawl",
         "no wasted whitespace 1440+"
       ],
-      "implementation_hint": "grid 1px borders flat dark"
+      "implementation_hint": "grid 1px borders flat dark",
+      "scrub": []
     },
     {
       "phrase": "ai slop",
@@ -656,7 +740,14 @@
         "no global bleed",
         "no filler"
       ],
-      "implementation_hint": "6-part schema"
+      "implementation_hint": "6-part schema",
+      "scrub": [
+        "zero-slop",
+        "zero slop",
+        "ai slop",
+        "generic",
+        "slop"
+      ]
     },
     {
       "phrase": "polished",
@@ -688,7 +779,16 @@
       "default_negative_constraints": [
         "no decoration without function"
       ],
-      "implementation_hint": "before/after screenshots"
+      "implementation_hint": "before/after screenshots",
+      "scrub": [
+        "super premium",
+        "high quality",
+        "fatta bene",
+        "fatto bene",
+        "curatissima",
+        "polished",
+        "premium"
+      ]
     },
     {
       "phrase": "fast model",
@@ -730,7 +830,8 @@
         "no bare tok/s without ctx/W/hardware",
         "no speed claim without quality gate"
       ],
-      "implementation_hint": "same-protocol bench, serial CPU runs"
+      "implementation_hint": "same-protocol bench, serial CPU runs",
+      "scrub": []
     },
     {
       "phrase": "smaller model",
@@ -765,7 +866,8 @@
         "no size claim without resident RAM",
         "no quality claim without held-out eval"
       ],
-      "implementation_hint": "equal-byte A/B vs incumbent"
+      "implementation_hint": "equal-byte A/B vs incumbent",
+      "scrub": []
     },
     {
       "phrase": "long context",
@@ -800,7 +902,8 @@
         "no ctx headline without per-slot ctx",
         "no extrapolation without eval"
       ],
-      "implementation_hint": "ctx sweep with RAM + tok/s decay"
+      "implementation_hint": "ctx sweep with RAM + tok/s decay",
+      "scrub": []
     },
     {
       "phrase": "smart local model",
@@ -835,7 +938,10 @@
         "no free-form tool JSON",
         "no demo-only quality claim"
       ],
-      "implementation_hint": "validator + fallback template"
+      "implementation_hint": "validator + fallback template",
+      "scrub": [
+        "smart"
+      ]
     },
     {
       "phrase": "crafted with love",
@@ -858,7 +964,13 @@
       "default_negative_constraints": [
         "no filler copy even in debug notes shipped to users"
       ],
-      "implementation_hint": "copy contract: claim -> evidence"
+      "implementation_hint": "copy contract: claim -> evidence",
+      "scrub": [
+        "crafted with love",
+        "creata con amore",
+        "fatta con amore",
+        "made with love"
+      ]
     },
     {
       "phrase": "silent n/a",
@@ -885,7 +997,8 @@
         "no invented estimates",
         "no hidden missing data"
       ],
-      "implementation_hint": "schema: {value,last_updated_at,age_sec,state}"
+      "implementation_hint": "schema: {value,last_updated_at,age_sec,state}",
+      "scrub": []
     },
     {
       "phrase": "emoji icons",
@@ -906,7 +1019,8 @@
       "default_negative_constraints": [
         "no emoji as icons"
       ],
-      "implementation_hint": "pure SVG, aria-label required"
+      "implementation_hint": "pure SVG, aria-label required",
+      "scrub": []
     }
   ]
 }

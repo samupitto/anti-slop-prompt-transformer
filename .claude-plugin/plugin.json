@@ -1,0 +1,9 @@
+{
+  "name": "anti-slop",
+  "version": "0.0.1",
+  "description": "Domain-aware anti-slop prompt compiler: vague request -> scoped professional terminology, negative constraints, verification gate. Pure Python, PyPy-compatible.",
+  "author": {
+    "name": "samupitto"
+  },
+  "license": "MIT"
+}

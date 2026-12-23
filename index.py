@@ -7,12 +7,23 @@ import unicodedata
 
 TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9\-]*")
 
+# Signal weights: artifact type (website/dashboard/game/...) outweighs
+# theme (pirate/menu/...); weak/ambiguous signals (chapter, physics,
+# level, player, cluster, metrics, menu, marketing) never choose a
+# domain alone: detection requires a weighted score >= 4.
+SIGNAL_WEIGHTS = (("artifact_signals", 5), ("signals", 2),
+                  ("weak_signals", 1))
+DOMAIN_THRESHOLD = 4
+
+
 def _load_signals():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates.json")
     try:
         with open(path, encoding="utf-8") as fh:
             domains = json.load(fh)["domains"]
-        return dict((d, tuple(v.get("signals", []))) for d, v in domains.items() if v.get("signals"))
+        return dict((d, dict((key, tuple(v.get(key, [])))
+                              for key, _ in SIGNAL_WEIGHTS))
+                    for d, v in domains.items())
     except Exception:
         return {}
 DOMAIN_SIGNALS = _load_signals()
@@ -36,21 +47,84 @@ def tokens(text):
     return TOKEN_RE.findall(normalize_text(text))
 
 
-def domain_scores(text):
+def _signal_pattern(sig):
+    """Regex for a signal with EN plurals and IT vowel-ending variants
+    (websites, dashboards, NPCs, quests, siti, pirati, giochi)."""
+    sig = normalize_text(sig)
+    variants = [re.escape(sig) + r"(?:s|es)?"]
+    if sig and sig[-1] in "aeio":
+        variants.append(re.escape(sig[:-1]) + r"[aeio]")
+        if sig[-2:] in ("co", "go", "ca", "ga"):
+            variants.append(re.escape(sig[:-2]) +
+                            ("ch" if sig[-2] == "c" else "gh") + r"[aeio]")
+    return r"\b(?:" + "|".join(variants) + r")\b"
+
+
+def _domain_detail(text):
     low = normalize_text(text)
-    scores = {}
-    for domain, signals in DOMAIN_SIGNALS.items():
-        scores[domain] = sum(3 if " " in sig else 1 for sig in signals
-                             if re.search(r"\b" + re.escape(normalize_text(sig)) + r"\b", low))
-    return scores
+    detail = {}
+    for domain, groups in DOMAIN_SIGNALS.items():
+        score, first_artifact = 0, None
+        for key, weight in SIGNAL_WEIGHTS:
+            for sig in groups.get(key, []):
+                m = re.search(_signal_pattern(sig), low)
+                if m:
+                    score += weight
+                    if key == "artifact_signals" and (
+                            first_artifact is None or
+                            m.start() < first_artifact):
+                        first_artifact = m.start()
+        detail[domain] = (score, first_artifact)
+    return detail
+
+
+def domain_scores(text):
+    return dict((d, score) for d, (score, _) in _domain_detail(text).items())
 
 
 def detect_domain(text):
-    scores = domain_scores(text)
-    if not scores:
+    detail = _domain_detail(text)
+    if not detail:
         return "universal"
-    best = max(scores, key=lambda d: scores[d])
-    return best if scores[best] else "universal"
+    # Highest score; ties go to the artifact mentioned first, then name.
+    best = min(detail, key=lambda d: (
+        -detail[d][0],
+        detail[d][1] if detail[d][1] is not None else 10 ** 9, d))
+    return best if detail[best][0] >= DOMAIN_THRESHOLD else "universal"
+
+
+NEGATION_CUES = ("do not", "don t", "dont", "no more", "no", "not",
+                 "never", "without", "avoid", "non", "senza", "niente",
+                 "mai", "evita", "evitare")
+_NEGATION_RE = re.compile(
+    r"\b(" + "|".join(re.escape(c) for c in NEGATION_CUES) + r")\b"
+    r"(?!\s+(?:only|solo)\b)")
+
+
+def negation_spans(text):
+    """(start, end) windows after a negation cue in normalized text.
+    'not only sleek but cozy' / 'non solo' are not negations."""
+    low = normalize_text(text)
+    return [(m.end(), min(len(low), m.end() + 40))
+            for m in _NEGATION_RE.finditer(low)]
+
+
+def negated_phrases(entries, text):
+    """Bank phrases the user explicitly negated (EN/IT), e.g.
+    'do not use glass', 'no animations', 'senza animazioni',
+    'mai tempo reale'. These entries are excluded, defaults included."""
+    low = normalize_text(text)
+    windows = [low[a:b] for a, b in negation_spans(text)]
+    if not windows:
+        return set()
+    negated = set()
+    for entry in entries:
+        for phrase in [entry["phrase"]] + entry.get("aliases", []):
+            pattern = _signal_pattern(phrase)
+            if any(re.search(pattern, w) for w in windows):
+                negated.add(entry["phrase"])
+                break
+    return negated
 
 
 class SlopIndex(object):
@@ -77,15 +151,18 @@ class SlopIndex(object):
             data = json.load(fh)
         return cls(data["entries"] if isinstance(data, dict) else data)
 
-    def _allowed(self, entry, domain):
+    def _allowed(self, entry, domain, exact=False):
+        if exact:
+            return entry["domain"] == domain
         return domain in (None, "universal") or entry["domain"] in (domain, "universal")
 
-    def search(self, query, domain=None, target=None, limit=5):
+    def search(self, query, domain=None, target=None, limit=5,
+               exact_domain=False):
         """Lookup by slop phrase, domain and/or target component. Returns entries."""
         low = normalize_text(query)
         scores = {}
         for i, entry in enumerate(self.entries):
-            if not self._allowed(entry, domain):
+            if not self._allowed(entry, domain, exact_domain):
                 continue
             score = 0.0
             phrases = [entry["phrase"]] + entry.get("aliases", [])
@@ -118,6 +195,8 @@ class SlopIndex(object):
     def defaults(self, domain, limit=5):
         picked, seen = [], set()
         for e in self.entries:
-            if e["domain"] in (domain, "universal") and e.get("default") and e["phrase"] not in seen:
+            allowed = (e["domain"] == "universal" if domain == "universal"
+                       else e["domain"] in (domain, "universal"))
+            if allowed and e.get("default") and e["phrase"] not in seen:
                 seen.add(e["phrase"]); picked.append(e)
         return picked[:limit]

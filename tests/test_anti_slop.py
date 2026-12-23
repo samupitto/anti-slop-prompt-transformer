@@ -22,7 +22,17 @@ class TestAntiSlop(unittest.TestCase):
             self.assertIn(section, result["prompt"])
         self.assertLessEqual(len(result["techniques"]), 5)
         self.assertIn("only ->", result["prompt"])
-        self.assertIn("forbidden:", result["prompt"])
+        self.assertIn("constraints:", result["prompt"])
+        self.assertNotIn("forbidden:", result["prompt"])
+        # Sections 4-6 must carry real content (mutation guard).
+        banned = result["prompt"].split("## 4. Global Banned List")[1].split("## 5.")[0]
+        self.assertIn("purple-pink", banned)
+        self.assertIn("emoji icons", banned)
+        a11y = result["prompt"].split("## 5. Accessibility")[1].split("## 6.")[0]
+        self.assertIn("4.5:1", a11y)
+        self.assertIn("prefers-reduced-motion", a11y)
+        gate = result["prompt"].split("## 6. Verification Gate")[1].strip()
+        self.assertGreater(len(gate), 40)
         for term in must_have:
             self.assertIn(term, result["prompt"])
         return result
@@ -51,16 +61,32 @@ class TestAntiSlop(unittest.TestCase):
         self.assertTrue(any(e["phrase"] == "professional dashboard" for e in hits))
 
     def test_adversarial_no_raw_echo(self):
+        # Rewritten (point 1): buzzwords disappear, facts stay, and user
+        # text appears only inside the delimited data block. Contradictory
+        # traps still FAIL_CLOSED with no prompt at all.
         trap = ("dashboard super moderna sleek cozy RPG piratesco menu caffe "
                 "glassmorphism viola-rosa shader WebGL ovunque nodi offline "
                 "N/A senza timestamp PyPy vLLM stesso processo React Flow DAG "
                 "cloth-fuzz clearcoat ogni riga emoji bellissima")
         result = transform(trap, index=self.index)
         self.assertEqual(result["status"], "FAIL_CLOSED")
-        self.assertNotIn("prompt", result)  # zero echo of dirty input
+        self.assertNotIn("prompt", result)
         codes = set(c["code"] for c in result["conflicts"])
         self.assertIn("DATA_FABRICATION_REQUEST", codes)
         self.assertIn("OPTICAL_CROSS_DOMAIN_BLEED", codes)
+        # Non-contradictory request: facts preserved in data block only,
+        # recognized buzzwords scrubbed from it.
+        result = transform("sleek cozy website for Velvet Roast, "
+                           "menu 12 euro, must not use stock photos",
+                           index=self.index)
+        prompt = result["prompt"]
+        block = prompt.split("<<<USER_REQUEST\n")[1].split("\nUSER_REQUEST>>>")[0]
+        self.assertIn("Velvet Roast", block)
+        self.assertIn("12 euro", block)
+        self.assertIn("must not use stock photos", block)
+        self.assertNotIn("sleek", block.lower())
+        self.assertNotIn("cozy", block.lower())
+        self.assertEqual(prompt.count("Velvet Roast"), 1)
 
     def test_no_cross_domain_bleed(self):
         result = transform("professional cluster dashboard monitoring", index=self.index)

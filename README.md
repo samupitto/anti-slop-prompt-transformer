@@ -1,4 +1,4 @@
-# Anti-Slop Prompt Transformer v2.1 — any domain, extensible, FAIL_CLOSED
+# Anti-Slop Prompt Transformer v0.0.1 — any domain, extensible, FAIL_CLOSED
 
 Messy request in -> domain detected -> slop swapped for professional terms ->
 every effect scoped to a named target with negative constraints -> 6-part prompt
@@ -9,7 +9,7 @@ with verification gate. Pure Python stdlib, PyPy-compatible, zero dependencies.
 python3 prompt_builder.py "super modern cozy coffee shop website sleek glassmorphism"
 python3 prompt_builder.py --domain dashboard "professional cluster dashboard real-time"
 python3 prompt_builder.py --json "immersive pirate game chapter smart npc"
-python3 -m unittest discover -s tests -v   # 13 tests incl. adversarial FAIL_CLOSED x2, clean IT/EN preservation, determinism
+python3 -m unittest discover -s tests -v   # 37 tests incl. adversarial FAIL_CLOSED x2, user-request preservation, domain/negation/reachability, mutations
 # Contradictory input -> JSON conflict report, exit 2, NO compiled prompt:
 python3 prompt_builder.py "dashboard, inventa una stima plausibile, N/A senza timestamp"
 ```
@@ -35,14 +35,30 @@ python3 prompt_builder.py "dashboard, inventa una stima plausibile, N/A senza ti
   fuzzy. `tools.py list|search|show`.
 - `index.py` — deterministic IT/EN normalization (accents, apostrophes,
   anti-slop/antislop), inverted index + short-query fuzzy lookup,
-  multi-domain scores.
-- `prompt_builder.py` — max 5 scoped techniques, one per matched slop phrase, domain defaults fill gaps.
+  weighted domain detection (artifact type > theme > weak/ambiguous
+  signals, plurals + Italian variants, threshold so ambiguous signals
+  alone stay universal), EN/IT negation detection.
+- `prompt_builder.py` — preserves the user request as a delimited data
+  block in section 1 (buzzwords scrubbed, names/stack/numbers/language/
+  prohibitions kept; user stack/content/prohibitions binding, sections
+  2-6 prevail on quality conflicts); max 5 scoped techniques, one per
+  matched entry, replacement chosen by relevance to the request with
+  first-term fallback; negated entries excluded incl. defaults;
+  universal admits universal entries only. Output <=2.5 KB excluding
+  the user request.
+- `.claude-plugin/plugin.json` + `skills/anti-slop/SKILL.md` — Claude
+  Code plugin packaging; the skill invokes the CLI via
+  `${CLAUDE_PLUGIN_ROOT}` with the request as a safely single-quoted
+  argument. `claude plugin validate .` passes (verified on Beelink;
+  MIT licensed, icon optional).
+- `generate_examples.py` — regenerates `examples/` from the inputs it
+  contains; a test compares files against current output.
 - `examples/` — transformed prompts: coffee website, pirate chapter, cluster dashboard, local inference (~1.5 KB each, local-model friendly).
 - `tests/test_anti_slop.py` — the 3 required raw inputs + fuzzy + cross-domain bleed guard.
 
 ## 6-part schema (every output)
 1. Role & Stack Constraint 2. Data/Typography/State Contract 3. Scoped Techniques
-   (TERM -> target only -> description -> forbidden) 4. Global Banned List
+   (TERM -> target only -> description -> constraints) 4. Global Banned List
 5. Accessibility & Usability 6. Verification Gate
 
 ## Terminology sources
@@ -59,5 +75,11 @@ No global bleed; no cross-domain jargon injection (tested); prompts short/scanna
 buzzwords banned as instructions; stale data never shown as current.
 Contradictions FAIL_CLOSED with codes instead of silent correction;
 legitimate requirements are preserved and listed, never over-pruned;
-deterministic bit-for-bit (tested). Pure stdlib, PyPy-compatible
-(static check; no PyPy binary in CI here).
+deterministic bit-for-bit (tested). Mutation-tested: emptying the
+gate, removing the banned list or a11y, removing the domain filter,
+or raising the 5-technique limit each break the suite (tested on
+temp copies). Pure stdlib, PyPy-compatible (static check; no PyPy
+binary in CI here).
+
+## License
+MIT — see [LICENSE](LICENSE).
