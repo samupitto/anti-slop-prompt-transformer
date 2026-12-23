@@ -1,0 +1,14 @@
+{
+  "name": "anti-slop-local",
+  "description": "Local marketplace for the Anti-Slop Prompt Transformer plugin.",
+  "owner": {
+    "name": "samupitto"
+  },
+  "plugins": [
+    {
+      "name": "anti-slop",
+      "source": "./",
+      "description": "Domain-aware anti-slop prompt compiler: vague request -> scoped professional terminology, negative constraints, verification gate."
+    }
+  ]
+}

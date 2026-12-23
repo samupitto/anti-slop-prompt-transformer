@@ -82,7 +82,34 @@ def domain_scores(text):
     return dict((d, score) for d, (score, _) in _domain_detail(text).items())
 
 
+TEXT_ARTIFACTS = ("essay", "review", "email", "summary", "thesis",
+                  "article", "speech", "haiku", "articolo", "recensione",
+                  "riassunto", "tesi", "saggio", "lettera", "relazione")
+
+
+def _is_text_artifact(text):
+    """A requested text (essay/review/email/...) is the artifact and
+    outweighs its theme. Only when the text noun heads the request:
+    early, or after a writing verb. A website *with* a reviews
+    section is still a website."""
+    low = normalize_text(text)
+    words = low.split()
+    for i, word in enumerate(words):
+        base = word.rstrip("s")
+        if base in TEXT_ARTIFACTS or word in TEXT_ARTIFACTS:
+            if i <= 4:
+                return True
+            window = words[max(0, i - 3):i]
+            if any(w in ("write", "scrivi", "draft", "redigi", "compose",
+                         "prepara", "fammi", "make", "create", "crea")
+                   for w in window):
+                return True
+    return False
+
+
 def detect_domain(text):
+    if _is_text_artifact(text):
+        return "universal"
     detail = _domain_detail(text)
     if not detail:
         return "universal"
@@ -161,6 +188,9 @@ class SlopIndex(object):
         """Lookup by slop phrase, domain and/or target component. Returns entries."""
         low = normalize_text(query)
         scores = {}
+        query_tokens = [t for t in tokens(query) if len(t) >= 5]
+        query_grams = [" ".join(pair) for pair in
+                       zip(query_tokens, query_tokens[1:])]
         for i, entry in enumerate(self.entries):
             if not self._allowed(entry, domain, exact_domain):
                 continue
@@ -177,6 +207,38 @@ class SlopIndex(object):
                     ratio = difflib.SequenceMatcher(None, norm_phrase, low).ratio()
                     if ratio >= 0.72:
                         score += ratio * 4.0
+                else:
+                    # Token / n-gram fuzzy inside a sentence, words of
+                    # >=5 letters only, strict threshold so similar
+                    # words (sleep/sleek, glasses/glass) stay out.
+                    # Tokens already exact in the index are skipped:
+                    # they are spelled right, and this keeps long
+                    # queries fast.
+                    best = 0.0
+                    phrase_tokens = [t for t in norm_phrase.split()
+                                     if len(t) >= 5]
+                    for qt in query_tokens:
+                        if qt in self.inverted:
+                            continue
+                        for pt in phrase_tokens:
+                            if abs(len(qt) - len(pt)) > 2:
+                                continue
+                            matcher = difflib.SequenceMatcher(None, pt, qt)
+                            if matcher.real_quick_ratio() < 0.85:
+                                continue
+                            if matcher.quick_ratio() < 0.85:
+                                continue
+                            best = max(best, matcher.ratio())
+                    if best < 0.85:
+                        for gram in query_grams:
+                            if abs(len(gram) - len(norm_phrase)) > 3:
+                                continue
+                            matcher = difflib.SequenceMatcher(
+                                None, norm_phrase, gram)
+                            if matcher.quick_ratio() >= 0.85:
+                                best = max(best, matcher.ratio())
+                    if best >= 0.85:
+                        score += best * 6.0
             for word in set(tokens(query)):
                 if len(word) < 4 or word in ("with", "only", "every", "super"):
                     continue  # stopwords caused false positives

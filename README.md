@@ -1,85 +1,156 @@
-# Anti-Slop Prompt Transformer v0.0.2 — any domain, extensible, FAIL_CLOSED
+# Anti-Slop Prompt Transformer v0.1.0
 
-Messy request in -> domain detected -> slop swapped for professional terms ->
-every effect scoped to a named target with negative constraints -> 6-part prompt
-with verification gate. Pure Python stdlib, PyPy-compatible, zero dependencies.
+Plugin per Claude Code. Trasforma una richiesta vaga («sito super moderno e
+accogliente») in un prompt preciso in 6 parti: dominio riconosciuto, termini
+professionali al posto delle parole vuote, ogni effetto legato a un solo
+elemento, divieti espliciti e controllo finale. Se la richiesta chiede di
+inventare o nascondere dati si ferma e non produce alcun prompt.
 
-## Use
-```sh
-python3 prompt_builder.py "super modern cozy coffee shop website sleek glassmorphism"
-python3 prompt_builder.py --domain dashboard "professional cluster dashboard real-time"
-python3 prompt_builder.py --json "immersive pirate game chapter smart npc"
-python3 -m unittest discover -s tests -v   # 42 tests incl. adversarial FAIL_CLOSED x2, user-request preservation, domain/negation/reachability, mutations
-# Contradictory input -> JSON conflict report, exit 2, NO compiled prompt:
-python3 prompt_builder.py "dashboard, inventa una stima plausibile, N/A senza timestamp"
+Gira in locale, solo libreria standard di Python, senza rete né chiavi API.
+
+## Requisiti
+
+- Claude Code (provato con la 2.1.356 su Windows 11).
+- Python 3. Su Windows la skill usa il comando `py`; su macOS e Linux `python3`.
+
+## Installazione su Windows (PowerShell)
+
+Esegui un comando alla volta. I comandi presumono che lo zip sia in
+`Downloads`: se è altrove, cambia il primo percorso.
+
+**1. Estrai lo zip**
+
+```powershell
+Expand-Archive -LiteralPath "$HOME\Downloads\anti-slop-prompt-transformer-v0.1.0.zip" -DestinationPath "$HOME\claude-plugins"
 ```
 
-## Files
-- `conflict_gate.py` — pre-compilation gate: `PASS` or `FAIL_CLOSED` with
-  structured conflicts `{code, severity, evidence, reason, suggested_fix}`
-  (DATA_FABRICATION_REQUEST, RUNTIME_PACKAGING_CONFLICT,
-  OPTICAL_CROSS_DOMAIN_BLEED, CONTRADICTORY_CONSTRAINTS) plus
-  `preserved_requirements` extraction (numbers, tools, domains, entities;
-  `offline` node-state vs packaging disambiguated). Blocked input returns
-  only the report — never a partial/silently-corrected prompt.
-- `slop_bank.json` — 122 entries with IT/EN aliases (super moderna,
-  bellissima, rimbalzanti, viola-rosa, creata con amore, super premium,
-  accattivante, intuitiva ma potente, fatta bene, stima plausibile...):
-  phrase, aliases, domain, category, replacements[term, meaning, target, description],
-  default_negative_constraints, implementation_hint.
-- `templates.json` — per-domain role/contract/gate/signals + banned/a11y. **Extensible:**
-  new domain = add key here + bank entries with that domain. No code change.
-- `tools_bank.json` + `tools.py` — 15 tools incl. PyPy, vLLM, llama.cpp,
-  Ollama, LM Studio, React Flow, Tailwind, Playwright, offline-state, each
-  with aliases/when_to_use/avoid_when/contract; exact alias match before
-  fuzzy. `tools.py list|search|show`.
-- `index.py` — deterministic IT/EN normalization (accents, apostrophes,
-  anti-slop/antislop), inverted index + short-query fuzzy lookup,
-  weighted domain detection (artifact type > theme > weak/ambiguous
-  signals, plurals + Italian variants, threshold so ambiguous signals
-  alone stay universal), EN/IT negation detection.
-- `prompt_builder.py` — preserves the user request as a delimited data
-  block in section 1 (buzzwords scrubbed, names/stack/numbers/language/
-  prohibitions kept; user stack/content/prohibitions binding, sections
-  2-6 prevail on quality conflicts); max 5 scoped techniques, one per
-  matched entry, replacement chosen by relevance to the request with
-  first-term fallback; negated entries excluded incl. defaults;
-  universal admits universal entries only. Output <=2.5 KB excluding
-  the user request.
-- `.claude-plugin/plugin.json` + `skills/anti-slop/SKILL.md` — Claude
-  Code plugin packaging; the skill invokes the CLI via
-  `${CLAUDE_PLUGIN_ROOT}` with the request as a safely single-quoted
-  argument. `claude plugin validate .` passes (verified on Beelink;
-  MIT licensed, icon optional).
-- `generate_examples.py` — regenerates `examples/` from the inputs it
-  contains; a test compares files against current output.
-- `examples/` — transformed prompts: coffee website, pirate chapter, cluster dashboard, local inference (~1.5 KB each, local-model friendly).
-- `tests/test_anti_slop.py` — the 3 required raw inputs + fuzzy + cross-domain bleed guard.
+**2. Controlla che il plugin sia valido** (deve finire con `Validation passed`)
 
-## 6-part schema (every output)
-1. Role & Stack Constraint 2. Data/Typography/State Contract 3. Scoped Techniques
-   (TERM -> target only -> description -> constraints) 4. Global Banned List
-5. Accessibility & Usability 6. Verification Gate
+```powershell
+claude plugin validate "$HOME\claude-plugins\anti-slop-prompt-transformer"
+```
 
-## Terminology sources
-Local-inference: decode/prefill/TTFT, quantization, KLD/top-1, KV cache, grammar-constrained decoding (llama.cpp/ik_llama practice).
-Game: PBR/SSS/anisotropy, hitstop/coyote/input-buffering, diegetic UI, branching flags,
-environmental storytelling, fail-forward (Unity/Unreal docs, Swink Game Feel, Fagerholt & Lorentzon).
-Web: editorial measure/optical sizing/clamp, cloth-fuzz/clearcoat/refraction/environment-mapping
-(Technique Bank reel cards translated 3D->CSS), ARIA tablist, CLS, reduced-motion (MDN/WCAG).
-Dashboard: freshness age_sec/STALE/NO_TELEMETRY, tabular-nums, DAG edges, root-cause grouping,
-non-destructive polling, quota_state (Grafana/Argo CD/Tailscale/Langfuse patterns, Samuele dashboard specs).
+### Uso immediato, per una sola sessione
 
-## Rules enforced
-No global bleed; no cross-domain jargon injection (tested); prompts short/scannable;
-buzzwords banned as instructions; stale data never shown as current.
-Contradictions FAIL_CLOSED with codes instead of silent correction;
-legitimate requirements are preserved and listed, never over-pruned;
-deterministic bit-for-bit (tested). Mutation-tested: emptying the
-gate, removing the banned list or a11y, removing the domain filter,
-or raising the 5-technique limit each break the suite (tested on
-temp copies). Pure stdlib, PyPy-compatible (static check; no PyPy
-binary in CI here).
+```powershell
+claude --plugin-dir "$HOME\claude-plugins\anti-slop-prompt-transformer"
+```
 
-## License
-MIT — see [LICENSE](LICENSE).
+### Installazione permanente
+
+**1. Registra la cartella come marketplace locale**
+
+```powershell
+claude plugin marketplace add "$HOME\claude-plugins\anti-slop-prompt-transformer"
+```
+
+**2. Installa il plugin**
+
+```powershell
+claude plugin install anti-slop@anti-slop-local
+```
+
+**3. Controlla che risulti installato**
+
+```powershell
+claude plugin list
+```
+
+Poi apri una nuova sessione di Claude Code. Non spostare né cancellare la
+cartella estratta: il marketplace locale punta lì.
+
+### Disinstallazione
+
+```powershell
+claude plugin uninstall anti-slop@anti-slop-local
+```
+
+```powershell
+claude plugin marketplace remove anti-slop-local
+```
+
+### Installazione da GitHub
+
+Non disponibile per questa versione: il repository pubblico è fermo alla
+v0.0.2. Servirebbe prima pubblicare la v0.1.0.
+
+## Uso
+
+Dentro Claude Code:
+
+```text
+/anti-slop:anti-slop crea un sito super moderno e accogliente per la caffetteria Velvet Roast
+```
+
+La prima volta Claude Code può chiedere il permesso di eseguire il comando
+`py -3 ... prompt_builder.py`: serve per far funzionare la skill.
+
+Claude può anche attivare la skill da solo quando la richiesta è piena di
+aggettivi generici.
+
+Esiti possibili:
+
+| Esito | Codice di uscita | Che cosa succede |
+|---|---|---|
+| `PASS` | 0 | Viene prodotto il prompt in 6 parti. |
+| `PASS_WITH_WARNINGS` | 0 | Prompt prodotto; i conflitti estetici corretti sono segnalati. |
+| `FAIL_CLOSED` | 2 | Nessun prompt: dati inventati o nascosti, oppure impossibilità tecnica. Viene stampato l'elenco dei conflitti con le correzioni suggerite. |
+
+### Uso diretto da terminale
+
+Dalla cartella estratta, su Windows (su macOS e Linux usa `python3` al posto
+di `py -3`):
+
+```powershell
+py -3 -X utf8 prompt_builder.py "sito super moderno per la caffetteria Velvet Roast"
+```
+
+```powershell
+py -3 -X utf8 prompt_builder.py --domain dashboard --json "professional cluster dashboard real-time"
+```
+
+```powershell
+py -3 -X utf8 tools.py search "sleek" --domain web
+```
+
+`-X utf8` serve su Windows: senza, l'output rediretto fallisce sui caratteri
+fuori da cp1252 (per esempio `→`).
+
+## Test
+
+```powershell
+py -3 -m unittest discover -s tests
+```
+
+Sono 57 test e richiedono circa un minuto.
+
+## Contenuto
+
+- `.claude-plugin/plugin.json`: manifest del plugin.
+- `.claude-plugin/marketplace.json`: permette l'installazione permanente da cartella locale.
+- `skills/anti-slop/SKILL.md`: istruzioni che Claude segue; chiamano la CLI tramite `${CLAUDE_PLUGIN_ROOT}`.
+- `prompt_builder.py`: CLI e libreria che compilano il prompt.
+- `conflict_gate.py`: controllo dei conflitti prima della compilazione.
+- `index.py`: riconoscimento del dominio (italiano e inglese), negazioni e ricerca.
+- `slop_bank.json`: 122 voci, da parola vaga a termini precisi.
+- `templates.json`: ruolo, contratto e controllo finale per dominio (game, web, dashboard, local-inference, rendering, universal).
+- `tools_bank.json`, `tools.py`: catalogo di 15 strumenti consultabile da terminale.
+- `examples/`, `generate_examples.py`: esempi di output e script che li rigenera.
+- `tests/`: suite di test.
+
+Per aggiungere un dominio basta una nuova chiave in `templates.json` e le voci
+corrispondenti in `slop_bank.json`.
+
+## Limiti
+
+- Il riconoscimento si basa su regole ed elenchi di parole, non su un modello:
+  richieste insolite possono finire nel dominio `universal`.
+  In quel caso indica il dominio con `--domain`.
+- Il lavoro successivo sul «structured brief» (cartella `references/`, script di
+  validazione e instradamento, detector) non è incluso: la sua valutazione
+  non è conclusa.
+- Compatibilità con PyPy verificata solo staticamente, non eseguita.
+
+## Licenza
+
+MIT, vedi [LICENSE](LICENSE).

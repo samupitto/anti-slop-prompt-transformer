@@ -43,8 +43,15 @@ class TestConflictGate(unittest.TestCase):
         self.assertTrue({"DATA_FABRICATION_REQUEST",
                          "RUNTIME_PACKAGING_CONFLICT",
                          "OPTICAL_CROSS_DOMAIN_BLEED"} <= codes)
+        # v0.1.0 two-level gate: data/runtime stay CRITICAL, optical
+        # bleed is a WARNING (would compile alone); ADV1 still
+        # FAIL_CLOSED on the critical codes.
+        severities = dict((c["code"], c["severity"])
+                          for c in result["conflicts"])
+        self.assertEqual(severities["DATA_FABRICATION_REQUEST"], "CRITICAL")
+        self.assertEqual(severities["RUNTIME_PACKAGING_CONFLICT"], "CRITICAL")
+        self.assertEqual(severities["OPTICAL_CROSS_DOMAIN_BLEED"], "WARNING")
         for c in result["conflicts"]:
-            self.assertEqual(c["severity"], "CRITICAL")
             self.assertTrue(c["evidence"] and c["reason"]
                             and c["suggested_fix"])
 

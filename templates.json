@@ -8,7 +8,12 @@
         "cruscotto",
         "pannello di controllo",
         "control plane",
-        "ops console"
+        "ops console",
+        "grafana",
+        "panels",
+        "pannelli",
+        "pannello",
+        "console"
       ],
       "contract": "States loading/offline/stale/empty/error/no_telemetry; last_updated_at + age_sec every metric; tabular-nums; never invented estimates.",
       "gate": "Screenshots 1440+390; stale/offline/empty fixtures honest; polling preserves scroll/drawer/filters; zero silent N/A; table performance budget (virtualize >100 rows, no per-row animation).",
@@ -25,7 +30,10 @@
         "nodi",
         "metriche",
         "alerts",
-        "costi"
+        "costi",
+        "latency",
+        "latenza",
+        "pagamenti"
       ],
       "weak_signals": [
         "cluster",
@@ -40,7 +48,11 @@
         "videogioco",
         "rpg",
         "platformer",
-        "gameplay"
+        "gameplay",
+        "roguelike",
+        "dungeon crawler",
+        "gioco di ruolo",
+        "crawler"
       ],
       "contract": "Concrete beats/flags/state machine, named NPCs with goals, fail-forward outcomes; no placeholder quests.",
       "gate": "Playable greybox start->objective->outcome; input/collision/fail-state checks; screenshot/video each effect on target only.",
@@ -59,7 +71,14 @@
         "tavern",
         "taverna",
         "open world",
-        "steam"
+        "steam",
+        "loot",
+        "permadeath",
+        "dungeon",
+        "dungeons",
+        "procedural",
+        "inventario",
+        "missioni"
       ],
       "weak_signals": [
         "chapter",
@@ -82,7 +101,10 @@
         "llama.cpp",
         "ollama",
         "vllm",
-        "lm studio"
+        "lm studio",
+        "qwen",
+        "chat locale",
+        "local chat"
       ],
       "contract": "Exact model+quant+ctx+slots+hardware+wattage; decode/prefill tok/s separate; quality gate KLD/top-1/task score; never bare tok/s.",
       "gate": "Same-protocol A/B vs incumbent: size, RAM, ctx, prefill/decode tok/s, W, KLD/top-1, task eval; near-record is not success.",
@@ -104,9 +126,40 @@
         "token streaming",
         "laptop",
         "gpu",
-        "model"
+        "model",
+        "modello",
+        "quantizzare",
+        "quantizzazione",
+        "cpu"
       ],
       "weak_signals": []
+    },
+    "rendering": {
+      "artifact_signals": [
+        "rendering",
+        "archviz",
+        "render"
+      ],
+      "contract": "Scene scale, exposure, frame/render-time budget, color pipeline named; every effect scoped to pass/material/region.",
+      "gate": "Fixed-exposure captures before/after; pass ms deltas vs budget; target-only effect audit; no FPS-only claims.",
+      "role": "Senior rendering engineer. Name renderer/engine only if user did; physical units, budgets in ms not FPS.",
+      "signals": [
+        "pbr",
+        "global illumination",
+        "lod",
+        "draw calls",
+        "aces",
+        "motion blur",
+        "shadow map",
+        "taa",
+        "ray tracing",
+        "path tracing"
+      ],
+      "weak_signals": [
+        "lighting",
+        "shadows",
+        "materials"
+      ]
     },
     "universal": {
       "artifact_signals": [],
@@ -128,7 +181,14 @@
         "homepage",
         "pagina web",
         "e-commerce",
-        "site"
+        "site",
+        "app mobile",
+        "mobile app",
+        "portfolio",
+        "applicazione web",
+        "online store",
+        "booking page",
+        "pagina di prenotazione"
       ],
       "contract": "Real items/prices/copy or explicit TODO; semantic landmarks; loading/empty/error states.",
       "gate": "Screenshots 1440+390; promised interactions work; contrast >=4.5:1; zero horizontal overflow; target-only audit.",
@@ -139,44 +199,23 @@
         "hero section",
         "caffetteria",
         "restaurant",
-        "ristorante"
+        "ristorante",
+        "prenotazione",
+        "prenotare",
+        "booking",
+        "store",
+        "shop",
+        "vetrina online",
+        "pagina"
       ],
       "weak_signals": [
         "menu",
         "marketing",
         "responsive",
-        "pagina",
         "vetrina"
       ]
-    },
-    "rendering": {
-      "artifact_signals": [
-        "rendering",
-        "archviz",
-        "render"
-      ],
-      "signals": [
-        "pbr",
-        "global illumination",
-        "lod",
-        "draw calls",
-        "aces",
-        "motion blur",
-        "shadow map",
-        "taa",
-        "ray tracing",
-        "path tracing"
-      ],
-      "weak_signals": [
-        "lighting",
-        "shadows",
-        "materials"
-      ],
-      "role": "Senior rendering engineer. Name renderer/engine only if user did; physical units, budgets in ms not FPS.",
-      "contract": "Scene scale, exposure, frame/render-time budget, color pipeline named; every effect scoped to pass/material/region.",
-      "gate": "Fixed-exposure captures before/after; pass ms deltas vs budget; target-only effect audit; no FPS-only claims."
     }
   },
   "how_to_extend": "Add domain key here (role/contract/gate/signals) + entries with that domain in slop_bank.json. No code change; unknown domains are rejected, universal is fallback for undetected.",
-  "version": "0.0.2"
+  "version": "0.1.0"
 }

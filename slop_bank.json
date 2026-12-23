@@ -1,5 +1,5 @@
 {
-  "version": "0.0.2",
+  "version": "0.1.0",
   "entries": [
     {
       "phrase": "realistic graphics",
@@ -318,7 +318,10 @@
         "calda e accogliente",
         "cozy",
         "inviting",
-        "accogliente"
+        "accogliente",
+        "caldo",
+        "calda",
+        "warm"
       ]
     },
     {
@@ -378,7 +381,9 @@
         "bellissimo",
         "modern",
         "moderna",
-        "moderno"
+        "moderno",
+        "elegante",
+        "elegant"
       ]
     },
     {
@@ -409,7 +414,10 @@
       "implementation_hint": "backdrop-filter + fallback",
       "scrub": [
         "piena di effetti",
-        "effetti ovunque"
+        "effetti ovunque",
+        "effetti wow",
+        "wow effects",
+        "effetto wow"
       ]
     },
     {
@@ -455,7 +463,9 @@
       "implementation_hint": "CSS + IntersectionObserver",
       "scrub": [
         "cool animations",
-        "cool"
+        "cool",
+        "engaging",
+        "super engaging"
       ]
     },
     {
@@ -1793,7 +1803,8 @@
         "minimal clean",
         "minimalista",
         "pulito e minimal",
-        "clean minimal"
+        "clean minimal",
+        "minimal"
       ]
     },
     {
