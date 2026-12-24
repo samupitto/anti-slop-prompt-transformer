@@ -1,10 +1,10 @@
 {
-  "version": "0.3.2",
+  "version": "0.3.3",
   "folders": [
     {
       "id": "_base",
       "artifacts": [],
-      "use_when": "No other folder fits, for example an AI agent backend with no local model to run. Its contract, bans and universal techniques are inherited by every other folder automatically.",
+      "use_when": "No other folder fits, for example an AI agent backend or agent harness with no local model to run. Its contract, bans and universal techniques are inherited by every other folder automatically.",
       "not_when": "Any listed folder matches the artifact.",
       "ask": [
         "Who is it for, and what should they do or know afterwards?",

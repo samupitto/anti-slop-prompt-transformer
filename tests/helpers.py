@@ -2,7 +2,7 @@
 import os
 import sys
 
-VERSION = "0.3.2"  # the release every manifest must state
+VERSION = "0.3.3"  # the release every manifest must state
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "skills", "anti-slop", "scripts")
 REFERENCES = os.path.join(ROOT, "skills", "anti-slop", "references")

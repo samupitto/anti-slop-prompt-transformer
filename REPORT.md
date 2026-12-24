@@ -1,6 +1,24 @@
 # REPORT: anti-slop
 
-Versione pubblicata: **0.3.2**, 2026-12-23. Le prime due sezioni riguardano la 0.3.2 e la 0.3.1. Tutto il resto è il report della **0.3.0**, scritto prima della pubblicazione: "tu" e "l'utente" sono il proprietario del progetto. Le cartelle `evals/` e `reports/` citate non sono nel repository, di proposito: contengono anche il set sigillato.
+Versione pubblicata: **0.3.3**, 2026-12-24. Le prime tre sezioni riguardano la 0.3.3, la 0.3.2 e la 0.3.1. Tutto il resto è il report della **0.3.0**, scritto prima della pubblicazione: "tu" e "l'utente" sono il proprietario del progetto. Le cartelle `evals/` e `reports/` citate non sono nel repository, di proposito: contengono anche il set sigillato.
+
+## La 0.3.3: cosa cambia
+
+Cambia la banca delle tecniche: regole per l'harness, cioè il programma che dà a un agente AI strumenti, prompt e comandi. **Le valutazioni con i modelli non sono state ripetute.** I numeri nelle tecniche sono valori di partenza, non misurati su un harness costruito.
+
+| | 0.3.2 | 0.3.3 |
+|---|---|---|
+| Voci della banca | 155 | 164 |
+| Termini | 262 | 271 |
+| Voci in `_base` | 11 | 20 |
+| Test | 242 | 251 |
+
+- **9 voci nuove in `_base`:** server killed before the check, silent tool failure, hallucinated tools, task facts over environment, images without filenames, commands without a timeout, edits without a diff, tool argument aliases, bloated system prompt. Nomi in italiano e inglese.
+- **Divieti che sono richieste:** "mai uccidere il server prima del check" o "niente comandi senza timeout" propongono la regola, come già per il proxy delle credenziali.
+- **Corrispondenza esatta:** "timeout", "diff" o "immagini" da soli non bastano, altrimenti le voci comparirebbero in siti, editor e cruscotti.
+- **Server e timeout insieme:** il timeout chiude tutto il gruppo di processi del comando; un server avviato dall'agente vive in una sessione separata e resta attivo.
+- **Fatti del task:** valgono per date, percorsi, nomi e numeri. Non allentano permessi o limiti di sicurezza.
+- **Limiti:** al massimo cinque tecniche. Chi chiede tutte le regole ne riceve cinque; le altre restano come requisiti.
 
 ## La 0.3.2: cosa cambia
 
@@ -499,7 +517,7 @@ Hash usato per le tre prove finali e per il ricontrollo dev, prima delle ultime 
 Hash 0.2.0, quella misurata sul set sigillato: `2da638a4b05bba16e43a26e2d2c350317307c884cf4e320d39d6656fac65cd78`.
 Hash held-out: `9b1a041c311e9d0382cbbf65054202693ccfd7046146547a29b37b9e419dfcde`.
 
-## Albero (0.3.2)
+## Albero (0.3.3)
 
 ```
 .claude-plugin/marketplace.json
@@ -567,6 +585,7 @@ tests/test_anti_slop.py
 tests/test_ask.py
 tests/test_bank_031.py
 tests/test_bank_032.py
+tests/test_bank_033.py
 tests/test_bank_expansion.py
 tests/test_brief.py
 tests/test_check_prompt.py

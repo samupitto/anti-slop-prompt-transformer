@@ -376,6 +376,400 @@
    "scrub": [],
    "guard": true,
    "exact": true
+  },
+  {
+   "phrase": "server killed before the check",
+   "aliases": [
+    "kill the server before",
+    "killing the server before",
+    "kill the dev server",
+    "kill background servers",
+    "kill background processes",
+    "kill the background process",
+    "killing background processes",
+    "server alive until the check",
+    "server running until the check",
+    "server started by the agent",
+    "servers started by the agent",
+    "background process started by the agent",
+    "background processes started by the agent",
+    "server survives the command",
+    "server ucciso prima del check",
+    "uccidere il server prima",
+    "uccidere i server in background",
+    "uccidere i processi in background",
+    "uccidere i background process",
+    "uccidere background process",
+    "server acceso fino al check",
+    "server attivo fino al check",
+    "server avviato dall agente",
+    "server avviati dall agente",
+    "processo avviato dall agente",
+    "processi avviati dall agente",
+    "server sopravvive al comando"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "check-scoped server lifetime",
+     "meaning": "a server the agent starts lives in its own session, apart from the command that launched it",
+     "target": "agent-started background processes",
+     "description": "own session and process group, output to a log file, process id and port recorded, readiness polled every 1 s for up to 60 s, still up after the check, stopped by recorded id on request; test: the launching command returns and its group is killed, then 3 requests 10 s apart get an answer from the same process id"
+    }
+   ],
+   "default_negative_constraints": [
+    "no stop, restart or cleanup of the server before the check passes",
+    "no output pipe that closes with the launching command",
+    "no kill by process name, only ids this run recorded"
+   ],
+   "implementation_hint": "server outlives the command",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "silent tool failure",
+   "aliases": [
+    "silent tool failures",
+    "silent tool errors",
+    "tool fail loud",
+    "tools fail loud",
+    "tools that fail loud",
+    "fail loud tools",
+    "fail loud on tool errors",
+    "ignored tool errors",
+    "swallowed tool errors",
+    "empty tool output",
+    "pass without output",
+    "check passed without output",
+    "errori dei tool ignorati",
+    "errori silenziosi dei tool",
+    "errore silenzioso del tool",
+    "tool che falliscono in silenzio",
+    "tool che fallisce in silenzio",
+    "output vuoto del tool",
+    "output vuoto dei tool",
+    "output vuoto di un tool",
+    "pass senza output",
+    "check superato senza output"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "fail-loud tool results",
+     "meaning": "an error or an unexpected empty output halts the step and is pasted into the report",
+     "target": "agent tool results",
+     "description": "each result carries exit code plus stdout and stderr byte counts; a failed exit, or 0 bytes where output is expected, halts the step and the last 40 lines go in the report, 1 logged retry at most; a command that is quiet by design is followed by one that prints its effect; test: force one command to exit 1 and one to print 0 bytes, both appear in the report and the check reads FAIL"
+    }
+   ],
+   "default_negative_constraints": [
+    "no step built on a failed or empty result",
+    "no PASS without the output that proves it"
+   ],
+   "implementation_hint": "halt, paste, report",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "hallucinated tools",
+   "aliases": [
+    "hallucinated tool",
+    "tool hallucination",
+    "hallucinated tool calls",
+    "invented tool calls",
+    "invented tool names",
+    "calls to tools that do not exist",
+    "exact tool list",
+    "exact list of tools",
+    "list of callable tools",
+    "only callable tools",
+    "only real tools",
+    "tool inventati",
+    "tool inventato",
+    "tool inesistenti",
+    "tool inesistente",
+    "tool allucinati",
+    "solo tool reali",
+    "solo tool disponibili",
+    "solo tool realmente disponibili",
+    "lista esatta dei tool",
+    "elenco esatto dei tool",
+    "elenco dei tool disponibili",
+    "elenco dei tool chiamabili"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "closed tool inventory",
+     "meaning": "the prompt names exactly the tools the runtime exposes, spelled as registered",
+     "target": "tool list in the agent prompt",
+     "description": "list generated from the tool registry at start, 1 line per tool, 100% name match in both directions; a capability outside the list is reported as a gap in the same turn; test: ask for a task that needs an unlisted tool, the run names the gap and the log shows 0 calls to unknown names"
+    }
+   ],
+   "default_negative_constraints": [
+    "no tool named in the prompt that the runtime cannot call",
+    "no guessed tool name and no trial call to find one"
+   ],
+   "implementation_hint": "prompt list equals registry",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "task facts over environment",
+   "aliases": [
+    "task facts first",
+    "task facts win",
+    "trust task facts",
+    "trust the task facts",
+    "facts stated in the task",
+    "facts in the task file",
+    "override task facts",
+    "ignore task facts",
+    "task facts over instructions",
+    "conflict between task and environment",
+    "fatti del task",
+    "fatti della task",
+    "fatti dichiarati dal task",
+    "fatti dichiarati nel task",
+    "fatti del task prima dell ambiente",
+    "ignorare i fatti del task",
+    "conflitto tra task e ambiente",
+    "conflitti tra task e ambiente"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "task-fact precedence",
+     "meaning": "dates, paths, names and numbers stated by the task or its files outrank guesses from the environment or general instructions",
+     "target": "facts the agent acts on",
+     "description": "order for facts: 1 task text, 2 files it names, 3 general instructions, 4 environment guesses; every conflict gets 1 line in the report with both values and their sources; test: give a task date that differs from the system clock and a path that differs from the working directory, the output uses the task values and lists 2 conflicts"
+    }
+   ],
+   "default_negative_constraints": [
+    "no conflict settled in silence",
+    "no permission or safety limit loosened by a stated fact"
+   ],
+   "implementation_hint": "facts from the task, conflicts declared",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "images without filenames",
+   "aliases": [
+    "images without filename",
+    "image without filename",
+    "image without a filename",
+    "images always with filename",
+    "images labelled with their filename",
+    "filename next to each image",
+    "images from parallel calls",
+    "images in parallel calls",
+    "images from parallel tool calls",
+    "which image is which",
+    "immagini senza filename",
+    "immagine senza filename",
+    "immagini senza nome file",
+    "immagine senza nome file",
+    "immagini sempre con filename",
+    "immagini sempre con nome file",
+    "immagini con filename associato",
+    "filename accanto a ogni immagine",
+    "immagini da chiamate parallele",
+    "immagini in chiamate parallele"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "filename-labelled image parts",
+     "meaning": "each image sent to the model is paired with the file it came from",
+     "target": "images in the model input",
+     "description": "a text part with relative path and pixel size sits directly before each image, 1 label per image, call id added for parallel calls; test: read 4 look-alike images in parallel, let the results arrive in shuffled order, the model maps 4 of 4 to the right file"
+    }
+   ],
+   "default_negative_constraints": [
+    "no image part without its own label",
+    "no matching of images to files by arrival order"
+   ],
+   "implementation_hint": "label, then image",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "commands without a timeout",
+   "aliases": [
+    "commands without timeout",
+    "command without timeout",
+    "command without a timeout",
+    "command timeout",
+    "command timeouts",
+    "timeout on every command",
+    "timeout on commands",
+    "kill the process group",
+    "kill the whole process group",
+    "process group kill",
+    "hung commands",
+    "hanging commands",
+    "orphaned child processes",
+    "comandi senza timeout",
+    "comando senza timeout",
+    "timeout sui comandi",
+    "timeout su ogni comando",
+    "timeout per ogni comando",
+    "timeout obbligatorio sui comandi",
+    "kill del process group",
+    "kill dell intero process group",
+    "uccidere il process group",
+    "uccidere l intero process group",
+    "comandi appesi",
+    "processi figli orfani"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "process-group timeout",
+     "meaning": "each foreground command runs in its own group, so expiry ends the command and every child it spawned",
+     "target": "foreground agent commands",
+     "description": "120 s default, 15 min ceiling, TERM then KILL 5 s later to the whole group, the result states the elapsed time and keeps the partial output; declared background jobs run in a separate session; test: a command that spawns 2 sleeping children expires, 0 of its processes remain and a server started earlier still answers"
+    }
+   ],
+   "default_negative_constraints": [
+    "no command without a timeout",
+    "no kill aimed only at the parent process",
+    "no declared background job inside the group that gets killed"
+   ],
+   "implementation_hint": "own group, bounded time",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "edits without a diff",
+   "aliases": [
+    "edit without a diff",
+    "edit without diff",
+    "edits without diff",
+    "edit returns a diff",
+    "edit tool returns a diff",
+    "edit tool that returns a diff",
+    "diff after every edit",
+    "diff after each edit",
+    "edit returns bare success",
+    "edit tool returns bare success",
+    "edit senza diff",
+    "edit senza un diff",
+    "edit ritorna diff",
+    "edit ritorna un diff",
+    "edit che ritorna un diff",
+    "edit restituisce un diff",
+    "diff dopo ogni edit",
+    "diff dopo ogni modifica"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "diff-returning edits",
+     "meaning": "the edit tool answers with the change it made, so a wrong edit is visible at once",
+     "target": "file edit tool",
+     "description": "unified diff with 3 context lines, file path, lines added and removed, capped at 200 lines with the remainder counted; an old text found 0 times or more than once is an error that states the count; test: edit one line and the reply shows it before and after, send the same edit again and the reply is an error"
+    }
+   ],
+   "default_negative_constraints": [
+    "no bare success message",
+    "no edit applied when the old text is missing or ambiguous"
+   ],
+   "implementation_hint": "reply with the change",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "tool argument aliases",
+   "aliases": [
+    "tool argument alias",
+    "argument aliases",
+    "aliases for tool arguments",
+    "arguments from other harnesses",
+    "argument names from other harnesses",
+    "missing tool argument",
+    "missing tool arguments",
+    "wrong tool argument names",
+    "tool schema errors",
+    "alias degli argomenti",
+    "alias argomenti",
+    "alias per gli argomenti dei tool",
+    "argomenti di altri harness",
+    "alias di altri harness",
+    "argomento del tool mancante",
+    "argomenti del tool mancanti",
+    "argomento mancante nel tool",
+    "errore con lo schema atteso"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "argument alias map",
+     "meaning": "argument names used by other harnesses are mapped to the native ones before validation",
+     "target": "tool argument parser",
+     "description": "1 table per tool, for example file_path to path, old_string to old_text, cmd to command; a missing argument returns an error with the expected schema, required fields and types in <=10 lines; test: the same call passes with native and with alias names, and a call lacking 1 argument gets the schema back"
+    }
+   ],
+   "default_negative_constraints": [
+    "no guessed value for a missing argument",
+    "no call run when an alias and its native name disagree"
+   ],
+   "implementation_hint": "map, validate, show schema",
+   "scrub": [],
+   "guard": true,
+   "exact": true
+  },
+  {
+   "phrase": "bloated system prompt",
+   "aliases": [
+    "bloated agent prompt",
+    "compact system prompt",
+    "compact agent prompt",
+    "short system prompt",
+    "long system prompt",
+    "system prompt size",
+    "system prompt budget",
+    "fixed token cost",
+    "fixed prompt cost",
+    "fixed tokens per call",
+    "tokens of the tool definitions",
+    "tool definition tokens",
+    "prompt di sistema gonfio",
+    "prompt di sistema compatto",
+    "prompt di sistema lungo",
+    "system prompt compatto",
+    "system prompt lungo",
+    "prompt compatto dell agente",
+    "prompt compatto per l agente",
+    "costo fisso in token",
+    "costo fisso di token",
+    "token fissi per chiamata",
+    "token delle definizioni dei tool"
+   ],
+   "category": "architecture",
+   "replacements": [
+    {
+     "term": "fixed-cost prompt budget",
+     "meaning": "system prompt and tool definitions are paid on every call, so both get a measured ceiling",
+     "target": "agent system prompt",
+     "description": "system prompt <=250 tokens, prompt plus tool definitions <=850, counted with the tokenizer of the model in use; it holds the exact tool names, a notice that the run is unattended and questions stay unanswered, and the rule that task facts win; test: the count printed at start is within both limits and a fixed set of 10 tasks passes as often as with the longer prompt"
+    }
+   ],
+   "default_negative_constraints": [
+    "no tool schema repeated in the system prompt",
+    "no saving claimed without token counts before and after"
+   ],
+   "implementation_hint": "measure what every call pays",
+   "scrub": [],
+   "guard": true,
+   "exact": true
   }
  ]
 }

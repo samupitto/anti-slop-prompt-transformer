@@ -9,7 +9,7 @@
       "name": "anti-slop",
       "source": "./",
       "description": "Turns a vague build request into a scoped, checkable prompt: quoted requirements, no invented facts, precise techniques, a verification gate, and a detector for the finished output.",
-      "version": "0.3.2"
+      "version": "0.3.3"
     }
   ]
 }
